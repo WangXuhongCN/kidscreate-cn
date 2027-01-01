@@ -44,5 +44,75 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5e-weather-observer-course",
+    "kind": "original",
+    "title": "班级天气观察员（课程文字、学习设计与虚构数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；天气记录全部为虚构练习数据",
+    "assets": [
+      "src/content/projects/weather-observer.mdx",
+      "public/projects/weather-observer/starter/weather-data.js",
+      "public/projects/weather-observer/solution/weather-data.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5e-weather-observer-code",
+    "kind": "original",
+    "title": "班级天气观察员（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或 AI 服务",
+    "assets": [
+      "public/projects/weather-observer/starter/index.html",
+      "public/projects/weather-observer/starter/style.css",
+      "public/projects/weather-observer/starter/weather.js",
+      "public/projects/weather-observer/solution/index.html",
+      "public/projects/weather-observer/solution/style.css",
+      "public/projects/weather-observer/solution/weather.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5e-color-detector-course",
+    "kind": "original",
+    "title": "会犯错的颜色识别器（课程文字、学习设计与虚构测试数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；颜色名称与测试数据全部为虚构练习内容",
+    "assets": [
+      "src/content/projects/color-detector.mdx",
+      "public/projects/color-detector/starter/color-data.js",
+      "public/projects/color-detector/solution/color-data.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5e-color-detector-code",
+    "kind": "original",
+    "title": "会犯错的颜色识别器（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或 AI 服务",
+    "assets": [
+      "public/projects/color-detector/starter/index.html",
+      "public/projects/color-detector/starter/style.css",
+      "public/projects/color-detector/starter/color.js",
+      "public/projects/color-detector/solution/index.html",
+      "public/projects/color-detector/solution/style.css",
+      "public/projects/color-detector/solution/color.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

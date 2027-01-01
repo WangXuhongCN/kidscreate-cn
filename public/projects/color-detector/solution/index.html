@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>颜色识别器：修正规则以后</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="color-data.js" defer></script>
+    <script src="color.js" defer></script>
+  </head>
+  <body>
+    <main class="detector">
+      <header class="hero">
+        <p class="eyebrow">规则与误差实验</p>
+        <h1>颜色识别器：修正规则以后</h1>
+        <p>规则已经修正，这组测试全部通过，但新颜色仍可能带来新错误。</p>
+        <p class="offline-note">全部测试在本机运行，不调用外部 AI 服务，也没有训练过程。</p>
+      </header>
+
+      <section class="control-panel" aria-labelledby="test-title">
+        <div>
+          <p class="section-number">测试台</p>
+          <h2 id="test-title">同一组颜色，同一份答案</h2>
+          <p id="result-summary" class="summary" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button id="run-tests" class="primary" type="button">重新测试</button>
+          <button id="toggle-errors" type="button" aria-pressed="false">只看答错</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">测试记录</h2>
+          <p>“标好答案”由测试者提前填写，“识别器回答”由规则计算。</p>
+        </div>
+        <div id="test-results" class="test-results"></div>
+        <p id="all-correct" class="all-correct" hidden>这组测试全部答对！新颜色仍可能带来新错误。</p>
+      </section>
+
+      <aside class="explanation">
+        <strong>全部答对以后还要问什么？</strong>
+        <p>13 种测试颜色全部通过，只能说明它们符合现在的规则。换一批颜色、增加新类别或改变规则顺序，都可能得到不同结果。</p>
+      </aside>
+      <noscript>请在浏览器中启用 JavaScript，再开始颜色测试。</noscript>
+    </main>
+  </body>
+</html>
