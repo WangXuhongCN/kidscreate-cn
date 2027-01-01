@@ -1,5 +1,5 @@
-import { existsSync, readdirSync } from "node:fs";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -44,6 +44,15 @@ function isSafeRelativePath(value) {
     && !value.includes("\\")
     && !path.posix.isAbsolute(value)
     && !value.split("/").some((part) => part === "" || part === "." || part === "..");
+}
+
+function isFile(file) {
+  try {
+    return statSync(file).isFile();
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return false;
+    throw error;
+  }
 }
 
 function parseScalar(value, file, line) {
@@ -252,8 +261,8 @@ export function validateContent(repository) {
         errors.push(`${label}：资源 ${asset} 被重复登记，请明确它属于哪一项许可`);
       }
       registeredAssets.add(asset);
-      if (!existsSync(path.join(repository.root, asset))) {
-        errors.push(`${label}：登记的资源不存在：${asset}`);
+      if (!isFile(path.join(repository.root, asset))) {
+        errors.push(`${label}：登记的资源不存在或不是文件：${asset}`);
       }
     }
   }
@@ -385,8 +394,8 @@ export function validateContent(repository) {
     }
     for (const [kind, resourcePath] of [["起始资源", expectedStarter], ["参考实现", expectedSolution]]) {
       const entry = path.join(repository.root, "public", ...resourcePath.split("/"), ...data.resources.entryFile.split("/"));
-      if (!existsSync(entry)) {
-        errors.push(`${project.path}：${kind}缺少入口文件 ${toPosix(path.relative(repository.root, entry))}`);
+      if (!isFile(entry)) {
+        errors.push(`${project.path}：${kind}缺少入口文件或入口不是文件：${toPosix(path.relative(repository.root, entry))}`);
       }
     }
   }
@@ -569,7 +578,7 @@ export async function generateInventory(root = process.cwd(), { check = false } 
         errors.push(`${relativePath} 缺失，请运行 npm run content:inventory`);
         continue;
       }
-      if (actual !== expected) {
+      if (actual.replace(/\r\n?/g, "\n") !== expected) {
         errors.push(`${relativePath} 与当前项目内容不一致，请运行 npm run content:inventory 后提交更新`);
       }
     } else {
@@ -605,6 +614,8 @@ export async function scaffoldProject(root = process.cwd(), options) {
     throw new ContentToolError(["--slug 必须使用小写字母、数字和单连字符，且不能包含目录"]);
   }
   if (!isNonemptyString(title)) throw new ContentToolError(["--title 不能为空"]);
+  if (title.length > 40) throw new ContentToolError(["--title 不能超过 40 个字符"]);
+  if (!normalizeTitle(title)) throw new ContentToolError(["--title 规范化后不能为空，请使用可区分的文字"]);
 
   const repository = await readContent(root);
   const errors = validateContent(repository);
@@ -714,17 +725,55 @@ export async function scaffoldProject(root = process.cwd(), options) {
     registeredAt: options.date ?? new Date().toISOString().slice(0, 10),
   };
 
-  await mkdir(path.join(root, resourceRoot, "starter"), { recursive: true });
-  await mkdir(path.join(root, resourceRoot, "solution"), { recursive: true });
-  await writeFile(path.join(root, projectPath), frontmatter, { encoding: "utf8", flag: "wx" });
-  await writeFile(path.join(root, resourceRoot, "starter/.gitkeep"), "", { flag: "wx" });
-  await writeFile(path.join(root, resourceRoot, "solution/.gitkeep"), "", { flag: "wx" });
-  await writeFile(
-    path.join(root, "content/sources.json"),
-    `${JSON.stringify([...repository.sources, source], null, 2)}\n`,
-    "utf8",
-  );
-  await generateInventory(root);
+  const rollbackPaths = ["content/sources.json", inventoryJsonPath, inventoryMarkdownPath];
+  const snapshots = new Map();
+  for (const relativePath of rollbackPaths) {
+    try {
+      snapshots.set(relativePath, await readFile(path.join(root, relativePath), "utf8"));
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      snapshots.set(relativePath, null);
+    }
+  }
+
+  try {
+    await mkdir(path.join(root, resourceRoot, "starter"), { recursive: true });
+    await mkdir(path.join(root, resourceRoot, "solution"), { recursive: true });
+    await writeFile(path.join(root, projectPath), frontmatter, { encoding: "utf8", flag: "wx" });
+    await writeFile(path.join(root, resourceRoot, "starter/.gitkeep"), "", { flag: "wx" });
+    await writeFile(path.join(root, resourceRoot, "solution/.gitkeep"), "", { flag: "wx" });
+    await writeFile(
+      path.join(root, "content/sources.json"),
+      `${JSON.stringify([...repository.sources, source], null, 2)}\n`,
+      "utf8",
+    );
+    await generateInventory(root);
+  } catch (error) {
+    const rollbackErrors = [];
+    for (const relativePath of [projectPath, resourceRoot]) {
+      try {
+        await rm(path.join(root, relativePath), { recursive: true, force: true });
+      } catch (rollbackError) {
+        rollbackErrors.push(`${relativePath}：${rollbackError.message}`);
+      }
+    }
+    for (const [relativePath, content] of snapshots) {
+      try {
+        if (content === null) {
+          await rm(path.join(root, relativePath), { force: true });
+        } else {
+          await writeFile(path.join(root, relativePath), content, "utf8");
+        }
+      } catch (rollbackError) {
+        rollbackErrors.push(`${relativePath}：${rollbackError.message}`);
+      }
+    }
+    if (rollbackErrors.length > 0) {
+      const messages = error instanceof ContentToolError ? error.messages : [error.message];
+      throw new ContentToolError([...messages, "脚手架失败后回滚不完整：", ...rollbackErrors]);
+    }
+    throw error;
+  }
 
   return { projectPath, resourceRoot, sourceId, status: "draft" };
 }

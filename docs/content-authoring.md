@@ -8,6 +8,7 @@
 - `content/inventory.md`：供评审阅读的表格。
 - 两份文件都由 `npm run content:inventory` 生成，不要手动编辑。
 - `npm run check:content-inventory` 会运行测试、检查内容并拒绝过期清单；该命令已接入 `npm run validate`。
+- 生成物在 `.gitattributes` 中固定使用 LF；一致性检查同时接受工作树中的 CRLF 换行，但内容差异仍会失败。
 
 PR0 当前输出为：项目总数 `1`，完整项目 `0`，`example` 为 `1`，`draft` 和 `published` 均为 `0`。`greeting-card` 明确保持短示例身份，不通过修改统计口径凑完整项目数。
 
@@ -33,6 +34,8 @@ npm run content:new -- \
 3. 创建 `public/projects/wind-story/starter/` 和 `solution/`，以 `.gitkeep` 保留空目录。
 4. 在 `content/sources.json` 添加原创课程登记骨架，并登记项目 MDX 路径。
 5. 自动更新两份清单。`order` 取当前最大值加一，不要求全局连续。
+
+标题为空、规范化后为空或超过 40 字时，命令会在首次写盘前拒绝。后续写入或清单生成失败时，会清理本次项目与资源目录，并恢复来源登记和清单原文件，修复原因后可直接重试。
 
 可选参数：
 
