@@ -20,6 +20,16 @@ async function loadCore(slug, variant, names) {
   return context.core;
 }
 
+function assertDeliveryCoordinates(state, config) {
+  for (const position of [...state.path, state.position]) {
+    assert.ok(Number.isInteger(position.x), `横坐标必须是整数，实际为 ${position.x}`);
+    assert.ok(Number.isInteger(position.y), `纵坐标必须是整数，实际为 ${position.y}`);
+    assert.ok(position.x >= 0 && position.x < config.columns, "横坐标必须留在网格内");
+    assert.ok(position.y >= 0 && position.y < config.rows, "纵坐标必须留在网格内");
+    assert.equal(config.obstacles.some((obstacle) => obstacle.x === position.x && obstacle.y === position.y), false, "路径不能进入路障格");
+  }
+}
+
 test("两个完整课程包含小步学习、明确任务、理解检查和自主挑战", async () => {
   for (const project of projects) {
     const content = await readFile(`src/content/projects/${project.slug}.mdx`, "utf8");
@@ -82,10 +92,12 @@ test("送包裹起始版定位第三条路障错误，参考版成功送达", as
   assert.equal(starterResult.lastCommandIndex, 2);
   assert.equal(starterResult.position.x, 2);
   assert.equal(starterResult.position.y, 4);
+  assertDeliveryCoordinates(starterResult, starter.deliveryConfig);
   assert.equal(solutionResult.status, "arrived");
   assert.equal(solutionResult.position.x, 4);
   assert.equal(solutionResult.position.y, 0);
   assert.equal(solutionResult.commandIndex, 8);
+  assertDeliveryCoordinates(solutionResult, solution.deliveryConfig);
 });
 
 test("送包裹核心处理边界、非法命令、未完成路线和另一条正确路线", async () => {
@@ -96,6 +108,24 @@ test("送包裹核心处理边界、非法命令、未完成路线和另一条�
   assert.equal(core.runDelivery(["向右"], core.deliveryConfig).status, "unfinished");
   const alternate = ["向上", "向上", "向上", "向右", "向右", "向右", "向右", "向上"];
   assert.equal(core.runDelivery(alternate, core.deliveryConfig).status, "arrived");
+});
+
+test("起始版和参考版拒绝特殊非法命令并保持全部坐标不变量", async () => {
+  const names = ["deliveryConfig", "runDelivery"];
+  const illegalCommands = ["toString", "constructor", "__proto__", "hasOwnProperty", "", null, 7, {}];
+  for (const variant of variants) {
+    const core = await loadCore("robot-parcel", variant, names);
+    for (const command of illegalCommands) {
+      const result = core.runDelivery([command, "向右", "向右"], core.deliveryConfig);
+      assert.equal(result.status, "invalid", `${variant} 应拒绝 ${String(command)}`);
+      assert.equal(result.commandIndex, 1);
+      assert.equal(result.position.x, core.deliveryConfig.start.x);
+      assert.equal(result.position.y, core.deliveryConfig.start.y);
+      assert.equal(result.path.length, 1);
+      assert.match(result.message, /不是认识的命令/);
+      assertDeliveryCoordinates(result, core.deliveryConfig);
+    }
+  }
 });
 
 test("避障小车两个版本均到达终点，安全距离改变首次换道位置", async () => {
@@ -141,6 +171,42 @@ test("避障核心处理碰撞、双车道阻塞和循环次数上限", async ()
   assert.equal(limited.state.status, "limit");
   assert.equal(limited.state.steps, 3);
   assert.equal(limited.history.length, 3);
+});
+
+test("避障课程步骤 5 与参考规则下的先换道再停车行为一致", async () => {
+  const core = await loadCore("obstacle-car", "solution", ["carEnvironment", "carRules", "runCarSimulation"]);
+  assert.equal(core.carRules.safeDistance, 2);
+  const blockedEnvironment = {
+    ...core.carEnvironment,
+    obstacles: [...core.carEnvironment.obstacles, { x: 2, lane: 0 }],
+  };
+  const result = core.runCarSimulation(blockedEnvironment, core.carRules);
+  const finalActions = Array.from(result.history.slice(-2), (item) => item.action);
+  const finalSensors = Array.from(result.history.slice(-2), (item) => item.sensor);
+  assert.deepEqual(finalActions, ["向上绕障", "停车等待"]);
+  assert.deepEqual(finalSensors, [2, 1]);
+  assert.equal(result.state.x, 1);
+  assert.equal(result.state.lane, 0);
+
+  const content = await readFile("src/content/projects/obstacle-car.mdx", "utf8");
+  const stepFive = content.split("### 步骤 5：堵住另一条车道")[1].split("### 步骤 6：")[0];
+  assert.match(stepFive, /前方 2 格有路障；向上绕障/);
+  assert.match(stepFive, /下一次循环重新读取传感器/);
+  assert.match(stepFive, /前方 1 格有路障/);
+  assert.match(stepFive, /第 2 格、上方车道/);
+});
+
+test("统一 validate 串接章节核心测试和构建后检查", async () => {
+  const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+  assert.equal(packageJson.scripts["check:robotics"], "node --test scripts/check-robotics-projects.test.mjs");
+  assert.equal(packageJson.scripts["check:robotics-build"], "node scripts/check-robotics-build.mjs");
+  const validateSteps = packageJson.scripts.validate.split(" && ");
+  assert.ok(validateSteps.indexOf("npm run check:robotics") > validateSteps.indexOf("npm run check:content"));
+  assert.ok(validateSteps.indexOf("npm run check:robotics") < validateSteps.indexOf("npm run build"));
+  assert.ok(validateSteps.indexOf("npm run check:robotics-build") > validateSteps.indexOf("npm run build"));
+  for (const workflow of [".github/workflows/ci.yml", ".github/workflows/deploy.yml"]) {
+    assert.match(await readFile(workflow, "utf8"), /npm run validate/);
+  }
 });
 
 test("参考版与起始版不同，许可登记中的本章节资源全部存在", async () => {

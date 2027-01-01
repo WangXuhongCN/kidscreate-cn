@@ -12,9 +12,9 @@
 ## 专属验证
 
 ```bash
-node --test scripts/check-robotics-projects.test.mjs
+npm run check:robotics
 npm run validate
-node scripts/check-robotics-build.mjs
+npm run check:robotics-build
 ```
 
-核心测试覆盖送达与避障主路径、非法命令、网格边界、未完成路线、传感器范围、碰撞、双车道阻塞和循环次数上限。构建检查只覆盖本章节新增页面、课程链接与静态资源，不修改共享检查脚本或全站索引。
+核心测试覆盖送达与避障主路径、特殊非法命令、坐标不变量、网格边界、未完成路线、传感器范围、碰撞、双车道阻塞、课程步骤 5 行为一致性和循环次数上限。`validate` 会在构建前运行章节核心测试，在构建后运行章节构建检查；CI 与部署工作流均调用同一命令，任何检查失败都会以非零状态退出。构建检查只覆盖本章节新增页面、课程链接与静态资源，不修改共享检查脚本或全站索引。

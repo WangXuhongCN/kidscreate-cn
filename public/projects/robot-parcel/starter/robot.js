@@ -37,7 +37,9 @@ function createDeliveryState(config = deliveryConfig) {
 }
 
 function applyDeliveryCommand(state, command, config = deliveryConfig) {
-  const direction = deliveryDirections[command];
+  const direction = typeof command === "string" && Object.hasOwn(deliveryDirections, command)
+    ? deliveryDirections[command]
+    : null;
   const base = {
     ...state,
     lastCommandIndex: state.commandIndex,
