@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>中文押韵实验室</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="rhyme.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">字符串 · 列表 · 条件</p>
+        <h1>中文押韵实验室</h1>
+        <p>选一组韵脚，用词语零件组装诗句，再让规则检查句尾。</p>
+      </header>
+
+      <section class="panel" aria-labelledby="make-title">
+        <h2 id="make-title">第一步：组装一句</h2>
+        <label for="rhyme-select">选择韵脚</label>
+        <select id="rhyme-select"></select>
+        <button id="make-line" type="button">组装下一句</button>
+        <p class="hint">每一次都会按顺序更换主体和句尾，不是随机抽一句话。</p>
+        <output id="made-line" class="verse" aria-live="polite">还没有组装诗句。</output>
+        <p id="make-count">已经组装 0 句</p>
+      </section>
+
+      <section class="panel" aria-labelledby="check-title">
+        <h2 id="check-title">第二步：检查句尾</h2>
+        <label for="line-input">输入一句 5—20 个字符的原创诗句</label>
+        <textarea id="line-input" rows="3" maxlength="40" placeholder="例如：月光亲吻小窗。"></textarea>
+        <button id="check-line" type="button">检查这句</button>
+        <p id="check-result" class="result" aria-live="polite">检查结果会出现在这里。</p>
+      </section>
+
+      <details class="panel">
+        <summary>查看本实验的规则</summary>
+        <p>程序只使用页面里给出的韵脚数据。它会去掉句尾标点和空格，再检查最后一个字是否出现在当前韵脚组的句尾列表中；这不是完整的拼音识别器。</p>
+        <p>诗句请自己创作，不抄写现成作品，也不需要填写任何真实姓名。</p>
+      </details>
+    </main>
+  </body>
+</html>

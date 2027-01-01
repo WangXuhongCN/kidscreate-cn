@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>班级词语接龙</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="chain.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">列表 · 条件 · 状态 · 轮流交互</p>
+        <h1>班级词语接龙</h1>
+        <p>两队共用一块屏幕。用上一个词的最后一个字，接出下一个词的第一个字。</p>
+      </header>
+
+      <section class="scoreboard" aria-label="比分与当前状态">
+        <div>
+          <span id="player-0">彩虹队</span>
+          <strong id="score-0">0</strong>
+        </div>
+        <div>
+          <span id="player-1">云朵队</span>
+          <strong id="score-1">0</strong>
+        </div>
+        <p>每队目标：<strong id="goal">3</strong> 分</p>
+      </section>
+
+      <section class="panel current" aria-live="polite">
+        <p>现在轮到 <strong id="current-player">彩虹队</strong></p>
+        <p>请接这个词</p>
+        <output id="current-word">天空</output>
+        <p id="used-count">已经使用 1 个词</p>
+      </section>
+
+      <section class="panel">
+        <form id="word-form">
+          <label for="word-input">输入词表中的一个词</label>
+          <div class="entry-row">
+            <input id="word-input" type="text" autocomplete="off" placeholder="例如：空气">
+            <button id="submit-word" type="submit">提交词语</button>
+          </div>
+        </form>
+        <p id="message" class="message" aria-live="polite">请彩虹队先接“天空”。</p>
+        <div class="actions">
+          <button id="check-stuck" type="button" class="secondary">检查是否无词可接</button>
+          <button id="restart" type="button" class="secondary">重新开始</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>接龙记录</h2>
+        <p id="history">起始词：天空</p>
+        <details>
+          <summary>打开本局词表</summary>
+          <p id="word-list"></p>
+        </details>
+      </section>
+
+      <aside class="note">
+        只能使用本局词表中的常见词，不能重复使用。程序按字的首尾相接，不猜测词义，也不联网查词。队名已经写好，不输入真实学生姓名。
+      </aside>
+    </main>
+  </body>
+</html>
