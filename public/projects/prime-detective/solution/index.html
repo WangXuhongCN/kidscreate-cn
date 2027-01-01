@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>质数侦探社：星空分局</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="detective.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">数学与逻辑 · 参考作品</p>
+        <h1>星空分局</h1>
+        <p id="opening">每颗星星都有一个数字编号。启动因数探测器，找出只能被 1 和自己整除的星号。</p>
+      </header>
+
+      <section class="panel case-panel" aria-labelledby="case-title">
+        <h2 id="case-title">扫描星号</h2>
+        <form id="number-form" novalidate>
+          <label for="number-input">输入 0–100 的整数</label>
+          <div class="input-row">
+            <input id="number-input" name="number" type="number" min="0" max="100" step="1" value="25" required />
+            <button type="submit">启动探测器</button>
+          </div>
+        </form>
+        <div class="case-report" aria-live="polite" aria-atomic="true">
+          <p id="detective-result" class="result" data-kind="waiting">探测器等待启动</p>
+          <p id="evidence">扫描完成后，这里会展示一条因数证据。</p>
+        </div>
+      </section>
+
+      <section class="panel lab-panel" aria-labelledby="lab-title">
+        <h2 id="lab-title">探测器校准室</h2>
+        <p>先告诉程序正确答案，再让它自己检查。边界数字和平方数也要参加校准。</p>
+        <button id="run-tests" type="button">开始校准</button>
+        <p id="test-summary" class="test-summary" aria-live="polite">等待第一次校准。</p>
+        <ul id="test-list" class="test-list" aria-label="测试用例结果"></ul>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再启动因数探测器。</noscript>
+    </main>
+  </body>
+</html>

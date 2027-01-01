@@ -1,0 +1,144 @@
+:root {
+  color: #f4f1ff;
+  background: #171c3a;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(760px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+}
+
+header {
+  text-align: center;
+}
+
+.eyebrow {
+  color: #b9c8ff;
+  font-weight: 700;
+}
+
+h1 {
+  margin-block: 0.25rem;
+  color: #ffe89a;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+h2 {
+  margin-top: 0;
+  color: #3e356f;
+}
+
+.panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 2px solid #7771aa;
+  border-radius: 1.5rem;
+  background: #f8f6ff;
+  color: #302a53;
+  box-shadow: 0 8px 0 #2d3159;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+input {
+  width: min(180px, 100%);
+  min-height: 52px;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid #7771aa;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #302a53;
+  font-size: 1.25rem;
+}
+
+button {
+  min-height: 48px;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #6556a5;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4b3d86;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #e49a32;
+  outline-offset: 3px;
+}
+
+.case-report {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 6px solid #e49a32;
+  border-radius: 0.5rem;
+  background: #fff5d9;
+}
+
+.result {
+  margin-top: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.case-report p:last-child {
+  margin-bottom: 0;
+}
+
+.lab-panel {
+  background: #eeebff;
+}
+
+.test-summary {
+  font-weight: 800;
+}
+
+.test-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.test-list li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #ddd7fa;
+}
+
+@media (max-width: 440px) {
+  .input-row button,
+  input {
+    width: 100%;
+  }
+}

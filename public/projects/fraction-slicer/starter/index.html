@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>分数切切乐</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="fraction.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">数学与逻辑 · 互动作品</p>
+        <h1>分数切切乐</h1>
+        <p id="opening">把星光派切成同样大的块，点亮几块，看看分数怎样变化。</p>
+      </header>
+
+      <section class="panel" aria-labelledby="cut-title">
+        <h2 id="cut-title">先来切一派</h2>
+        <div class="cut-controls" role="group" aria-label="选择总块数">
+          <button id="cut-2" type="button">切成 2 块</button>
+          <button id="cut-4" type="button">切成 4 块</button>
+          <button id="cut-6" type="button">切成 6 块</button>
+          <button id="cut-8" type="button">切成 8 块</button>
+        </div>
+        <p class="hint">点一块可以点亮，再点一次就会取消。</p>
+        <div id="slices" class="slices" aria-label="6 块等大的星光派"></div>
+      </section>
+
+      <section class="panel scoreboard" aria-live="polite" aria-atomic="true">
+        <p>你点亮的部分</p>
+        <div class="fraction" aria-label="分数">
+          <span id="numerator">0</span>
+          <span class="fraction-line" aria-hidden="true"></span>
+          <span id="denominator">6</span>
+        </div>
+        <p id="fraction-words">6 块中点亮了 0 块</p>
+        <p id="feedback" class="feedback" data-rule="zero">先点亮一块，看看分子会怎样变化。</p>
+        <button id="reset" class="reset" type="button">清空重选</button>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再来切星光派。</noscript>
+    </main>
+  </body>
+</html>
