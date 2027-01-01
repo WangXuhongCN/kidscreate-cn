@@ -124,3 +124,64 @@ test("参考答案与起始版本不同，来源登记中的资源全部存在",
   assert.ok(ids.has("original-pr1-forest-letter-course"));
   assert.ok(ids.has("original-pr1-forest-letter-code"));
 });
+
+test("PR5e 虚构数据与逻辑代码分别登记并使用匹配许可", async () => {
+  const projects = [
+    {
+      slug: "weather-observer",
+      dataFile: "weather-data.js",
+      logicFile: "weather.js",
+      globalName: "weatherData",
+      dataKey: "observations",
+      courseSourceId: "original-pr5e-weather-observer-course",
+      codeSourceId: "original-pr5e-weather-observer-code",
+    },
+    {
+      slug: "color-detector",
+      dataFile: "color-data.js",
+      logicFile: "color.js",
+      globalName: "colorData",
+      dataKey: "testColors",
+      courseSourceId: "original-pr5e-color-detector-course",
+      codeSourceId: "original-pr5e-color-detector-code",
+    },
+  ];
+  const sources = JSON.parse(await readFile("content/sources.json", "utf8"));
+
+  for (const project of projects) {
+    const courseSource = sources.find((source) => source.id === project.courseSourceId);
+    const codeSource = sources.find((source) => source.id === project.codeSourceId);
+    assert.equal(courseSource.license, "CC BY-SA 4.0");
+    assert.equal(codeSource.license, "Apache-2.0");
+
+    const course = await readFile(`src/content/projects/${project.slug}.mdx`, "utf8");
+    assert.ok(course.includes(`\`${project.dataFile}\` 中的虚构数据采用 CC BY-SA 4.0，其余 HTML、CSS 和 JavaScript 示例代码采用 Apache-2.0`), `${project.slug} 课程许可声明不明确`);
+
+    for (const variant of variants) {
+      const directory = `public/projects/${project.slug}/${variant}`;
+      const dataAsset = `${directory}/${project.dataFile}`;
+      assert.ok(courseSource.assets.includes(dataAsset), `${dataAsset} 必须登记为 CC BY-SA 数据资产`);
+      assert.equal(codeSource.assets.includes(dataAsset), false, `${dataAsset} 不得同时登记为 Apache-2.0 代码资产`);
+
+      for (const codeFile of ["index.html", "style.css", project.logicFile]) {
+        const codeAsset = `${directory}/${codeFile}`;
+        assert.ok(codeSource.assets.includes(codeAsset), `${codeAsset} 必须登记为 Apache-2.0 代码资产`);
+        assert.equal(courseSource.assets.includes(codeAsset), false, `${codeAsset} 不得同时登记为 CC BY-SA 课程资产`);
+      }
+
+      const html = await readFile(`${directory}/index.html`, "utf8");
+      const dataTag = `<script src="${project.dataFile}" defer></script>`;
+      const logicTag = `<script src="${project.logicFile}" defer></script>`;
+      assert.ok(html.includes(dataTag), `${variant} 缺少数据资源脚本`);
+      assert.ok(html.indexOf(dataTag) < html.indexOf(logicTag), `${variant} 数据必须先于逻辑代码加载`);
+
+      const dataSource = await readFile(dataAsset, "utf8");
+      assert.match(dataSource, new RegExp(`window\\.${project.globalName}\\s*=`), `${dataAsset} 缺少独立数据导出`);
+      assert.match(dataSource, new RegExp(`${project.dataKey}:`), `${dataAsset} 缺少数据集合`);
+
+      const logicSource = await readFile(`${directory}/${project.logicFile}`, "utf8");
+      assert.match(logicSource, new RegExp(`window\\.${project.globalName}`), `${project.logicFile} 必须读取独立数据资源`);
+      assert.doesNotMatch(logicSource, new RegExp(`const ${project.dataKey}\\s*=\\s*\\[`), `${project.logicFile} 不应继续内嵌数据集合`);
+    }
+  }
+});

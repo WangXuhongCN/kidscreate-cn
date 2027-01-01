@@ -54,7 +54,9 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "changes": "原创，无第三方改动；天气记录全部为虚构练习数据",
     "assets": [
-      "src/content/projects/weather-observer.mdx"
+      "src/content/projects/weather-observer.mdx",
+      "public/projects/weather-observer/starter/weather-data.js",
+      "public/projects/weather-observer/solution/weather-data.js"
     ],
     "registeredAt": "2027-01-01"
   },
@@ -87,7 +89,9 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "changes": "原创，无第三方改动；颜色名称与测试数据全部为虚构练习内容",
     "assets": [
-      "src/content/projects/color-detector.mdx"
+      "src/content/projects/color-detector.mdx",
+      "public/projects/color-detector/starter/color-data.js",
+      "public/projects/color-detector/solution/color-data.js"
     ],
     "registeredAt": "2027-01-01"
   },

@@ -35,7 +35,7 @@ sourceId: original-pr5e-color-detector-course
 ## 准备什么
 
 - 不需要会编程，也不需要安装编程软件或下载图片。
-- 请大人帮你把 `starter` 文件夹里的三个文件放在电脑的同一个文件夹中；如果你已经在仓库里学习，可以直接打开 `public/projects/color-detector/starter/`。
+- 请大人帮你把 `starter` 文件夹里的四个文件放在电脑的同一个文件夹中；如果你已经在仓库里学习，可以直接打开 `public/projects/color-detector/starter/`。
 - 用文本编辑器打开文件。修改后保存，再回到浏览器刷新页面。
 - 当前阶段用本地文件修改和运行，不会上传测试数据或保存你的修改。
 
@@ -45,9 +45,10 @@ sourceId: original-pr5e-color-detector-course
 | --- | --- |
 | `starter/index.html` | 实验说明、测试按钮、结果统计和卡片的位置 |
 | `starter/style.css` | 让色块和对错结果清楚易读，本次不用修改 |
-| `starter/color.js` | 虚构测试颜色、人工分类规则和测试动作 |
+| `starter/color-data.js` | 原创虚构测试颜色和预先标好的答案 |
+| `starter/color.js` | 人工分类规则和测试动作 |
 
-三个文件必须留在同一个文件夹中。色块由浏览器根据数值画出，不访问外部素材或 CDN。
+四个文件必须留在同一个文件夹中。色块由浏览器根据数值画出，不访问外部素材或 CDN。
 
 ## 六个短步骤
 
@@ -57,7 +58,7 @@ sourceId: original-pr5e-color-detector-course
 
 ### 步骤 2：加一种自己的测试颜色
 
-打开 `color.js`，找到 `testColors`。在最后一项后面另起一行加入：
+打开 `color-data.js`，找到 `testColors`。在最后一项后面另起一行加入：
 
 `{ name: "西瓜红", red: 230, green: 80, blue: 90, expected: "红色" },`
 
@@ -65,7 +66,7 @@ sourceId: original-pr5e-color-detector-course
 
 ### 步骤 3：让草莓粉也能被识别
 
-找到 `recognizeColor` 里的第一条规则。它要求红色数值至少为 180，同时绿色和蓝色都不能太高。把 `color.green <= 110` 改成 `color.green <= 150`，再把同一行的 `color.blue <= 110` 改成 `color.blue <= 160`。保存、刷新、重新测试，草莓粉应该答对，总错误数减少 1。
+打开 `color.js`，找到 `recognizeColor` 里的第一条规则。它要求红色数值至少为 180，同时绿色和蓝色都不能太高。把 `color.green <= 110` 改成 `color.green <= 150`，再把同一行的 `color.blue <= 110` 改成 `color.blue <= 160`。保存、刷新、重新测试，草莓粉应该答对，总错误数减少 1。
 
 ### 步骤 4：给紫色补一条规则
 
@@ -102,7 +103,7 @@ sourceId: original-pr5e-color-detector-course
 
 先完成自己的版本，再[打开参考答案](solution/)比较。参考答案包含 13 种测试颜色、修正后的红色、绿色和蓝色规则，以及新增的紫色规则，这组测试全部答对。它只回答当前测试，不宣称能识别世界上的所有颜色。
 
-参考文件位于 `public/projects/color-detector/solution/`，同样由 `index.html`、`style.css` 和 `color.js` 组成。你可以只比较一处规则，不必重写整个文件。
+参考文件位于 `public/projects/color-detector/solution/`，同样由 `index.html`、`style.css`、`color-data.js` 和 `color.js` 组成。你可以只比较一处规则，不必重写整个文件。
 
 ## 再创作挑战：给识别器出难题
 
@@ -110,4 +111,4 @@ sourceId: original-pr5e-color-detector-course
 
 ## 来源与许可
 
-课程文字、学习设计、虚构测试数据、HTML、CSS 和 JavaScript 均为童创星球原创，没有使用第三方素材。课程文字与虚构数据采用 CC BY-SA 4.0，示例代码采用 Apache-2.0；登记见 `content/sources.json`。
+课程文字、学习设计、虚构测试数据、HTML、CSS 和 JavaScript 均为童创星球原创，没有使用第三方素材。课程文字与 `color-data.js` 中的虚构数据采用 CC BY-SA 4.0，其余 HTML、CSS 和 JavaScript 示例代码采用 Apache-2.0；登记见 `content/sources.json`。
