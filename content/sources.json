@@ -44,5 +44,71 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5j-robot-parcel-course",
+    "kind": "original",
+    "title": "机器人送包裹（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/robot-parcel.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5j-robot-parcel-code",
+    "kind": "original",
+    "title": "机器人送包裹（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/robot-parcel/starter/index.html",
+      "public/projects/robot-parcel/starter/style.css",
+      "public/projects/robot-parcel/starter/robot.js",
+      "public/projects/robot-parcel/solution/index.html",
+      "public/projects/robot-parcel/solution/style.css",
+      "public/projects/robot-parcel/solution/robot.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5j-obstacle-car-course",
+    "kind": "original",
+    "title": "自动避障小车（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/obstacle-car.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5j-obstacle-car-code",
+    "kind": "original",
+    "title": "自动避障小车（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/obstacle-car/starter/index.html",
+      "public/projects/obstacle-car/starter/style.css",
+      "public/projects/obstacle-car/starter/car.js",
+      "public/projects/obstacle-car/solution/index.html",
+      "public/projects/obstacle-car/solution/style.css",
+      "public/projects/obstacle-car/solution/car.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

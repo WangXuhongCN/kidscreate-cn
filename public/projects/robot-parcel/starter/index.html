@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>机器人送包裹</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="robot.js" defer></script>
+  </head>
+  <body>
+    <main class="project">
+      <header class="intro">
+        <p class="eyebrow">网格 · 命令序列 · 调试</p>
+        <h1>机器人送包裹</h1>
+        <p>修改命令清单，帮网格里的机器人把包裹送到右上角。这只是浏览器模拟，不会连接或控制真实机器人。</p>
+      </header>
+      <section class="playground" aria-label="送包裹模拟器">
+        <div>
+          <div id="grid" class="grid" role="img" aria-label="五行五列的送包裹网格"></div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="legend-robot"></i>机器人</span>
+            <span><i class="legend-rock"></i>路障</span>
+            <span><i class="legend-target"></i>收货点</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>命令清单</h2>
+          <ol id="command-list" class="commands"></ol>
+          <div class="actions">
+            <button id="step-button" type="button">执行一步</button>
+            <button id="run-button" type="button">执行全部</button>
+            <button id="reset-button" class="secondary" type="button">重新开始</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <p class="hint">打不开路时，从第一条命令开始逐条检查。先找到“走错的那一条”，不要一次改掉全部命令。</p>
+        </div>
+      </section>
+      <noscript>请启用 JavaScript 后再运行这个浏览器模拟。</noscript>
+    </main>
+  </body>
+</html>
