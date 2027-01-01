@@ -1,0 +1,101 @@
+---
+title: 网页立体贺卡
+summary: 用 CSS 3D 制作能翻转的双面贺卡，调整视角与图层距离，看见网页里的空间层次。
+ageMin: 8
+ageMax: 12
+durationMinutes: 60
+difficulty: 入门
+learningGoals:
+  - 区分贺卡封面、内页和封面前后的空间图层
+  - 观察 perspective、rotateY 与 translateZ 带来的视觉变化
+  - 修改中文祝福、颜色和初始景深并验证翻转效果
+tools:
+  - 一台能打开网页的电脑
+  - 支持 CSS 3D 的现代浏览器
+  - 能保存纯文本的编辑器
+resources:
+  starterPath: projects/spatial-card/starter/
+  solutionPath: projects/spatial-card/solution/
+  entryFile: index.html
+tags:
+  - CSS 3D
+  - 网页设计
+  - 空间层次
+order: 17
+status: published
+sourceId: original-pr5h-spatial-card-course
+---
+
+## 最后会做出什么
+
+你会完成一张能在浏览器里翻转的双面贺卡。封面上的太阳、星星、山坡和祝福文字位于不同空间层；打开后，可以在内页读到自己的中文祝福。它使用浏览器原生的 HTML、CSS 和 JavaScript，不需要 3D 引擎。
+
+[先打开起始作品](starter/)，按“打开贺卡”，再拖动两个滑块。封面图形全部由原创 CSS 形状组成，不需要下载图片。
+
+## 准备什么
+
+- 不需要会编程，也不需要安装编程软件。
+- 请大人帮你把 `starter` 文件夹里的三个文件放在电脑的同一个文件夹中；如果你已经在仓库里学习，可以直接打开 `public/projects/spatial-card/starter/`。
+- 用文本编辑器打开文件。修改后保存，再回到浏览器刷新页面。
+- 当前阶段用本地文件修改和运行，还没有网页内编辑器，也不会上传或保存你的作品。
+
+## 起始文件
+
+| 文件 | 这次用它做什么 |
+| --- | --- |
+| `starter/index.html` | 封面与内页的文字、滑块和翻转按钮 |
+| `starter/style.css` | 贺卡颜色、CSS 形状、`perspective` 和 3D 图层 |
+| `starter/card.js` | 初始景深、初始视角和按钮、滑块的动作 |
+
+三个文件必须留在同一个文件夹中。作品只使用本文件夹的文件，不访问外部素材、字体或 CDN。
+
+## 六个短步骤
+
+### 步骤 1：先运行，找到两面和三层
+
+打开起始作品，按一次“打开贺卡”，再按一次“合上看封面”。把“空间层次”调到 `0`，封面会变平；再调到 `40`，并拖动“左右看看”。说出封面和内页有什么不同，以及哪些图形看起来更近。
+
+### 步骤 2：写下你的祝福
+
+用编辑器打开 `index.html`，找到 `id="front-title"`、`id="recipient"` 和 `id="message"`。分别修改封面标题、收信人和内页祝福，只替换标签之间的中文，保留标签和 `id`。保存、刷新、翻转一次，确认两面都变成你的文字。
+
+### 步骤 3：换一组贺卡颜色
+
+打开 `style.css`，找到 `.sun` 中的 `--layer-color: #ffd166`，把 `#ffd166` 换成另一种十六进制颜色，例如 `#ff8fa3`。再找到 `.hill-front` 的 `background`，也换一种颜色。保存并刷新，检查文字是否仍然清楚。
+
+### 步骤 4：改变初始空间距离
+
+打开 `card.js`，找到 `initialDepth: 24`，只把 `24` 改成 `8` 或 `36`。保存并刷新，观察滑块的初始位置和封面层次。`updateDepth` 会把这个数值分配给近、中、远三层，所以只需要修改这一个数字。
+
+### 步骤 5：移动一颗前景星星
+
+回到 `style.css`，找到 `.star-one`，修改 `top` 或 `left` 的百分比。例如把 `left: 16%` 改成 `left: 42%`。保存、刷新，左右转动贺卡。星星仍保留自己的 `translateZ`，改变平面位置不会取消它的空间层。
+
+### 步骤 6：完整检查两面和空间层
+
+先把“空间层次”调到 `0`，再调大，确认层次能恢复；再打开贺卡读完整祝福，最后合上看封面。刷新页面，确认你修改的初始景深仍然有效。按钮、两个滑块和两面文字都正常，就完成了。
+
+## 理解检查
+
+先不要看参考答案，试着用自己的话回答：
+
+**`perspective`、封面图形上的 `translateZ` 和整张贺卡的 `rotateY(180deg)` 分别负责什么？为什么只写 `translateZ`，却不给外层设置透视，空间感会不明显？**
+
+<details>
+  <summary>想好后，再看一种参考说法</summary>
+  <p><code>perspective</code> 决定观察者看空间场景的透视效果；<code>translateZ</code> 让封面的不同图形离观察者有不同的距离；<code>rotateY(180deg)</code> 把整张贺卡转到另一面。缺少透视时，前后距离不容易形成近大远小和转动时的层次差异。</p>
+</details>
+
+## 参考答案
+
+先完成自己的版本，再[打开参考答案](solution/)比较。参考答案把生日贺卡改成了“星愿贺卡”，使用夜空配色、不同祝福和更大的初始景深；它不是唯一正确的作品，也不需要照抄。
+
+参考文件位于 `public/projects/spatial-card/solution/`，同样由 `index.html`、`style.css` 和 `card.js` 组成。后续互动运行器可分别读取 `resources.starterPath` 与 `resources.solutionPath`，以 `index.html` 为入口加载这两个版本。
+
+## 再创作挑战：为一次聚会设计立体邀请卡
+
+选择生日、读书分享会或家庭音乐会中的一个主题，重新设计封面标题和内页邀请文字。至少保留三个能辨认的空间层，再调整两种颜色和一个图形的位置。完成后，请一位同伴先操作滑块、再翻转贺卡，让他说说哪一层最突出、邀请信息是否读得清楚。
+
+## 来源与许可
+
+课程文字、学习设计、HTML、CSS、JavaScript 和 CSS 形状插图均为童创星球原创，没有使用第三方素材。课程文字采用 CC BY-SA 4.0，示例代码与原创 CSS 图形采用 Apache-2.0；登记见 `content/sources.json`。

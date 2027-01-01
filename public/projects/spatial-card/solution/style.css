@@ -1,0 +1,293 @@
+:root {
+  color: #f7f1ff;
+  background: #171b3c;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.workshop {
+  width: min(940px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+.intro {
+  max-width: 42rem;
+}
+
+.eyebrow {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+h1 {
+  margin-block: 0.25rem;
+  color: #c9b8ff;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+.preview {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 2px solid #56508a;
+  border-radius: 1.5rem;
+  background: #252854;
+}
+
+.scene {
+  --turn: 0deg;
+  --tilt: 12deg;
+  --depth-near: 32px;
+  --depth-middle: 64px;
+  --depth-far: 96px;
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  perspective: 950px;
+  perspective-origin: 50% 45%;
+}
+
+.card {
+  position: relative;
+  width: min(330px, 78vw);
+  aspect-ratio: 5 / 6;
+  transform: rotateY(calc(var(--turn) + var(--tilt)));
+  transform-style: preserve-3d;
+  transition: transform 650ms ease;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 35px rgb(0 0 0 / 35%);
+  backface-visibility: hidden;
+}
+
+.card-front {
+  background: linear-gradient(#3d437e 0 58%, #7462a7 58%);
+  transform: translateZ(1px);
+  transform-style: preserve-3d;
+}
+
+.card-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.25rem;
+  background: #fffaf0;
+  color: #29354a;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+}
+
+.sun {
+  top: 12%;
+  right: 12%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffe8a3;
+  box-shadow: 0 0 0 12px rgb(255 232 163 / 16%);
+  transform: translateZ(var(--depth-near));
+}
+
+.star {
+  width: 28px;
+  height: 28px;
+  background: #ffd166;
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+  transform: translateZ(var(--depth-middle));
+}
+
+.star-one {
+  top: 17%;
+  left: 16%;
+}
+
+.star-two {
+  top: 31%;
+  left: 28%;
+  width: 18px;
+  height: 18px;
+}
+
+.hill {
+  right: -10%;
+  bottom: -8%;
+  left: -10%;
+  height: 48%;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  bottom: 2%;
+  left: 24%;
+  background: #454879;
+  transform: translateZ(var(--depth-near));
+}
+
+.hill-front {
+  right: 22%;
+  background: #242747;
+  transform: translateZ(var(--depth-middle));
+}
+
+.front-copy {
+  right: 8%;
+  bottom: 10%;
+  left: 8%;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background: rgb(23 27 60 / 90%);
+  text-align: center;
+  transform: translateZ(var(--depth-far));
+}
+
+.front-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.front-copy h2 {
+  margin: 0.2rem 0 0;
+  color: #ffd166;
+  font-size: 2rem;
+}
+
+.back-decoration {
+  color: #8e62b5;
+  font-size: 3rem;
+  text-align: center;
+}
+
+#recipient {
+  font-weight: 700;
+}
+
+#message {
+  font-size: 1.15rem;
+}
+
+.signature {
+  text-align: right;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas:
+    "flip tilt-label tilt-range tilt-range"
+    "flip depth-label depth-range depth-value";
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.controls button {
+  grid-area: flip;
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd166;
+  color: #242747;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls label {
+  font-weight: 700;
+}
+
+.controls label[for="tilt"] {
+  grid-area: tilt-label;
+}
+
+.controls label[for="depth"] {
+  grid-area: depth-label;
+}
+
+.controls input {
+  width: 100%;
+  accent-color: #ffd166;
+}
+
+.controls #tilt {
+  grid-area: tilt-range;
+}
+
+.controls #depth {
+  grid-area: depth-range;
+}
+
+.controls output {
+  grid-area: depth-value;
+  min-width: 4.5rem;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 4px;
+}
+
+.status {
+  min-height: 3.2em;
+  margin-bottom: 0;
+  color: #ddd6f5;
+}
+
+.hint {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid #ffd166;
+  background: #343661;
+}
+
+.hint h2,
+.hint p {
+  margin: 0;
+}
+
+@media (max-width: 620px) {
+  .scene {
+    min-height: 350px;
+  }
+
+  .controls {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "flip flip flip"
+      "tilt-label tilt-range tilt-range"
+      "depth-label depth-range depth-value";
+  }
+
+  .controls button {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
