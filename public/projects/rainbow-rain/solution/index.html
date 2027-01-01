@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>彩虹接雨：云上花园</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="rain.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <p class="game-label">Web 小游戏 · 碰撞与变量</p>
+      <h1>彩虹接雨：云上花园</h1>
+      <p>移动小桶，收集能让云上花园开放的雨滴。</p>
+      <p class="scoreboard">已接住 <strong id="caught">0</strong> / <span id="goal">6</span> 滴</p>
+      <div class="sky" aria-label="雨滴从天空落下，小桶在地面接雨">
+        <div class="rainbow" aria-hidden="true"></div>
+        <span class="cloud cloud-one" aria-hidden="true"></span>
+        <span class="cloud cloud-two" aria-hidden="true"></span>
+        <div id="drop" class="drop" aria-label="下落的雨滴" hidden></div>
+        <div id="bucket" class="bucket" aria-label="接雨小桶"><span>小桶</span></div>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">按“开始下雨”，再拖动滑块移动小桶。</p>
+      <div class="control-panel">
+        <label for="bucket-control">移动小桶</label>
+        <input id="bucket-control" type="range" min="10" max="90" value="50" step="1" />
+      </div>
+      <button id="start-rain" type="button">开始下雨</button>
+      <noscript>请在浏览器中启用 JavaScript，再开始接雨。</noscript>
+    </main>
+  </body>
+</html>
