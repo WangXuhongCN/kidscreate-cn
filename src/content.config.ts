@@ -5,6 +5,36 @@ import sources from "../content/sources.json";
 
 const sourceIds = sources.map((source) => source.id);
 
+const starterPath = z.string().regex(/^projects\/[a-z0-9-]+\/starter\/$/);
+const solutionPath = z.string().regex(/^projects\/[a-z0-9-]+\/solution\/$/);
+const starterDownload = z.string().regex(/^projects\/[a-z0-9-]+\/[a-z0-9-]+-starter\.zip$/);
+const solutionDownload = z.string().regex(/^projects\/[a-z0-9-]+\/[a-z0-9-]+-solution\.zip$/);
+const pythonSupportFile = z.string().regex(/^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*\.py$/);
+
+const browserHtmlResources = z.object({
+  runtime: z.literal("browser-html"),
+  starterPath,
+  solutionPath,
+  entryFile: z.literal("index.html"),
+}).strict();
+
+const pythonLocalResources = z.object({
+  runtime: z.literal("python-local"),
+  starterPath,
+  solutionPath,
+  entryFile: z.literal("main.py"),
+  supportFiles: z.array(pythonSupportFile)
+    .max(20)
+    .refine((files) => new Set(files).size === files.length, {
+      message: "Python 辅助文件不能重复",
+    })
+    .refine((files) => !files.includes("main.py"), {
+      message: "Python 入口文件不能重复列为辅助文件",
+    }),
+  starterDownload,
+  solutionDownload,
+}).strict();
+
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: z.object({
@@ -16,11 +46,10 @@ const projects = defineCollection({
     difficulty: z.enum(["入门", "进阶", "挑战"]),
     learningGoals: z.array(z.string().min(1)).min(1).max(4),
     tools: z.array(z.string().min(1)).min(1).max(5).optional(),
-    resources: z.object({
-      starterPath: z.string().regex(/^projects\/[a-z0-9-]+\/starter\/$/),
-      solutionPath: z.string().regex(/^projects\/[a-z0-9-]+\/solution\/$/),
-      entryFile: z.literal("index.html"),
-    }).optional(),
+    resources: z.discriminatedUnion("runtime", [
+      browserHtmlResources,
+      pythonLocalResources,
+    ]).optional(),
     tags: z.array(z.string().min(1)).min(1).max(5),
     order: z.number().int().positive(),
     status: z.enum(["example", "draft", "published"]),

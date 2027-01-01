@@ -12,6 +12,19 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const resources = project.data.resources;
+const browserResources = resources?.runtime === "browser-html" ? resources : undefined;
+const pythonResources = resources?.runtime === "python-local" ? resources : undefined;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const resourceUrl = (resourcePath: string) => `${basePath}/${resourcePath}`;
+const pythonTree = (variant: "starter" | "solution") => {
+  if (!pythonResources) return "";
+  const files = [pythonResources.entryFile, ...pythonResources.supportFiles];
+  return [
+    `${project.id}-${variant}/`,
+    ...files.map((file, index) => `${index === files.length - 1 ? "└──" : "├──"} ${file}`),
+  ].join("\n");
+};
 ---
 
 <BaseLayout title={project.data.title} description={project.data.summary}>
@@ -24,6 +37,55 @@ const { Content } = await render(project);
     </div>
     <h1>{project.data.title}</h1>
     <p class="project-summary">{project.data.summary}</p>
+    {browserResources && (
+      <section class="run-panel" aria-labelledby="run-title">
+        <h2 id="run-title">在线运行</h2>
+        <p>这是浏览器网页项目，可以直接打开作品。修改代码仍需使用本地文本编辑器。</p>
+        <div class="run-actions">
+          <a class="download-link" href={resourceUrl(`${browserResources.starterPath}${browserResources.entryFile}`)}>
+            在线运行起始作品
+          </a>
+          <a href={resourceUrl(`${browserResources.solutionPath}${browserResources.entryFile}`)}>
+            查看在线参考答案
+          </a>
+        </div>
+      </section>
+    )}
+    {pythonResources && (
+      <section class="run-panel" aria-labelledby="run-title">
+        <h2 id="run-title">下载后在本机运行</h2>
+        <p>这是 Python 3.9+ 本地项目，当前网页不提供 Python 在线运行，也不需要安装第三方包。</p>
+        <ol>
+          <li>请大人帮你准备 Python 3.9+。在终端输入 <code>python3 --version</code>，能看到版本号即可。</li>
+          <li>下载起始包并解压，在解压出的文件夹中打开终端。</li>
+          <li>运行下面的命令，按程序提示输入答案。修改代码后先保存，再重新运行。</li>
+        </ol>
+        <div class="download-grid">
+          <article>
+            <h3>起始包</h3>
+            <p>从这里开始修改，包含运行所需的全部 Python 文件。</p>
+            <a class="download-link" href={resourceUrl(pythonResources.starterDownload)} download>
+              下载起始包（ZIP）
+            </a>
+            <pre><code>{`cd ${project.id}-starter\npython3 ${pythonResources.entryFile}`}</code></pre>
+          </article>
+          <article>
+            <h3>参考包</h3>
+            <p>完成自己的版本后再下载，比较一种可能的修改结果。</p>
+            <a class="download-link" href={resourceUrl(pythonResources.solutionDownload)} download>
+              下载参考包（ZIP）
+            </a>
+            <pre><code>{`cd ${project.id}-solution\npython3 ${pythonResources.entryFile}`}</code></pre>
+          </article>
+        </div>
+        <h3>文件结构</h3>
+        <div class="download-grid file-trees">
+          <pre><code>{pythonTree("starter")}</code></pre>
+          <pre><code>{pythonTree("solution")}</code></pre>
+        </div>
+        <p>部分 Windows 电脑使用 <code>python</code> 代替 <code>python3</code>，例如 <code>python {pythonResources.entryFile}</code>。</p>
+      </section>
+    )}
     <section class="learning-goals" aria-labelledby="goals-title">
       <h2 id="goals-title">这个项目关注什么</h2>
       <ul>

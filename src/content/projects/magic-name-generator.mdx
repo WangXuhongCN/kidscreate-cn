@@ -10,9 +10,17 @@ learningGoals:
   - 拼接字符串，用 len 数一数名字里的字符
   - 修改列表内容，并用从 0 开始的序号选择列表项
 tools:
-  - 一台安装 Python 3 的电脑
+  - 一台安装 Python 3.9+ 的电脑
   - 能保存纯文本的编辑器
   - 能运行 Python 命令的终端
+resources:
+  runtime: python-local
+  starterPath: projects/magic-name-generator/starter/
+  solutionPath: projects/magic-name-generator/solution/
+  entryFile: main.py
+  supportFiles: []
+  starterDownload: projects/magic-name-generator/magic-name-generator-starter.zip
+  solutionDownload: projects/magic-name-generator/magic-name-generator-solution.zip
 tags:
   - Python
   - 文字互动
@@ -20,11 +28,9 @@ tags:
   - 字符串
   - 列表
 order: 20
-status: draft
+status: published
 sourceId: original-pr5c-magic-name-course
 ---
-
-> 这是一个完整的本地 Python 3 项目。当前内容模型只支持网页入口，因此本项目暂不发布到网页项目列表，也不提供在线运行器。
 
 ## 最后会做出什么
 
@@ -35,11 +41,12 @@ sourceId: original-pr5c-magic-name-course
 ## 准备什么
 
 - 不需要会编程，也不需要安装任何第三方包。
-- 请大人确认电脑已经安装 Python 3。在终端输入 `python3 --version`，能看到版本号就可以继续；部分 Windows 电脑需要使用 `python --version`。
-- 在仓库根目录打开终端。运行下面的命令，看到程序提问后，用键盘输入答案并按回车。
+- 请大人确认电脑已经安装 Python 3.9 或更高版本。在终端输入 `python3 --version`，能看到版本号就可以继续；部分 Windows 电脑需要使用 `python --version`。
+- 点击上方的“下载起始包（ZIP）”，把压缩包下载到电脑并解压。
+- 在解压出的 `magic-name-generator-starter` 文件夹中打开终端。运行下面的命令，看到程序提问后，用键盘输入答案并按回车。
 
 ```bash
-python3 public/projects/magic-name-generator/starter/main.py
+python3 main.py
 ```
 
 如果系统只认识 `python` 命令，就把命令开头的 `python3` 换成 `python`。修改文件后要先保存，再重新运行命令。
@@ -48,8 +55,8 @@ python3 public/projects/magic-name-generator/starter/main.py
 
 | 文件 | 这次用它做什么 |
 | --- | --- |
-| `public/projects/magic-name-generator/starter/main.py` | 可以运行的起始作品，先修改这里 |
-| `public/projects/magic-name-generator/solution/main.py` | 一种完成修改的参考答案，不是唯一答案 |
+| `magic-name-generator-starter/main.py` | 可以运行的起始作品，先修改这里 |
+| `magic-name-generator-solution/main.py` | 一种完成修改的参考答案，不是唯一答案 |
 
 两个文件都能独立运行，不读取其他文件，也不访问网络。代码中的英文单词是 Python 的名字和指令，程序显示给你的话都是中文。
 
@@ -94,10 +101,10 @@ Python 从 `0` 开始数列表项，所以 `prefixes[0]` 表示第一项，`pref
 
 ## 参考答案
 
-先完成自己的版本，再查看 `public/projects/magic-name-generator/solution/main.py`。参考答案选择了不同的列表项和角色身份，但运行方法相同：
+先完成自己的版本，再下载并解压参考包。参考答案选择了不同的列表项和角色身份，但运行方法相同。进入 `magic-name-generator-solution` 文件夹后运行：
 
 ```bash
-python3 public/projects/magic-name-generator/solution/main.py
+python3 main.py
 ```
 
 参考答案只是一种修改结果。你的列表文字、输入提示和问候语都可以不同，不需要照抄。

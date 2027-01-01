@@ -8,6 +8,14 @@ const pages = [
   "dist/projects/forest-letter/index.html",
   "dist/projects/forest-letter/starter/index.html",
   "dist/projects/forest-letter/solution/index.html",
+  "dist/projects/magic-name-generator/index.html",
+  "dist/projects/number-explorer/index.html",
+];
+const downloads = [
+  "magic-name-generator/magic-name-generator-starter.zip",
+  "magic-name-generator/magic-name-generator-solution.zip",
+  "number-explorer/number-explorer-starter.zip",
+  "number-explorer/number-explorer-solution.zip",
 ];
 const missingTargets = [];
 const baseUrl = "https://kidscreate.local/kidscreate-cn/";
@@ -42,9 +50,20 @@ for (const page of pages) {
   }
 }
 
+for (const download of downloads) {
+  const target = path.join("dist/projects", download);
+  if (!existsSync(target)) {
+    missingTargets.push(`${target}（Python 下载包未生成）`);
+    continue;
+  }
+  const source = await readFile(path.join("public/projects", download));
+  const built = await readFile(target);
+  if (!source.equals(built)) missingTargets.push(`${target}（构建产物与源 zip 不一致）`);
+}
+
 if (missingTargets.length > 0) {
   console.error(`发现失效的内部链接：\n${missingTargets.join("\n")}`);
   process.exit(1);
 }
 
-console.log("构建页面与内部链接检查通过。");
+console.log("构建页面、内部链接与 Python 下载包检查通过。");

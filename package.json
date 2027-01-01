@@ -8,10 +8,11 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "npm run pack:python && astro dev",
+    "build": "npm run pack:python && astro build",
+    "pack:python": "node scripts/package-python-projects.mjs",
     "check:build": "node scripts/check-build.mjs",
-    "check:content": "node --test scripts/check-project-content.test.mjs",
+    "check:content": "npm run pack:python && node --test scripts/check-project-content.test.mjs scripts/check-python-projects.test.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "npm run check && npm run check:content && npm run build && npm run check:build"

@@ -66,10 +66,12 @@
     "sourceUrl": null,
     "license": "Apache-2.0",
     "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
-    "changes": "原创，无第三方改动；仅使用 Python 标准能力",
+    "changes": "原创，无第三方改动；仅使用 Python 标准能力；ZIP 由登记的源文件可复现生成并沿用相同许可",
     "assets": [
       "public/projects/magic-name-generator/starter/main.py",
-      "public/projects/magic-name-generator/solution/main.py"
+      "public/projects/magic-name-generator/solution/main.py",
+      "public/projects/magic-name-generator/magic-name-generator-starter.zip",
+      "public/projects/magic-name-generator/magic-name-generator-solution.zip"
     ],
     "registeredAt": "2027-01-01"
   },
@@ -95,10 +97,12 @@
     "sourceUrl": null,
     "license": "Apache-2.0",
     "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
-    "changes": "原创，无第三方改动；仅使用 Python 标准库 random",
+    "changes": "原创，无第三方改动；仅使用 Python 标准库 random；ZIP 由登记的源文件可复现生成并沿用相同许可",
     "assets": [
       "public/projects/number-explorer/starter/main.py",
-      "public/projects/number-explorer/solution/main.py"
+      "public/projects/number-explorer/solution/main.py",
+      "public/projects/number-explorer/number-explorer-starter.zip",
+      "public/projects/number-explorer/number-explorer-solution.zip"
     ],
     "registeredAt": "2027-01-01"
   }
