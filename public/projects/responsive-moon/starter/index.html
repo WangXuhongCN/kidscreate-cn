@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会回应的月亮</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="moon.js" defer></script>
+  </head>
+  <body>
+    <main class="story">
+      <p class="story-label">今晚的月下对话</p>
+      <h1>会回应的月亮</h1>
+      <p id="opening">夜深了，月亮挂在窗边，等着听一个小愿望。</p>
+
+      <div class="night-sky" role="img" aria-label="一轮明月和几颗星星挂在深蓝色夜空中">
+        <span class="star star-one"></span>
+        <span class="star star-two"></span>
+        <span class="star star-three"></span>
+        <div class="moon">月亮</div>
+        <div class="cloud"></div>
+      </div>
+
+      <form id="wish-form" class="wish-form">
+        <label for="wish">你想告诉月亮什么愿望？</label>
+        <div class="wish-controls">
+          <input id="wish" name="wish" type="text" maxlength="30" required autocomplete="off" placeholder="写下一个愿望" />
+          <button type="submit">说给月亮听</button>
+        </div>
+      </form>
+
+      <section class="moon-answer" aria-live="polite" aria-label="月亮的回应">
+        <p id="wish-echo">月亮正在等你的愿望。</p>
+        <p id="moon-reply"></p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再和月亮说话。</noscript>
+    </main>
+  </body>
+</html>

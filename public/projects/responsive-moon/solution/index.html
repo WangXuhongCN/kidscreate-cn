@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>月亮的云朵音乐会</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="moon.js" defer></script>
+  </head>
+  <body>
+    <main class="story">
+      <p class="story-label">云朵音乐会来信处</p>
+      <h1>月亮的云朵音乐会</h1>
+      <p id="opening">音乐会开始前，月亮想收集每一位听众的心愿。</p>
+
+      <div class="night-sky" role="img" aria-label="一轮明月和几颗星星挂在靛蓝色夜空中">
+        <span class="star star-one"></span>
+        <span class="star star-two"></span>
+        <span class="star star-three"></span>
+        <div class="moon">月亮指挥</div>
+        <div class="cloud"></div>
+      </div>
+
+      <form id="wish-form" class="wish-form">
+        <label for="wish">你想为音乐会许下什么心愿？</label>
+        <div class="wish-controls">
+          <input id="wish" name="wish" type="text" maxlength="30" required autocomplete="off" placeholder="把心愿写在这里" />
+          <button type="submit">交给月亮指挥</button>
+        </div>
+      </form>
+
+      <section class="moon-answer" aria-live="polite" aria-label="月亮指挥的回应">
+        <p id="wish-echo">音乐会的心愿单还空着。</p>
+        <p id="moon-reply"></p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再把心愿交给月亮。</noscript>
+    </main>
+  </body>
+</html>
