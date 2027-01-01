@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按键投票器：课间选择参考版</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vote.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">虚拟硬件实验 · 参考版</p>
+      <h1>按键投票器</h1>
+      <p class="intro">这一版换成了课间活动投票，仍然保持一次有效点击记一票。</p>
+
+      <section class="vote-panel" aria-labelledby="question">
+        <h2 id="question">课间想先读故事，还是先做运动？</h2>
+        <div class="choice-buttons">
+          <button id="choice-a-button" type="button">投给读故事</button>
+          <button id="choice-b-button" type="button">投给做运动</button>
+        </div>
+      </section>
+
+      <section class="scoreboard" aria-label="当前票数">
+        <div class="count-card">
+          <span id="choice-a-label">读故事</span>
+          <strong id="choice-a-count">0</strong><span>票</span>
+        </div>
+        <div class="count-card">
+          <span id="choice-b-label">做运动</span>
+          <strong id="choice-b-count">0</strong><span>票</span>
+        </div>
+        <div class="count-card total">
+          <span>总票数</span>
+          <strong id="total-count">0</strong><span>票</span>
+        </div>
+      </section>
+
+      <button id="reset-button" type="button" class="reset">清零，重新投票</button>
+      <p id="status" role="status" aria-live="polite">准备好了，请选择一项。</p>
+    </main>
+  </body>
+</html>

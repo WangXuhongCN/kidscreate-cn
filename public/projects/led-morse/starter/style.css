@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #19324a;
+  background: #eef7f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(860px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.eyebrow {
+  color: #146654;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+.intro {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.workbench,
+.readout {
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 2px solid #c5ded8;
+  border-radius: 20px;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) 1.4fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.board {
+  padding: 28px 16px;
+  text-align: center;
+  background: #24465a;
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.led {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 16px;
+  background: #713f3f;
+  border: 10px solid #d9e2e5;
+  border-radius: 50%;
+  box-shadow: inset 0 0 18px #321f27;
+}
+
+.led.is-on {
+  background: #ff4d4d;
+  box-shadow: 0 0 36px #ffb347, inset 0 0 14px #fff2ad;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+label,
+h2 {
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.25rem;
+  color: inherit;
+  background: #f7fbfa;
+  border: 2px solid #6f8e99;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: #146654;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: #19324a;
+  background: #e5eff2;
+  border: 2px solid #6f8e99;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #b35c00;
+  outline-offset: 3px;
+}
+
+#signal-preview {
+  min-height: 1.8em;
+  font-family: ui-monospace, monospace;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+#status {
+  margin-bottom: 0;
+  padding: 12px;
+  background: #eef7f4;
+  border-radius: 10px;
+}
+
+@media (max-width: 620px) {
+  main {
+    padding: 28px 0;
+  }
+
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}
