@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => data.status !== "draft");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <article class="project-page">
+    <a class="back-link" href={import.meta.env.BASE_URL}>← 返回项目列表</a>
+    <div class="project-meta">
+      <span>{project.data.ageMin}–{project.data.ageMax} 岁</span>
+      <span>{project.data.durationMinutes} 分钟</span>
+      <span>{project.data.difficulty}</span>
+    </div>
+    <h1>{project.data.title}</h1>
+    <p class="project-summary">{project.data.summary}</p>
+    <section class="learning-goals" aria-labelledby="goals-title">
+      <h2 id="goals-title">这个示例关注什么</h2>
+      <ul>
+        {project.data.learningGoals.map((goal) => <li>{goal}</li>)}
+      </ul>
+    </section>
+    <div class="content-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

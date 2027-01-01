@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects", ({ data }) => data.status !== "draft"))
+  .sort((left, right) => left.data.order - right.data.order);
+
+const learningLoop = [
+  { title: "选择项目", text: "从感兴趣的小作品开始，不需要任何编程基础。" },
+  { title: "修改", text: "先改一个文字、颜色或规则，观察自己的创意。" },
+  { title: "运行", text: "在安全互动环境中立即看到修改带来的变化。" },
+  { title: "理解", text: "说清为什么变化，而不只是照着步骤做完。" },
+  { title: "再创作", text: "把学到的方法迁移到一个全新的作品中。" },
+];
+---
+
+<BaseLayout title="童创星球">
+  <section class="hero">
+    <p class="eyebrow">给 6–12 岁小创作者</p>
+    <h1>选一个项目，做出<br />属于自己的作品</h1>
+    <p class="hero-text">
+  从零开始，在修改中理解，在理解后再创作。这里使用纯中文的项目制学习方式，
+  后续还会加入逐步减少提示的 AI 脚手架。
+    </p>
+    <a class="primary-link" href="#projects">看看项目示例</a>
+  </section>
+
+  <section class="section" aria-labelledby="learning-loop-title">
+    <p class="eyebrow">目标学习路径</p>
+    <h2 id="learning-loop-title">不只是跟着做，更要真正理解</h2>
+    <ol class="learning-loop">
+      {learningLoop.map((step, index) => (
+        <li>
+          <span class="step-number">{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <p class="eyebrow">项目列表雏形</p>
+    <h2 id="projects-title">从一个短示例开始</h2>
+    <p>下面的内容用于验证项目数据与 MDX 渲染，不是完整课程。</p>
+    <div class="project-grid">
+      {projects.map((project) => (
+        <article class="project-card">
+          <div class="project-meta">
+            <span>{project.data.ageMin}–{project.data.ageMax} 岁</span>
+            <span>{project.data.durationMinutes} 分钟</span>
+            <span>{project.data.difficulty}</span>
+          </div>
+          <h3>{project.data.title}</h3>
+          <p>{project.data.summary}</p>
+          <ul class="goal-list">
+            {project.data.learningGoals.map((goal) => <li>{goal}</li>)}
+          </ul>
+          <a href={`${import.meta.env.BASE_URL}/projects/${project.id}/`}>
+            查看渲染示例<span aria-hidden="true"> →</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section future-section" aria-labelledby="future-title">
+    <p class="eyebrow">后续 PR，不是当前功能</p>
+    <h2 id="future-title">逐步建设真正的创作环境</h2>
+    <div class="future-grid">
+      <article>
+        <h3>互动运行器</h3>
+        <p>让孩子在页面里修改并运行作品，本阶段尚未实现。</p>
+      </article>
+      <article>
+        <h3>AI 助教</h3>
+        <p>提供分层提示并逐步撤架，本阶段没有真实 AI 后端。</p>
+      </article>
+      <article>
+        <h3>理解与迁移评价</h3>
+        <p>记录理解表现和新作品创作，本阶段不保存学习进度。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
