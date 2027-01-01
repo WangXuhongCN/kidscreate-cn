@@ -12,9 +12,11 @@
     "build": "astro build",
     "check:build": "node scripts/check-build.mjs",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && npm run check:logic",
+    "check:logic": "tsc --noEmit -p tsconfig.logic.json",
     "check:styles": "node scripts/check-focus-contrast.mjs",
-    "validate": "npm run check && npm run check:styles && npm run build && npm run check:build"
+    "test:unit": "rm -rf .test-dist && tsc -p tsconfig.tests.json && node --test .test-dist/tests/*.test.js",
+    "validate": "npm run check && npm run check:styles && npm run test:unit && npm run build && npm run check:build"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",
@@ -23,6 +25,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "^24.19.5",
     "typescript": "5.9.3"
   },
   "overrides": {

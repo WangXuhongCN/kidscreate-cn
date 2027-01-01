@@ -24,6 +24,13 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #8a4b0f;
+  outline-offset: 4px;
+}
+
 .skip-link {
   position: absolute;
   top: -5rem;
@@ -176,7 +183,7 @@ main,
 }
 
 .project-page {
-  max-width: 48rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-block: 2rem 5rem;
 }
@@ -200,10 +207,212 @@ main,
 }
 
 .content-body blockquote {
+  max-width: 48rem;
   margin-inline: 0;
   padding: 0.75rem 1rem;
   border-left: 4px solid #ed8b3a;
   background: #fff3df;
+}
+
+.interaction-workbench {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e6dece;
+}
+
+.workbench-heading {
+  max-width: 48rem;
+}
+
+.workbench-heading h2 {
+  margin-bottom: 0.5rem;
+  color: #174d48;
+}
+
+.step-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step-nav button,
+.workbench-actions button,
+.editor-tabs button {
+  border: 1px solid #b9c9c5;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: #25313c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.step-nav button {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.step-nav button[aria-current="step"] {
+  border-color: #176b62;
+  background: #e5f3ef;
+  color: #174d48;
+  font-weight: 700;
+}
+
+.step-guide {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #ed8b3a;
+  background: #fff3df;
+}
+
+.step-guide h3,
+.step-guide p {
+  margin: 0;
+}
+
+.step-guide h3 {
+  color: #69430f;
+}
+
+.workbench-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.workbench-actions button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+}
+
+.workbench-actions .button-primary {
+  border-color: #176b62;
+  background: #176b62;
+  color: #ffffff;
+}
+
+.workbench-actions .button-quiet {
+  color: #794021;
+}
+
+.save-status,
+.run-status {
+  min-height: 1.7em;
+  margin-block: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.save-status[data-state="warning"],
+.run-status[data-state="error"] {
+  color: #8b351d;
+  font-weight: 700;
+}
+
+.run-status[data-state="success"],
+.save-status[data-state="saved"] {
+  color: #176b62;
+}
+
+.workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.editor-area,
+.preview-area {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #e6dece;
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.editor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.editor-tabs button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.editor-tabs button[aria-selected="true"] {
+  border-color: #176b62;
+  background: #e5f3ef;
+  color: #174d48;
+  font-weight: 700;
+}
+
+[role="tabpanel"] label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+[role="tabpanel"] textarea {
+  display: block;
+  width: 100%;
+  min-height: 24rem;
+  resize: vertical;
+  padding: 0.85rem;
+  border: 1px solid #81918e;
+  border-radius: 0.5rem;
+  background: #f8faf9;
+  color: #25313c;
+  font: 0.95rem/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  tab-size: 2;
+}
+
+.preview-area h3 {
+  margin-top: 0;
+  color: #174d48;
+}
+
+.preview-area iframe {
+  display: block;
+  width: 100%;
+  min-height: 30rem;
+  border: 1px solid #b9c9c5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.privacy-note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e6dece;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.privacy-note summary {
+  min-height: 2rem;
+  color: #174d48;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.privacy-note p:last-child {
+  margin-bottom: 0;
+}
+
+.noscript-note {
+  color: #8b351d;
+  font-weight: 700;
 }
 
 .site-footer {
@@ -218,6 +427,10 @@ main,
   .future-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .workbench-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 520px) {
@@ -229,5 +442,28 @@ main,
 
   .project-card {
     grid-column: auto;
+  }
+
+  .step-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .workbench-actions button {
+    width: 100%;
+  }
+
+  .editor-area,
+  .preview-area {
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

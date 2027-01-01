@@ -12,11 +12,21 @@ for (const page of pages) {
   }
 
   const html = await readFile(page, "utf8");
+  if (page === "dist/projects/greeting-card/index.html") {
+    if (!/<iframe[^>]+sandbox="allow-scripts"/.test(html) || /allow-same-origin/.test(html)) {
+      missingTargets.push(`${page}（预览 iframe 沙箱配置不符合预期）`);
+    }
+    if (!html.includes("不会上传") || !html.includes("localStorage")) {
+      missingTargets.push(`${page}（缺少本地隐私说明）`);
+    }
+  }
+
   for (const match of html.matchAll(/href="([^"]+)"/g)) {
     const href = match[1].split("#")[0];
     if (!href.startsWith("/kidscreate-cn")) continue;
 
     const relativePath = href.replace(/^\/kidscreate-cn\/?/, "");
+    if (relativePath.startsWith("_astro/")) continue;
     const target = relativePath
       ? path.join("dist", relativePath, "index.html")
       : "dist/index.html";
