@@ -44,5 +44,73 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5l-personal-info-guard-course",
+    "kind": "original",
+    "title": "个人信息守门员（课程文字、学习设计与虚构消息）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；全部角色、消息与暗号均为虚构",
+    "assets": [
+      "src/content/projects/personal-info-guard.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5l-personal-info-guard-code",
+    "kind": "original",
+    "title": "个人信息守门员（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或网络服务",
+    "assets": [
+      "public/projects/personal-info-guard/starter/index.html",
+      "public/projects/personal-info-guard/starter/style.css",
+      "public/projects/personal-info-guard/starter/guard.js",
+      "public/projects/personal-info-guard/solution/index.html",
+      "public/projects/personal-info-guard/solution/style.css",
+      "public/projects/personal-info-guard/solution/guard.js",
+      "public/projects/personal-info-guard/downloads/personal-info-guard-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5l-ai-answer-inspector-course",
+    "kind": "original",
+    "title": "AI 答案质检员（课程文字、学习设计、虚构回答与证据卡）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；全部星球、生物、回答与证据卡均为虚构，未调用 AI 生成服务",
+    "assets": [
+      "src/content/projects/ai-answer-inspector.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5l-ai-answer-inspector-code",
+    "kind": "original",
+    "title": "AI 答案质检员（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库、AI 或网络服务",
+    "assets": [
+      "public/projects/ai-answer-inspector/starter/index.html",
+      "public/projects/ai-answer-inspector/starter/style.css",
+      "public/projects/ai-answer-inspector/starter/quality.js",
+      "public/projects/ai-answer-inspector/solution/index.html",
+      "public/projects/ai-answer-inspector/solution/style.css",
+      "public/projects/ai-answer-inspector/solution/quality.js",
+      "public/projects/ai-answer-inspector/downloads/ai-answer-inspector-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

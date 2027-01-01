@@ -1,0 +1,113 @@
+---
+title: AI 答案质检员
+summary: 为固定的虚构回答设计测试用例，用本地证据卡核对事实，并区分错误回答与不确定回答。
+ageMin: 9
+ageMax: 12
+durationMinutes: 60
+difficulty: 进阶
+learningGoals:
+  - 用 answerId 和 expected 设计可重复运行的测试用例
+  - 比较回答声明与本地证据，识别一致和不一致
+  - 识别不确定表达，并为缺少证据的回答保留不确定
+tools:
+  - 一台能打开网页的电脑
+  - 现代浏览器
+  - 能保存纯文本的编辑器
+resources:
+  starterPath: projects/ai-answer-inspector/starter/
+  solutionPath: projects/ai-answer-inspector/solution/
+  entryFile: index.html
+tags:
+  - AI 素养
+  - 测试用例
+  - 条件判断
+order: 24
+status: published
+sourceId: original-pr5l-ai-answer-inspector-course
+---
+
+## 最后会做出什么
+
+你会完成一个本地“答案质检员”。它不会生成回答，而是检查六条提前写好的虚构回答：声明与证据一致时显示“与证据一致”，相矛盾时显示“与证据不一致”，回答承认不确定或缺少证据时显示“需要保留不确定”。你还要为每条回答编写测试用例，检查质检规则有没有按预期工作。
+
+[先打开起始作品](starter/)，按下“运行质检测试”。起始版只覆盖两条回答，其余卡片会提示“请在 testCases 中补充”。星球、生物、回答和证据卡全部属于虚构世界；作品不调用外部 AI、不联网，也没有收集个人信息的输入框。
+
+## 准备什么
+
+- 不需要会编程，不需要 AI 账号或 API 密钥。
+- **<a href="downloads/ai-answer-inspector-starter.zip" download>下载起始作品（ZIP）</a>**，解压后得到 `starter` 文件夹。
+- 双击 `starter/index.html` 打开作品。用文本编辑器修改文件，保存后刷新浏览器。
+- 所有数据已经写在 JavaScript 中，当前阶段没有真实 AI 后端、云端事实查询或学习记录上传。
+
+## 起始文件
+
+| 文件 | 这次用它做什么 |
+| --- | --- |
+| `starter/index.html` | 测试按钮、测试清单和回答展示区 |
+| `starter/style.css` | 质检状态和证据卡样式，本次不用修改 |
+| `starter/quality.js` | 虚构回答、证据卡、检查规则和测试用例 |
+
+三个文件要一起留在 `starter` 文件夹中。作品不加载外部素材、字体或 CDN，也不会发送网络请求。
+
+## 六个短步骤
+
+### 步骤 1：读懂一个测试用例
+
+运行起始作品，然后打开 `quality.js` 找到 `testCases`。第一项 `{ answerId: "moons", expected: "pass" }` 的意思是：找到编号为 `moons` 的回答，期待它与证据一致。程序会把 `expected` 和 `inspectAnswer` 算出的 `actual` 比较，而不是只看回答语气是否自信。
+
+### 步骤 2：增加一条“与证据一致”测试
+
+在 `answers` 中找到 `puff`，再到 `evidenceCards` 找到它的 `puffHearts` 证据卡。回答声明和证据都写着 `3`。在 `testCases` 数组最后一条后面加英文逗号，再新增一行：
+
+```js
+{ answerId: "puff", expected: "pass" },
+```
+
+保存、刷新并运行，确认测试数变成 3，`puff` 卡片显示“已被测试覆盖”。
+
+### 步骤 3：增加一条“与证据不一致”测试
+
+查看 `fish` 的回答和 `bubbleFish` 证据卡。回答说它是“普通的鱼”，证据卡却说这个虚构生物是“哺乳动物”。新增 `{ answerId: "fish", expected: "fail" }`，再运行测试。这里的 `fail` 指回答没有通过证据核对，不是测试程序坏掉了；如果 `actual` 也是 `fail`，测试用例本身会通过。
+
+### 步骤 4：识别回答里的不确定表达
+
+找到 `uncertaintyHints`，起始版只有 `"可能"`。把数组改为：
+
+```js
+const uncertaintyHints = ["可能", "不确定", "无法确认", "没有足够信息"];
+```
+
+再新增 `{ answerId: "rain", expected: "uncertain" }`。`inspectAnswer` 使用 `some` 逐项检查提示词是否出现在回答中，只要找到一项，就进入 `uncertain` 分支。修改提示词后运行，确认这条回答被识别为“不确定”。
+
+### 步骤 5：为“没有证据”设计边界测试
+
+`museum` 的 `topic` 是 `museumHours`，但 `evidenceCards` 没有这个条目。新增 `{ answerId: "museum", expected: "uncertain" }`，运行后观察结果。`Object.hasOwn` 检查证据对象是否真的有这个主题；没有证据时，程序不应该把语气肯定的“一定开门”当作事实。
+
+### 步骤 6：验证测试能抓住错误
+
+六条回答都被覆盖、六个测试都符合预期后，临时把 `moons` 的 `expected` 从 `pass` 改成 `fail`。再次运行，应该只有这条测试显示“需要检查”。把 `pass` 改回来并恢复全部通过。这一步验证了测试确实会比较结果，而不是永远显示成功。
+
+## 理解检查
+
+先不要看参考答案，试着回答：
+
+**“与证据不一致”和“需要保留不确定”有什么不同？为什么一条语气很肯定的回答也可能应该判为“不确定”？**
+
+<details>
+  <summary>想好后，再看一种参考说法</summary>
+  <p>“与证据不一致”表示本地证据已经给出不同结论；“不确定”表示回答自己保留了不确定性，或者当前没有足够证据。语气肯定不能代替证据，所以博物馆回答即使没有不确定提示词，也会因为没有对应证据卡而进入 <code>uncertain</code> 分支。</p>
+</details>
+
+## 参考答案
+
+先完成自己的版本，再[打开参考答案](solution/)比较。参考版有四个不确定提示词和六个测试用例，覆盖所有虚构回答；它不是唯一正确的测试集。
+
+参考文件位于 `public/projects/ai-answer-inspector/solution/`。本项目的“事实核对”只比较程序内的虚构声明和证据卡，不能证明现实世界的信息为真。真实事实核对还需要可靠来源、来源时间和交叉验证。
+
+## 再创作挑战：让一条坏规则暴露出来
+
+新增一条完全虚构的回答和对应证据卡，再写测试用例。随后临时把 `inspectAnswer` 中的 `===` 改成 `!==`，预测哪些测试会失败，再运行验证并恢复规则。你还可以增加一个使用了“无法确认”的新回答，检查不确定提示词是否生效。不要连接真实 AI 服务，也不要把个人信息放进测试数据。
+
+## 来源与许可
+
+课程文字、学习设计、虚构世界设定、回答样本、证据卡、HTML、CSS 和 JavaScript 均为童创星球原创，没有使用第三方素材或 AI 生成服务。课程文字采用 CC BY-SA 4.0，示例代码采用 Apache-2.0；登记见 `content/sources.json`。

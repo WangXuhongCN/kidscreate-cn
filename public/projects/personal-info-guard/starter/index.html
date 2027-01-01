@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人信息守门员 · 起始版</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="guard.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">规则编程练习 · 起始版</p>
+        <h1>个人信息守门员</h1>
+        <p>修改 JavaScript 条件规则，让守门员检查一组完全虚构的消息。</p>
+        <p class="fiction-note">角色、消息和暗号均为虚构。本作品没有输入框，不会收集或上传任何信息。</p>
+      </header>
+
+      <section class="rule-panel" aria-labelledby="rules-title">
+        <div>
+          <p class="section-number">01 · 编写规则</p>
+          <h2 id="rules-title">三种判断，三种处理</h2>
+          <p>在 <code>guard.js</code> 中修改 <code>protectedTypes</code> 和最后的默认判断，再运行测试。</p>
+        </div>
+        <div class="rule-key" aria-label="判断结果说明">
+          <span class="key-stop">不要分享</span>
+          <span class="key-share">练习中可分享</span>
+          <span class="key-ask">先问可信任的大人</span>
+        </div>
+        <button id="run-checks" type="button">运行守门测试</button>
+        <p id="summary" class="summary" role="status">还没有运行测试。</p>
+      </section>
+
+      <section aria-labelledby="messages-title">
+        <p class="section-number">02 · 观察边界</p>
+        <h2 id="messages-title">虚构消息测试集</h2>
+        <p>守门员会逐段检查消息。绿色不代表现实中的消息一定安全，它只表示这段文字通过了本次练习规则。</p>
+        <div id="message-list" class="message-list"></div>
+      </section>
+
+      <aside class="thinking-card">
+        <strong>规则遇到没见过的类型怎么办？</strong>
+        <p>程序不能猜。本次练习把未知类型交给可信任的大人判断，而不是默认放行。</p>
+      </aside>
+      <noscript>请在浏览器中启用 JavaScript，再运行这个本地练习。</noscript>
+    </main>
+  </body>
+</html>
