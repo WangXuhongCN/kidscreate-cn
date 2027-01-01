@@ -50,6 +50,16 @@ class FakeElement {
   append(...children) {
     this.children.push(...children);
   }
+
+  animate(frames, options) {
+    this.animationFrames = frames;
+    this.animationOptions = options;
+    return {
+      cancel: () => {
+        this.animationCancelled = true;
+      },
+    };
+  }
 }
 
 function createDocument(html) {
@@ -89,7 +99,7 @@ async function loadProject(project, variant) {
   const document = createDocument(html);
   const context = vm.createContext({
     document,
-    window: { matchMedia: () => ({ matches: true }) },
+    window: { matchMedia: () => ({ matches: false }) },
   });
   vm.runInContext(script, context);
   assert.equal(typeof document.ready, "function", `${project.slug}/${variant} 应登记初始化动作`);
@@ -260,5 +270,63 @@ for (const variant of variants) {
     document.getElementById("run").listeners.get("click")();
     assert.equal(document.getElementById("scene-name").textContent, "地球数值");
     assert.equal(document.getElementById("trajectory").children.length, 21);
+  });
+
+  test(`跳跃视觉 ${variant} 使用统一尺度且不同参数不会同高或截顶`, async () => {
+    const project = projects[1];
+    const { document, directory } = await loadProject(project, variant);
+    const gravityInput = document.getElementById("gravity");
+    const speedInput = document.getElementById("speed");
+    const run = document.getElementById("run");
+    const trajectory = document.getElementById("trajectory");
+    const stage = document.getElementById("jump-stage");
+    const jumper = document.getElementById("jumper");
+
+    function runWith(speed, gravity) {
+      speedInput.value = String(speed);
+      gravityInput.value = String(gravity);
+      run.listeners.get("click")();
+    }
+
+    function peakPixels() {
+      return Math.max(...trajectory.children.map((point) => Number.parseFloat(point.style.bottom)));
+    }
+
+    runWith(4, 1.6);
+    const moonPeak = peakPixels();
+    approximately(moonPeak, 40);
+
+    runWith(4, 9.8);
+    const earthPeak = peakPixels();
+    approximately(earthPeak, (4 ** 2 / (2 * 9.8)) * 8);
+    assert.ok(moonPeak > earthPeak, "相同速度下，月球数值的轨迹峰值必须高于地球数值");
+    approximately(moonPeak / 5, earthPeak / (4 ** 2 / (2 * 9.8)));
+
+    document.getElementById("record").listeners.get("click")();
+    const recordedGravity = document.getElementById("record-list").children[0].children[3].textContent;
+    assert.equal(recordedGravity, "9.8 m/s²");
+    const html = await readFile(path.join(directory, "index.html"), "utf8");
+    assert.match(html, /<th>重力数值（m\/s²）<\/th>/);
+
+    runWith(2, 1.6);
+    const slowerMoonPeak = peakPixels();
+    approximately(slowerMoonPeak, 10);
+    assert.ok(moonPeak > slowerMoonPeak, "相同重力下，较快速度的轨迹峰值必须更高");
+
+    runWith(8, 0.5);
+    approximately(peakPixels(), 512);
+    approximately(Number.parseFloat(stage.style.height), 662);
+    approximately(Number.parseFloat(trajectory.style.height), 540);
+    const middleFrame = jumper.animationFrames[10];
+    approximately(Number.parseFloat(middleFrame.transform.replace("translateY(", "")), -512);
+    approximately(middleFrame.offset, 0.5);
+    const jumperTopClearance = Number.parseFloat(stage.style.height) - 38 - 88 - 512;
+    assert.ok(jumperTopClearance >= 0, "最大合法跳跃必须完整留在画面内");
+    assert.ok(peakPixels() + 16 <= Number.parseFloat(trajectory.style.height));
+
+    runWith(0, 1.6);
+    assert.equal(peakPixels(), 0);
+    assert.equal(stage.style.height, "160px");
+    assert.equal(trajectory.style.height, "120px");
   });
 }

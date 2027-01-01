@@ -168,7 +168,7 @@ summary:focus-visible {
 
 .jump-stage {
   position: relative;
-  height: 290px;
+  height: 160px;
   overflow: hidden;
   border-radius: 16px 16px 0 0;
   background: #292846;
@@ -234,7 +234,7 @@ summary:focus-visible {
 
 .trajectory {
   position: relative;
-  height: 100px;
+  height: 120px;
   border: 1px solid #dcd9eb;
   border-top: 0;
   border-radius: 0 0 16px 16px;

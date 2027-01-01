@@ -4,7 +4,11 @@ const jumpModel = Object.freeze({
   minGravity: 0.5,
   maxGravity: 12,
   maxSpeed: 8,
-  pixelsPerMeter: 34,
+  pixelsPerMeter: 8,
+  stagePaddingPixels: 150,
+  minimumStagePixels: 160,
+  trajectoryPaddingPixels: 28,
+  minimumTrajectoryPixels: 120,
   animationMilliseconds: 1200,
   trajectoryPoints: 21,
 });
@@ -72,13 +76,23 @@ function startJumpLab() {
       `模型最高高度 ${result.height.toFixed(2)} 米，空中时间 ${result.airTime.toFixed(2)} 秒`,
     );
 
-    const maximumPointHeight = Math.max(...result.points.map((point) => point.height));
+    const jumpPixels = result.height * jumpModel.pixelsPerMeter;
+    const stageHeight = Math.max(
+      jumpModel.minimumStagePixels,
+      jumpModel.stagePaddingPixels + jumpPixels,
+    );
+    const trajectoryHeight = Math.max(
+      jumpModel.minimumTrajectoryPixels,
+      jumpPixels + jumpModel.trajectoryPaddingPixels,
+    );
+    byId("jump-stage").style.height = `${stageHeight}px`;
+    byId("trajectory").style.height = `${trajectoryHeight}px`;
+
     const points = result.points.map((point, index) => {
       const dot = document.createElement("span");
-      const heightRatio = maximumPointHeight === 0 ? 0 : point.height / maximumPointHeight;
       dot.className = "trajectory-point";
       dot.style.left = `${(index / (result.points.length - 1)) * 100}%`;
-      dot.style.bottom = `${heightRatio * 80}px`;
+      dot.style.bottom = `${point.height * jumpModel.pixelsPerMeter}px`;
       dot.title = `${point.time.toFixed(2)} 秒：${point.height.toFixed(2)} 米`;
       return dot;
     });
@@ -87,15 +101,14 @@ function startJumpLab() {
     if (currentAnimation) currentAnimation.cancel();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (result.height > 0 && typeof jumper.animate === "function" && !reduceMotion) {
-      const jumpPixels = Math.min(190, result.height * jumpModel.pixelsPerMeter);
-      currentAnimation = jumper.animate(
-        [
-          { transform: "translateY(0)" },
-          { transform: `translateY(-${jumpPixels}px)`, offset: 0.5 },
-          { transform: "translateY(0)" },
-        ],
-        { duration: jumpModel.animationMilliseconds, easing: "linear" },
-      );
+      const frames = result.points.map((point) => ({
+        transform: `translateY(-${point.height * jumpModel.pixelsPerMeter}px)`,
+        offset: point.time / result.airTime,
+      }));
+      currentAnimation = jumper.animate(frames, {
+        duration: jumpModel.animationMilliseconds,
+        easing: "linear",
+      });
     }
 
     recordButton.disabled = false;
@@ -128,7 +141,7 @@ function startJumpLab() {
       recordNumber,
       describeGravity(latestResult.gravity),
       `${latestResult.speed.toFixed(1)} m/s`,
-      latestResult.gravity.toFixed(1),
+      `${latestResult.gravity.toFixed(1)} m/s²`,
       `${latestResult.height.toFixed(2)} 米`,
       `${latestResult.airTime.toFixed(2)} 秒`,
     ];

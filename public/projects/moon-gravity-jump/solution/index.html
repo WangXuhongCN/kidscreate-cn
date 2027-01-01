@@ -71,7 +71,7 @@
           <div class="ground" aria-hidden="true"></div>
         </div>
         <div id="trajectory" class="trajectory" aria-label="模型跳跃轨迹点"></div>
-        <p class="chart-caption">轨迹点来自公式计算；跳动画面统一用约 1.2 秒播放，不代表真实计时。</p>
+        <p class="chart-caption">轨迹和人物共用固定刻度：1 米 = 8 像素。较高结果会扩展画面，不会截顶或把每次最高点拉成同高；动画仍统一用约 1.2 秒播放，不代表真实计时。</p>
         <details class="formula">
           <summary>看看模型怎样计算</summary>
           <p>最高高度 = 起跳速度² ÷（2 × 重力数值）；空中时间 = 2 × 起跳速度 ÷ 重力数值。</p>
@@ -84,7 +84,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>次数</th><th>场景</th><th>起跳速度</th><th>重力数值</th><th>最高高度</th><th>空中时间</th></tr>
+              <tr><th>次数</th><th>场景</th><th>起跳速度</th><th>重力数值（m/s²）</th><th>最高高度</th><th>空中时间</th></tr>
             </thead>
             <tbody id="record-list">
               <tr id="empty-record"><td colspan="6">还没有记录。运行后按“记录这次结果”。</td></tr>
