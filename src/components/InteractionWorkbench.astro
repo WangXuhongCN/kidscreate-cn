@@ -1,0 +1,88 @@
+---
+import { greetingCardDemo as demo } from "../interaction/demo";
+import { MAX_DOCUMENT_LENGTH } from "../interaction/workspace";
+
+const previewPlaceholder = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><style>body{font-family:sans-serif;color:#59636b;display:grid;place-items:center;min-height:90vh}</style></head><body><p>点击“运行作品”，你的卡片会出现在这里。</p></body></html>`;
+---
+
+<section class="interaction-workbench" data-workbench aria-labelledby="workbench-title">
+  <div class="workbench-heading">
+    <p class="eyebrow">PR2 可运行短示例</p>
+    <h2 id="workbench-title">动手做一张问候卡片</h2>
+    <p>选一个步骤，修改代码，再运行看看。代码只在这个页面的隔离预览中运行。</p>
+  </div>
+
+  <ol class="step-nav" aria-label="示例步骤">
+    {demo.steps.map((step, index) => (
+      <li>
+        <button
+          type="button"
+          data-step-id={step.id}
+          aria-current={index === 0 ? "step" : undefined}
+        >
+          <span class="step-number">{index + 1}</span>
+          {step.title}
+        </button>
+      </li>
+    ))}
+  </ol>
+  <div class="step-guide" aria-live="polite">
+    <h3 data-step-title>{demo.steps[0].title}</h3>
+    <p data-step-instruction>{demo.steps[0].instruction}</p>
+  </div>
+
+  <div class="workbench-actions" aria-label="作品操作">
+    <button class="button-primary" type="button" data-run>运行作品</button>
+    <button type="button" data-reset>恢复起始版本</button>
+    <button type="button" data-download>下载当前作品</button>
+    <button class="button-quiet" type="button" data-clear>清除本地进度</button>
+  </div>
+  <p class="save-status" data-save-status role="status">正在检查本地保存是否可用……</p>
+
+  <div class="workbench-grid">
+    <div class="editor-area">
+      <div class="editor-tabs" role="tablist" aria-label="选择要编辑的代码">
+        <button id="tab-html" type="button" role="tab" aria-selected="true" aria-controls="panel-html" data-editor-tab="html">HTML 内容</button>
+        <button id="tab-css" type="button" role="tab" aria-selected="false" aria-controls="panel-css" tabindex="-1" data-editor-tab="css">CSS 外观</button>
+        <button id="tab-js" type="button" role="tab" aria-selected="false" aria-controls="panel-js" tabindex="-1" data-editor-tab="js">JS 动作</button>
+      </div>
+      <div id="panel-html" role="tabpanel" aria-labelledby="tab-html" data-editor-panel="html">
+        <label for="editor-html">HTML：写下卡片里的文字和按钮</label>
+        <textarea id="editor-html" data-editor="html" rows="18" maxlength={MAX_DOCUMENT_LENGTH} spellcheck="false">{demo.initialDocuments.html}</textarea>
+      </div>
+      <div id="panel-css" role="tabpanel" aria-labelledby="tab-css" data-editor-panel="css" hidden>
+        <label for="editor-css">CSS：修改卡片的颜色、大小和位置</label>
+        <textarea id="editor-css" data-editor="css" rows="18" maxlength={MAX_DOCUMENT_LENGTH} spellcheck="false">{demo.initialDocuments.css}</textarea>
+      </div>
+      <div id="panel-js" role="tabpanel" aria-labelledby="tab-js" data-editor-panel="js" hidden>
+        <label for="editor-js">JS：告诉按钮被点击后要做什么</label>
+        <textarea id="editor-js" data-editor="js" rows="18" maxlength={MAX_DOCUMENT_LENGTH} spellcheck="false">{demo.initialDocuments.js}</textarea>
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <h3>作品预览</h3>
+      <iframe
+        data-preview
+        title="问候卡片的隔离预览"
+        sandbox="allow-scripts"
+        referrerpolicy="no-referrer"
+        srcdoc={previewPlaceholder}
+      ></iframe>
+      <p class="run-status" data-run-status role="status">修改后点击“运行作品”查看最新效果。</p>
+    </div>
+  </div>
+
+  <details class="privacy-note">
+    <summary>作品保存在哪里？</summary>
+    <p>代码和所选步骤只自动保存在当前浏览器的 localStorage 中，不会上传，也没有账号或云同步。清除本地进度会删除这份记录；下载可保存一份独立 HTML 文件。</p>
+    <p>预览使用双层、没有同源权限的 sandboxed iframe：内层限制资源与连接，外层阻止导航请求。预览代码不能读取宿主页面的内容或本地存储。</p>
+  </details>
+  <noscript><p class="noscript-note">需要启用浏览器 JavaScript 才能编辑和运行作品；你仍可阅读上面的示例步骤。</p></noscript>
+</section>
+
+<script>
+  import { initializeWorkbench } from "../scripts/interaction-workbench";
+
+  document.querySelectorAll<HTMLElement>("[data-workbench]").forEach(initializeWorkbench);
+</script>

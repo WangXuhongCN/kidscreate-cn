@@ -23,3 +23,7 @@ jobs:
         run: npm ci
       - name: 类型、内容、构建与链接检查
         run: npm run validate
+      - name: 安装 Chromium 浏览器
+        run: npx playwright install --with-deps chromium
+      - name: 预览安全浏览器回归
+        run: npm run test:browser

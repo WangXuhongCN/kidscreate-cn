@@ -4,16 +4,19 @@
 
 本仓库与 Raspberry Pi Foundation 及其 Projects 网站没有官方关联，不复制其文本、图片或代码。
 
-## PR0 当前范围
+## PR2 当前范围
 
-当前分支只提供静态站点基础设施：
+当前分支在 PR0 静态站点上提供一个最小互动闭环：
 
 - Astro + TypeScript + Markdown/MDX 内容集合。
-- 最小首页、项目列表和一个短内容渲染示例。
-- 内容元数据校验、基础样式、双许可和素材登记规范。
+- 一个可修改 HTML、CSS、JS 并运行预览的问候卡片短示例。
+- 步骤导航、恢复起始版本、下载独立 HTML 文件和清除本地进度。
+- 自动保存当前作品与所选步骤，刷新后在同一浏览器恢复。
+- 双层 sandboxed iframe 与内容安全策略隔离预览，并阻止子资源、连接和自导航网络请求。
+- 内容元数据校验、纯逻辑测试、基础样式、双许可和素材登记规范。
 - GitHub Actions 检查与 GitHub Pages 部署工作流。
 
-示例不是完整课程。互动运行器、AI 助教、学习进度、账号、云同步和真实 AI 后端均不在 PR0 范围内。
+示例不是完整课程，也不是完整 IDE。AI 助教、理解评价、账号、云同步、真实 AI 后端和硬件均不在 PR2 范围内。作品代码与步骤只保存在当前浏览器，不上传；清除进度或浏览器数据会删除本地记录，下载作品可另行留档。
 
 ## 本地开发
 
@@ -30,6 +33,8 @@ npm run dev
 ```bash
 npm run check     # Astro 与 TypeScript 检查
 npm run check:styles  # 检查焦点轮廓与相邻背景的对比度
+npm run test:unit # 存储、重置、版本兼容与作品文档测试
+npm run test:browser # Chromium/Chrome 真实浏览器回归（需先安装浏览器）
 npm run build     # 内容集合校验与静态构建
 npm run check:build  # 检查构建后的内部链接
 npm run validate  # 完整本地验证
@@ -51,6 +56,18 @@ npm run preview   # 预览构建结果
 - CI 通过并完成评审后才可合并；作者不自行绕过检查。
 
 PR0 之后的阶段见 `docs/ROADMAP.md`，架构边界见 `docs/ARCHITECTURE.md`。
+
+## PR2 使用方式
+
+1. 打开“会打招呼的卡片”，选择“先运行”，点击“运行作品”。
+2. 选择“改一句”，在 HTML 标签页修改问候语，再运行预览。
+3. 可继续修改 CSS 或 JS；编辑和步骤选择会自动保存到当前浏览器。
+4. 刷新页面验证恢复；“恢复起始版本”会放弃当前修改并覆盖本地记录。
+5. “下载当前作品”生成独立 HTML 文件；“清除本地进度”删除当前示例的本地记录并复位。
+
+本地保存不可用或写入失败时，编辑、运行和下载仍可使用，页面会明确提示未保存。预览运行失败时只提供代码检查提示，不把固定文案称为 AI 分析。
+
+真实浏览器回归覆盖正常交互、链接/父页面/JS 自导航零请求，以及 HTML 早期脚本异常。首次运行前执行 `npx playwright install chromium`；也可通过 `CHROME_BIN=/path/to/chrome npm run test:browser` 使用已有 Chrome。目前只验证 Chromium/Chrome，Firefox 和 Safari 未验证；下载后的独立文件不经过预览外层导航守卫，其 CSP 只限制子资源与 fetch 等连接，不承诺阻止页面导航。
 
 ## 许可
 

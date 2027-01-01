@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import InteractionWorkbench from "../../components/InteractionWorkbench.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
@@ -33,5 +34,6 @@ const { Content } = await render(project);
     <div class="content-body">
       <Content />
     </div>
+    {project.id === "greeting-card" && <InteractionWorkbench />}
   </article>
 </BaseLayout>
