@@ -1,0 +1,158 @@
+:root {
+  color: #f7f4ff;
+  background: #111936;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.story {
+  width: min(720px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+
+.story-label {
+  color: #c9c4ff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  color: #fff3b0;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+.night-sky {
+  position: relative;
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  margin-block: 2rem;
+  overflow: hidden;
+  border: 2px solid #59658d;
+  border-radius: 2rem;
+  background: #202d59;
+}
+
+.moon {
+  z-index: 2;
+  display: grid;
+  width: 145px;
+  height: 145px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffeaa0;
+  box-shadow: 0 0 45px #fff3b055;
+  color: #6f5c36;
+  font-weight: 800;
+}
+
+.star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 12px #fff3b0;
+}
+
+.star-one {
+  top: 20%;
+  left: 18%;
+}
+
+.star-two {
+  top: 30%;
+  right: 16%;
+}
+
+.star-three {
+  bottom: 25%;
+  left: 25%;
+}
+
+.cloud {
+  position: absolute;
+  right: 8%;
+  bottom: 15%;
+  width: 150px;
+  height: 38px;
+  border-radius: 999px;
+  background: #aab5dc;
+  opacity: 0.65;
+}
+
+.wish-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.wish-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 2px solid #8995c4;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  color: #20233b;
+  font: inherit;
+}
+
+button {
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #ffe07c;
+  color: #3e351d;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 4px solid #b8afff;
+  outline-offset: 3px;
+}
+
+.moon-answer {
+  min-height: 120px;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #f7f4ff;
+  color: #303652;
+  text-align: left;
+}
+
+.moon-answer p {
+  margin-block: 0.4rem;
+}
+
+#moon-reply {
+  color: #66501f;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .wish-controls {
+    flex-direction: column;
+  }
+}

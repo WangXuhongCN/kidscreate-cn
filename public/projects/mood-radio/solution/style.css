@@ -1,0 +1,138 @@
+:root {
+  color: #293c3a;
+  background: #f0f5ed;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.station {
+  width: min(720px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+
+.station-label {
+  color: #386d64;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  color: #28554e;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+.radio {
+  position: relative;
+  display: flex;
+  width: min(390px, 90%);
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin: 3rem auto 2rem;
+  padding: 2rem;
+  border: 5px solid #386d64;
+  border-radius: 2rem;
+  background: #8fc8ad;
+}
+
+.antenna {
+  position: absolute;
+  top: -52px;
+  left: 45%;
+  width: 7px;
+  height: 60px;
+  border-radius: 999px;
+  background: #435f5a;
+  transform: rotate(-25deg);
+}
+
+.speaker {
+  display: grid;
+  width: 145px;
+  height: 145px;
+  place-items: center;
+  border: 12px double #f6e7ac;
+  border-radius: 50%;
+  background: #365b57;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.dial {
+  width: 58px;
+  height: 58px;
+  border: 8px solid #f6e7ac;
+  border-radius: 50%;
+  background: #466c62;
+}
+
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #386d64;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #28554e;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d9edce;
+}
+
+button:focus-visible {
+  outline: 4px solid #aa743e;
+  outline-offset: 3px;
+}
+
+.radio-message {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 3px solid #b4c6b9;
+  border-radius: 1rem;
+  background: #ffffff;
+  text-align: left;
+  transition: background-color 160ms ease;
+}
+
+.radio-message p {
+  margin-block: 0.45rem;
+}
+
+.radio-message[data-mood="happy"] {
+  border-color: #d69d2f;
+  background: #fff2bd;
+}
+
+.radio-message[data-mood="tired"] {
+  border-color: #7493a6;
+  background: #e4f0f5;
+}
+
+.radio-message[data-mood="encourage"] {
+  border-color: #9b6aa5;
+  background: #f3e5f6;
+}
+
+#host-reply {
+  font-weight: 700;
+}

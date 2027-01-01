@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>情绪小电台</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="radio.js" defer></script>
+  </head>
+  <body>
+    <main class="station">
+      <p class="station-label">小波主持人的互动故事</p>
+      <h1>情绪小电台</h1>
+      <p id="opening">不管今天的心情怎样，小波都想为你选一档合适的节目。</p>
+
+      <div class="radio" role="img" aria-label="一台有圆喇叭和天线的橙色收音机">
+        <span class="antenna"></span>
+        <div class="speaker"><span>小波电台</span></div>
+        <span class="dial"></span>
+      </div>
+
+      <div class="mood-buttons" role="group" aria-label="选择现在的心情">
+        <button id="mood-happy" type="button">开心</button>
+        <button id="mood-tired" type="button">有点累</button>
+        <button id="mood-encourage" type="button">需要鼓励</button>
+      </div>
+
+      <section id="radio-message" class="radio-message" aria-live="polite">
+        <p>当前心情：<strong id="mood-state">等待选择</strong></p>
+        <p>正在播出：<strong id="program">等待你的选择</strong></p>
+        <p id="host-reply">按下一个心情按钮，小波就会回应你。</p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再打开小电台。</noscript>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "original-pr5a-responsive-moon-course",
+    "kind": "original",
+    "title": "互动故事：会回应的月亮（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/responsive-moon.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5a-responsive-moon-code",
+    "kind": "original",
+    "title": "互动故事：会回应的月亮（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/responsive-moon/starter/index.html",
+      "public/projects/responsive-moon/starter/style.css",
+      "public/projects/responsive-moon/starter/moon.js",
+      "public/projects/responsive-moon/solution/index.html",
+      "public/projects/responsive-moon/solution/style.css",
+      "public/projects/responsive-moon/solution/moon.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5a-mood-radio-course",
+    "kind": "original",
+    "title": "互动故事：情绪小电台（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/mood-radio.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5a-mood-radio-code",
+    "kind": "original",
+    "title": "互动故事：情绪小电台（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/mood-radio/starter/index.html",
+      "public/projects/mood-radio/starter/style.css",
+      "public/projects/mood-radio/starter/radio.js",
+      "public/projects/mood-radio/solution/index.html",
+      "public/projects/mood-radio/solution/style.css",
+      "public/projects/mood-radio/solution/radio.js"
+    ],
+    "registeredAt": "2027-01-01"
+  }
+]
