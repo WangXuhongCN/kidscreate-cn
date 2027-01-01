@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "npm run content:inventory",
+  "summary": {
+    "total": 1,
+    "complete": 0,
+    "incomplete": 1,
+    "byStatus": {
+      "example": 1,
+      "draft": 0,
+      "published": 0
+    },
+    "byChapter": [
+      {
+        "id": "unassigned",
+        "title": "未分章",
+        "total": 1,
+        "complete": 0,
+        "example": 1,
+        "draft": 0,
+        "published": 0
+      }
+    ],
+    "byAge": [
+      {
+        "age": 6,
+        "total": 0,
+        "complete": 0,
+        "example": 0,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 7,
+        "total": 0,
+        "complete": 0,
+        "example": 0,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 8,
+        "total": 1,
+        "complete": 0,
+        "example": 1,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 9,
+        "total": 1,
+        "complete": 0,
+        "example": 1,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 10,
+        "total": 1,
+        "complete": 0,
+        "example": 1,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 11,
+        "total": 0,
+        "complete": 0,
+        "example": 0,
+        "draft": 0,
+        "published": 0
+      },
+      {
+        "age": 12,
+        "total": 0,
+        "complete": 0,
+        "example": 0,
+        "draft": 0,
+        "published": 0
+      }
+    ],
+    "byRuntime": [
+      {
+        "runtime": "unspecified",
+        "total": 1,
+        "complete": 0,
+        "example": 1,
+        "draft": 0,
+        "published": 0
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "greeting-card",
+      "title": "会打招呼的卡片",
+      "path": "src/content/projects/greeting-card.mdx",
+      "status": "example",
+      "complete": false,
+      "chapter": {
+        "id": "unassigned",
+        "title": "未分章"
+      },
+      "ageMin": 8,
+      "ageMax": 10,
+      "runtime": "unspecified",
+      "resources": null
+    }
+  ]
+}
