@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>指尖万花筒</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="art.js" defer></script>
+  </head>
+  <body>
+    <main class="studio">
+      <p class="studio-label">Canvas 数字艺术</p>
+      <h1>指尖万花筒</h1>
+      <p>按一次画一层，看看同样的花瓣怎样围成一圈。</p>
+      <canvas id="artboard" width="360" height="360" aria-label="由彩色椭圆花瓣组成的万花筒">
+        你的浏览器暂时不支持 Canvas，请换用现代浏览器打开作品。
+      </canvas>
+      <div class="actions">
+        <button id="draw-ring" type="button">画一层</button>
+        <button id="clear-art" class="secondary" type="button">重新铺纸</button>
+      </div>
+      <p id="art-status" class="status" aria-live="polite">画布准备好了，请按“画一层”。</p>
+      <noscript>请在浏览器中启用 JavaScript，再开始画万花筒。</noscript>
+    </main>
+  </body>
+</html>

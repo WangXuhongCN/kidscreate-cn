@@ -1,0 +1,111 @@
+:root {
+  color: #263443;
+  background: #f4f8f7;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.rhythm-box {
+  width: min(680px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+
+.box-label {
+  color: #37766e;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  color: #24544f;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 1rem;
+}
+
+.pad {
+  min-height: 120px;
+  padding: 1rem;
+  border: 4px solid transparent;
+  border-radius: 1.25rem;
+  color: #17232d;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.coral {
+  background: #ff9b8f;
+}
+
+.yellow {
+  background: #ffd166;
+}
+
+.blue {
+  background: #80c9ef;
+}
+
+.purple {
+  background: #c4a7e7;
+}
+
+.pad.is-active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 7px #ffffff, 0 0 0 11px #24544f;
+}
+
+.pad:focus-visible {
+  outline: 4px solid #24544f;
+  outline-offset: 4px;
+}
+
+.feedback {
+  min-height: 1.7em;
+  font-weight: 700;
+}
+
+.silent-tip {
+  color: #52656b;
+}
+
+.pattern-card {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 2px dashed #8ab8af;
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.pattern-card h2 {
+  font-size: 1.2rem;
+}
+
+#pattern {
+  color: #24544f;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pad {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星光万花筒</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="art.js" defer></script>
+  </head>
+  <body>
+    <main class="studio">
+      <p class="studio-label">Canvas 数字艺术</p>
+      <h1>星光万花筒</h1>
+      <p>把短短的花瓣叠成一片会发光的夜空。</p>
+      <canvas id="artboard" width="360" height="360" aria-label="由蓝金色椭圆花瓣组成的星光万花筒">
+        你的浏览器暂时不支持 Canvas，请换用现代浏览器打开作品。
+      </canvas>
+      <div class="actions">
+        <button id="draw-ring" type="button">点亮一层星光</button>
+        <button id="clear-art" class="secondary" type="button">换一片夜空</button>
+      </div>
+      <p id="art-status" class="status" aria-live="polite">画布准备好了，请点亮第一层星光。</p>
+      <noscript>请在浏览器中启用 JavaScript，再开始画万花筒。</noscript>
+    </main>
+  </body>
+</html>
