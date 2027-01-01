@@ -13,7 +13,8 @@
     "check:build": "node scripts/check-build.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "validate": "npm run check && npm run build && npm run check:build"
+    "check:styles": "node scripts/check-focus-contrast.mjs",
+    "validate": "npm run check && npm run check:styles && npm run build && npm run check:build"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",

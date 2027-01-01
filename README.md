@@ -29,6 +29,7 @@ npm run dev
 
 ```bash
 npm run check     # Astro 与 TypeScript 检查
+npm run check:styles  # 检查焦点轮廓与相邻背景的对比度
 npm run build     # 内容集合校验与静态构建
 npm run check:build  # 检查构建后的内部链接
 npm run validate  # 完整本地验证
