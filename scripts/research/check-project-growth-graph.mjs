@@ -5,12 +5,14 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const dataPath = resolve(root, "docs/roadmap/project-growth-graph.json");
 const markdownPath = resolve(root, "docs/roadmap/project-growth-graph.md");
+const roadmapPath = resolve(root, "docs/roadmap/content-scale-plan.md");
 const writeMarkdown = process.argv.length === 3 && process.argv[2] === "--write";
 if (process.argv.length > 2 && !writeMarkdown) {
   throw new Error("用法：node scripts/research/check-project-growth-graph.mjs [--write]");
 }
 
 const graph = JSON.parse(await readFile(dataPath, "utf8"));
+const roadmap = await readFile(roadmapPath, "utf8");
 const errors = [];
 const projects = Array.isArray(graph.projects) ? graph.projects : [];
 const units = Array.isArray(graph.units) ? graph.units : [];
@@ -173,11 +175,14 @@ for (const mapping of mappings) {
   mappingBySlug.set(mapping.slug, mapping);
   check(Array.isArray(mapping.prs) && mapping.prs.length > 0 && mapping.prs.every((pr) => Number.isInteger(pr) && pr > 0), `开放 PR ${mapping.slug} 缺少有效 PR 号`);
   check(["example", "draft", "published"].includes(mapping.frontmatterStatus), `开放 PR ${mapping.slug} 的 frontmatter 状态无效`);
+  check(mapping.statusHistory === undefined || isNonEmptyString(mapping.statusHistory), `开放 PR ${mapping.slug} 的分支状态说明无效`);
   check(["core", "elective", "capstone", "candidate"].includes(mapping.placement), `开放 PR ${mapping.slug} 的映射类别无效`);
   check(isNonEmptyString(mapping.note), `开放 PR ${mapping.slug} 缺少映射说明`);
   const project = projectBySlug.get(mapping.slug);
   if (mapping.placement === "candidate") {
     check(!project, `候选项目 ${mapping.slug} 不得同时占用 60 项名额`);
+    check(["example-only", "rework-required", "candidate-retained", "merge-as-challenge"].includes(mapping.disposition), `候选项目 ${mapping.slug} 缺少明确教育处置`);
+    check(isNonEmptyString(mapping.candidatePlan), `候选项目 ${mapping.slug} 缺少具体处置计划`);
   } else {
     check(Boolean(project), `开放 PR ${mapping.slug} 映射到不存在的图内项目`);
     if (project) {
@@ -185,6 +190,10 @@ for (const mapping of mappings) {
       check(project.unit === mapping.target, `开放 PR ${mapping.slug} 的映射单元不一致`);
       check(project.lifecycle === "open-pr-pilot", `开放 PR ${mapping.slug} 必须标记为试点`);
     }
+  }
+  if (mapping.mergedInto !== undefined) {
+    check(mapping.placement === "candidate" && mapping.disposition === "merge-as-challenge", `项目 ${mapping.slug} 的合并挑战处置不一致`);
+    check(projectBySlug.has(mapping.mergedInto), `项目 ${mapping.slug} 合并入不存在的项目 ${mapping.mergedInto}`);
   }
 }
 check(mappings.length === graph.openPrSnapshot?.uniqueProjects, `开放 PR 映射为 ${mappings.length} 项，快照声明为 ${graph.openPrSnapshot?.uniqueProjects} 项`);
@@ -197,6 +206,42 @@ for (const project of projects) {
   }
 }
 
+const greetingMapping = mappingBySlug.get("greeting-card");
+check(JSON.stringify(greetingMapping?.prs) === JSON.stringify([1, 3, 12]), "greeting-card 必须关联内容 PR #1/#3 和清单 PR #12");
+for (const slug of ["magic-name-generator", "number-explorer"]) {
+  const mapping = mappingBySlug.get(slug);
+  check(mapping?.frontmatterStatus === "published", `${slug} 必须反映 PR15 的 published 状态`);
+  check(mapping?.statusHistory === "#4 draft → #15 published", `${slug} 必须保留 #4 draft → #15 published 的分支状态说明`);
+  check(graph.openPrSnapshot?.publishedCompleteCount === 0, `${slug} 的分支 published 不得增加本站完成数`);
+}
+const expectedDispositions = {
+  "greeting-card": "example-only",
+  "number-explorer": "rework-required",
+  "night-constellations": "candidate-retained",
+  "rainbow-rain": "merge-as-challenge",
+};
+for (const [slug, disposition] of Object.entries(expectedDispositions)) {
+  check(mappingBySlug.get(slug)?.disposition === disposition, `候选项目 ${slug} 的教育处置应为 ${disposition}`);
+}
+check(mappingBySlug.get("rainbow-rain")?.mergedInto === "star-rescue", "rainbow-rain 必须并入 star-rescue 进阶挑战");
+check(projectBySlug.get("star-rescue")?.distinctFrom.includes("进阶挑战"), "star-rescue 必须说明 rainbow-rain 的进阶挑战关系");
+for (const slug of ["school-science-fair", "living-art-greenhouse"]) {
+  check(projectBySlug.get(slug)?.prerequisiteProjects.includes("seed-growth-lab"), `${slug} 必须保留 seed-growth-lab 跨方向先修`);
+}
+check(roadmap.includes("单方向默认综合选项为 `city-data-atlas`"), "数据旅程必须以 city-data-atlas 为单方向默认综合选项");
+check(roadmap.includes("`school-science-fair` 是跨方向扩展选项") && roadmap.includes("仅完成 24 主干 + 数据与 AI 六选修并不能直接到达它"), "数据旅程必须说明 school-science-fair 的 seed-growth-lab 跨方向补修");
+check(roadmap.includes("单方向默认综合选项为 `story-art-gallery`"), "艺术旅程必须以 story-art-gallery 为单方向默认综合选项");
+check(roadmap.includes("`living-art-greenhouse` 是跨方向扩展选项") && roadmap.includes("仅完成 24 主干 + 艺术音乐与 3D 六选修不能直接到达"), "艺术旅程必须说明 living-art-greenhouse 的 seed-growth-lab 跨方向补修");
+const numberPlan = mappingBySlug.get("number-explorer")?.candidatePlan ?? "";
+for (const concept of ["上下界", "线性", "随机", "二分", "终止条件"]) {
+  check(numberPlan.includes(concept), `number-explorer 的二分策略重做计划缺少 ${concept}`);
+}
+const rainbowPlan = mappingBySlug.get("rainbow-rain")?.candidatePlan ?? "";
+for (const concept of ["连续高度", "水平距离", "边界用例", "两个条件"]) {
+  check(rainbowPlan.includes(concept), `rainbow-rain 的进阶碰撞挑战缺少 ${concept}`);
+}
+check(mappingBySlug.get("night-constellations")?.candidatePlan.includes("不得成为第 61 项"), "night-constellations 必须保留候选且不得扩成第 61 项");
+
 function escapeCell(value) {
   return String(value).replaceAll("|", "\\|").replaceAll("\n", " ");
 }
@@ -208,6 +253,12 @@ function listCell(values) {
 const patternLabels = { guided: "引导", design: "自主设计", independent: "独立创作/展示" };
 const lifecycleLabels = { planned: "规划", "open-pr-pilot": "开放 PR 试点" };
 const placementLabels = { core: "核心主干", elective: "兴趣选修", capstone: "综合作品", candidate: "候选库" };
+const dispositionLabels = {
+  "example-only": "仅短示例",
+  "rework-required": "需实质重做",
+  "candidate-retained": "保留候选",
+  "merge-as-challenge": "并入进阶挑战",
+};
 
 function renderMarkdown() {
   const lines = [
@@ -258,13 +309,15 @@ function renderMarkdown() {
   );
   for (const mapping of mappings) {
     const prs = mapping.prs.map((pr) => `#${pr}`).join("、");
-    lines.push(`| ${prs} | \`${mapping.slug}\` | \`${mapping.frontmatterStatus}\` | ${placementLabels[mapping.placement]}：\`${mapping.target}\` | ${escapeCell(mapping.note)} |`);
+    const status = `\`${mapping.frontmatterStatus}\`${mapping.statusHistory ? `<br>${escapeCell(mapping.statusHistory)}` : ""}`;
+    const disposition = mapping.candidatePlan ? `<br>**${dispositionLabels[mapping.disposition]}**：${escapeCell(mapping.candidatePlan)}` : "";
+    lines.push(`| ${prs} | \`${mapping.slug}\` | ${status} | ${placementLabels[mapping.placement]}：\`${mapping.target}\` | ${escapeCell(mapping.note)}${disposition} |`);
   }
   lines.push(
     "",
     "## 路径完整性校验",
     "",
-    "运行 `node scripts/research/check-project-growth-graph.mjs`。校验包括目标数量、每单元 3-2-1、字段完整、slug 唯一、先修与迁移目标存在、无循环、无孤立核心项目、入口可达，以及开放 PR 映射一致且完成计数为 0。",
+    "运行 `node scripts/research/check-project-growth-graph.mjs`。校验包括目标数量、每单元 3-2-1、字段完整、slug 唯一、先修与迁移目标存在、无循环、无孤立核心项目、入口可达、开放 PR 映射与分支状态、候选教育处置、跨方向先修，以及完成计数为 0。",
     "",
   );
   return `${lines.join("\n").replace(/\n+$/, "")}\n`;
@@ -297,6 +350,9 @@ if (errors.length > 0) {
       roots,
       openPrMappings: mappings.length,
       candidateProjects: mappings.filter((mapping) => mapping.placement === "candidate").length,
+      candidateDispositions: Object.fromEntries(mappings.filter((mapping) => mapping.placement === "candidate").map((mapping) => [mapping.slug, mapping.disposition])),
+      pr15PublishedMappings: ["magic-name-generator", "number-explorer"],
+      crossDirectionJourneysChecked: 2,
       publishedCompleteCount: graph.openPrSnapshot.publishedCompleteCount,
       markdown: writeMarkdown ? "written" : "up-to-date",
     }, null, 2));

@@ -58,7 +58,7 @@
 1. 在补齐其他主干分支的同时，沿 `magic-name-generator` → `prime-detective` → `sorting-animator` 建立字符串/列表、循环/边界和算法可视化能力。
 2. 把列表和比较迁移到 `weather-observer`，再在 `low-carbon-travel` 练习单位与比较，在 `water-observatory` 练习记录、阈值和图表联查，最终用 `data-story-studio` 说明证据边界。
 3. 选修数据与 AI 方向：`color-detector` 的错误分析、`ai-answer-inspector` 的证据核对、`habitat-data-cluster` 的特征分类，再进入 `model-card-lab`、`fairness-detective` 和 `ai-exhibition`。
-4. 综合作品可在 `school-science-fair` 与 `city-data-atlas` 中选择 1–2 个，不必完成其余综合项目。
+4. 单方向默认综合选项为 `city-data-atlas`。`school-science-fair` 是跨方向扩展选项：除数据能力外，还必须先修科学硬件方向的 `seed-growth-lab`，掌握水分/光照变量对照和实验记录；仅完成 24 主干 + 数据与 AI 六选修并不能直接到达它。
 
 能力传递是“列表处理 → 测试边界 → 数据图表 → 证据评价 → 模型责任”。若儿童只会运行 `weather-observer` 而不能解释图表，先用手算小表格、辨认一张误导图和补做缺失记录练习；随后撤去图表注释与步骤提示，让其用一组新记录独立完成解释。未通过前可先做不依赖数据解释的 `personal-info-guard`，但不直接进入 `water-observatory`。
 
@@ -66,7 +66,7 @@
 
 **硬件选择：** `button-vote` 把输入事件迁移到计数，`led-morse` 加入输出时序和函数；并行通过 `maze-pathfinder` 建立网格搜索后，进入 `obstacle-car` 的传感条件循环和 `robot-parcel` 的路线调试。`moon-gravity-jump` 与 `seed-growth-lab` 提供变量控制和实验记录，最后选择 `little-city-dispatcher` 或 `robot-discovery-museum`。
 
-**艺术选择：** 按旅程一的艺术方向完成六项选修，把循环、对称、节奏和空间设计迁移到 `story-art-gallery` 或 `living-art-greenhouse`。硬件与艺术是两个可选方向，典型路径只选一个，不为凑满 60 同时刷完。
+**艺术选择：** 按旅程一的艺术方向完成六项选修，单方向默认综合选项为 `story-art-gallery`。`living-art-greenhouse` 是跨方向扩展选项，还必须补修科学硬件方向的 `seed-growth-lab`，先理解水分/光照变量、简化生长模型与实验记录；仅完成 24 主干 + 艺术音乐与 3D 六选修不能直接到达。硬件与艺术是两个可选方向，典型路径只选一个，不为凑满 60 同时刷完。
 
 若硬件学习者无法根据传感器日志预测 `obstacle-car` 的下一步，先用三格模拟地图做单步判断，再关闭路线提示，在一张新地图上独立解释停止原因；若艺术学习者只复制循环参数，先完成四瓣/八瓣对比小练习，再撤去坐标标注，创作一种新对称结构。通过迁移证据后才进入依赖项目。
 
@@ -106,4 +106,11 @@
 
 ## 当前试点与候选库
 
-[成长图末尾的开放 PR 映射](project-growth-graph.md#开放-pr-项目映射)逐项登记当前开放 PR 的去向。`greeting-card` 只是短渲染示例；`number-explorer`、`night-constellations`、`rainbow-rain` 因掌握点重叠暂列候选库，只有完成实质重做和独立审核后才可替换图内项目，不额外增加 60 的名额。
+[成长图末尾的开放 PR 映射](project-growth-graph.md#开放-pr-项目映射)逐项登记当前开放 PR 的去向，并采用不同的教育处置：
+
+- `greeting-card` 关联 #1/#3 的内容与最小互动示例及 #12 的清单盘点，始终只是短示例，不计完整项目。
+- `number-explorer` 在 #15 已标 `published`，但仍是开放 PR 候选；必须实质重做为维护上下界、比较线性/随机/二分策略并解释终止条件的“猜数策略与二分搜索实验室”，否则并成 Python 循环练习。
+- `night-constellations` 保留候选，无需强行合并；其函数参数、二维坐标列表和随机种子可重复性具有独立掌握点，未来若替换名额，需补 `geometry-garden` 的迁移关卡，且不变成第 61 项。
+- `rainbow-rain` 并入 `star-rescue` 的进阶碰撞挑战，以“离散同格 → 连续高度且水平距离”的对照、边界用例和双条件解释形成撤架任务，不作为独立项目。
+
+这些候选原本就不占 60 项名额，本次没有合并图内独立项目，因此仍为 60 项、132 条图内边和 0 个合并发布完成项目，无需新增凑数占位。未来若真正合并图内独立项目，必须补充具有明确新机制的规划占位并重新完成教育审核，不能用重复项目维持数量。

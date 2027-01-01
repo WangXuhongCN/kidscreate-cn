@@ -38,7 +38,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **无障碍配色实验室**<br>`accessible-color-lab`<br>引导 · 9–12 岁 · 开放 PR 试点 | `expression-studio` | 能操作并测试多通道反馈 | 语义 HTML；对比度；控件状态与可读性 | 能计算对比度并检查文字和按钮状态的配色实验页 | 能用对比度数据解释修改，并找出键盘和不同状态下的可读性问题 | `campus-event-home`<br>`personal-info-guard` | 以真实网页可访问性测量为目标，区别于 color-rhythm-box 的声音触发和 color-detector 的分类错误分析。 |
 | **会回应的月亮**<br>`responsive-moon`<br>引导 · 6–9 岁 · 开放 PR 试点 | `forest-letter` | 能预测按钮事件和文本变化 | 表单输入；提交事件；输入与回应模板 | 记住访客愿望并生成个性化回应的月亮网页 | 能解释输入如何进入回应，并处理空白或过长输入的边界情况 | `campus-event-home`<br>`spatial-card` | 核心是表单输入和回应模板，不是响应式布局，也不重复 forest-letter 的固定按钮事件。 |
-| **星际救援**<br>`star-rescue`<br>引导 · 7–10 岁 · 开放 PR 试点 | `mood-radio` | 能解释事件与状态反馈 | 键盘移动；坐标；碰撞与计分 | 用按钮和方向键驾驶救援船完成救援计分的游戏 | 能根据坐标预测碰撞，并修改地图后验证移动、救援和计分边界 | `rules-arcade`<br>`moon-gravity-jump` | 以定向移动和位置碰撞为核心；rainbow-rain 因复用相同掌握点只列候选，不另占名额。 |
+| **星际救援**<br>`star-rescue`<br>引导 · 7–10 岁 · 开放 PR 试点 | `mood-radio` | 能解释事件与状态反馈 | 键盘移动；坐标；碰撞与计分 | 用按钮和方向键驾驶救援船完成救援计分的游戏 | 能根据坐标预测碰撞，并修改地图后验证移动、救援和计分边界 | `rules-arcade`<br>`moon-gravity-jump` | 以定向移动和位置碰撞为核心；rainbow-rain 只作为连续高度且水平距离碰撞的进阶挑战，不另占独立名额。 |
 | **规则街机改造所**<br>`rules-arcade`<br>自主设计 · 8–12 岁 · 规划 | `star-rescue` | 能解释移动、碰撞和计分 | 游戏规则设计；状态机；难度与公平性 | 具有新胜利条件和可解释难度曲线的原创街机游戏 | 能用状态图说明胜负条件，并根据试玩数据调整规则而非只改速度 | `web-game-showcase`<br>`fraction-slicer` | 必须改变玩家决策和胜负规则，不能仅替换 star-rescue 的角色、速度或关卡。 |
 | **校园活动主页**<br>`campus-event-home`<br>自主设计 · 8–12 岁 · 开放 PR 试点 | `accessible-color-lab`<br>`responsive-moon` | 能检查语义与可读性；能处理表单输入 | 信息架构；语义区块；响应式卡片布局 | 内容完整、键盘可用且适配不同屏幕的虚构校园活动主页 | 能说明信息分组理由，并用窄屏、键盘和内容变更测试证明布局稳健 | `web-game-showcase` | 重点是信息架构与响应式页面，不重复 responsive-moon 的输入回应或游戏规则。 |
 | **Web 游戏发布展**<br>`web-game-showcase`<br>独立创作/展示 · 9–12 岁 · 规划 | `rules-arcade`<br>`campus-event-home` | 能设计游戏规则；能构建可访问的信息页面 | 作品导航；用户测试；发布说明 | 包含原创游戏、规则说明和可访问展示页的完整发布作品 | 能让新用户独立完成游戏，并根据测试修正说明或导航中的实际障碍 | `animation-workshop`<br>`interactive-story-world`<br>`robot-discovery-museum` | 综合成果必须包含新游戏与发布测试，不是 campus-event-home 加几个项目链接。 |
@@ -167,12 +167,12 @@
 
 | PR | slug | 分支 frontmatter | 当前映射 | 试点/候选说明 |
 | --- | --- | --- | --- | --- |
-| #1、#12 | `greeting-card` | `example` | 候选库：`候选库/渲染回归` | PR0 短渲染示例，PR12 只做清单盘点；不是完整项目，永远不计入 60。 |
+| #1、#3、#12 | `greeting-card` | `example`<br>#1/#3 example；#12 仅清单盘点 | 候选库：`候选库/渲染回归` | #1 和 #3 修改示例内容，#3 接入最小互动；#12 只生成清单，仍不是完整项目。<br>**仅短示例**：继续作为短渲染与最小互动回归示例，不转为完整项目，不计入 60。 |
 | #2、#15 | `forest-letter` | `published` | 核心主干：`core-expression` | 主干引导试点；PR15 只改变交付方式，不新增项目或完成计数。 |
-| #4、#15 | `magic-name-generator` | `draft` | 核心主干：`core-python` | Python 字符串/列表引导试点；开放 PR 不计完成。 |
-| #4、#15 | `number-explorer` | `draft` | 候选库：`候选库` | 与 prime-detective 的数字循环/条件掌握点重叠；需重做为搜索策略并证明独立迁移，否则合并为挑战。 |
+| #4、#15 | `magic-name-generator` | `published`<br>#4 draft → #15 published | 核心主干：`core-python` | Python 字符串/列表引导试点；#15 的分支 published 不等于本站合并发布，完成数仍为 0。 |
+| #4、#15 | `number-explorer` | `published`<br>#4 draft → #15 published | 候选库：`候选库` | 现版三次随机猜数不直接占独立名额；#15 虽标 published，仍属开放 PR 候选，本站完成数为 0。<br>**需实质重做**：必须实质重做为“猜数策略与二分搜索实验室”：维护上下界区间，预测每次猜测后的新区间，比较线性、随机、二分策略的最多尝试次数，并用新范围解释终止条件；未完成重做则并成 Python 循环入门练习，不独立计数。 |
 | #5 | `geometry-garden` | `published` | 核心主干：`core-python` | 循环几何引导试点；分支 published 不等于本站已发布。 |
-| #5 | `night-constellations` | `published` | 候选库：`候选库` | 与 geometry-garden 同属海龟生成艺术；须证明函数、坐标和随机星图形成独立迁移，否则作为其挑战。 |
+| #5 | `night-constellations` | `published` | 候选库：`候选库` | 因 60 项名额限制继续候选，不否定其独立掌握点，也不因同属 turtle 强行合并。<br>**保留候选**：保留候选，无需强行合并或重做；函数参数、二维坐标列表及固定/取消随机种子的可重复性与 geometry-garden 的循环角度、尺寸和间距证据不同。未来只可在更合适名额替换时入图，并补 geometry-garden → 本项目的迁移关卡，不得成为第 61 项。 |
 | #6 | `mood-radio` | `published` | 核心主干：`core-expression` | 状态与条件引导试点，未合并前不计完成。 |
 | #6 | `responsive-moon` | `published` | 核心主干：`core-web-games` | 按实际成果映射为表单输入与回应，不因 slug 误写成响应式布局。 |
 | #7 | `color-rhythm-box` | `published` | 兴趣选修：`elective-art-music-3d` | 音高、时值与节奏序列选修试点。 |
@@ -181,7 +181,7 @@
 | #8 | `weather-observer` | `published` | 核心主干：`core-data` | 分类记录与柱状图主干试点。 |
 | #10 | `pixel-character` | `published` | 兴趣选修：`elective-art-music-3d` | 离散网格、对称编辑与导出选修试点。 |
 | #10 | `spatial-card` | `published` | 兴趣选修：`elective-art-music-3d` | CSS 3D 透视与双面图层选修试点。 |
-| #11 | `rainbow-rain` | `published` | 候选库：`候选库` | 移动、位置碰撞和计分与 star-rescue 重合；先作为挑战，只有形成新核心机制才重新评审。 |
+| #11 | `rainbow-rain` | `published` | 候选库：`star-rescue 进阶挑战` | 不是独立项目，不占用或新增 60 项名额；现版换标题、颜色、速度和目标不构成独立成果。<br>**并入进阶挑战**：并入 star-rescue 的进阶碰撞挑战：对照离散同格碰撞与连续高度且水平距离碰撞，预测接住/落空，设计边界用例并解释两个条件为何必须同时成立；只有未来加入连续多运动体状态等真正新核心机制时才重新按独立项目评审。 |
 | #11 | `star-rescue` | `published` | 核心主干：`core-web-games` | 键盘移动、坐标和碰撞主干试点。 |
 | #13 | `button-vote` | `published` | 兴趣选修：`elective-science-hardware` | 硬件式输入、计数和清零选修试点。 |
 | #13 | `led-morse` | `published` | 兴趣选修：`elective-science-hardware` | 输出编码、长短时序和函数选修试点。 |
@@ -206,4 +206,4 @@
 
 ## 路径完整性校验
 
-运行 `node scripts/research/check-project-growth-graph.mjs`。校验包括目标数量、每单元 3-2-1、字段完整、slug 唯一、先修与迁移目标存在、无循环、无孤立核心项目、入口可达，以及开放 PR 映射一致且完成计数为 0。
+运行 `node scripts/research/check-project-growth-graph.mjs`。校验包括目标数量、每单元 3-2-1、字段完整、slug 唯一、先修与迁移目标存在、无循环、无孤立核心项目、入口可达、开放 PR 映射与分支状态、候选教育处置、跨方向先修，以及完成计数为 0。
