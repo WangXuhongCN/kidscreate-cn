@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="向阳学校春日创想周的虚构活动主页，用来练习语义 HTML 和响应式布局。" />
+    <title>春日创想周｜向阳学校</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回春日创想周页面顶部">
+        <strong>向阳学校</strong>
+        <span>春日创想周</span>
+      </a>
+      <nav aria-label="页面导航">
+        <ul>
+          <li><a href="#events">活动安排</a></li>
+          <li><a href="#visit-guide">参加方法</a></li>
+          <li><a href="#design-notes">设计便签</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">4 月 15—16 日 · 校内创作日</p>
+          <h1 id="page-title">把点子带来，<span>把作品带回家。</span></h1>
+          <p class="hero-intro">读一个故事，做一件小物，再和朋友来一场接力。每个人都可以从一项喜欢的活动开始。</p>
+          <a class="primary-link" href="#events">选择一项活动</a>
+        </div>
+        <aside class="hero-note" aria-labelledby="hero-note-title">
+          <p class="note-number" aria-hidden="true">02</p>
+          <h2 id="hero-note-title">两天，三种尝试</h2>
+          <p>不用提前准备作品。带上好奇心，到活动现场领取材料。</p>
+          <dl class="quick-facts">
+            <div><dt>适合</dt><dd>三至六年级</dd></div>
+            <div><dt>地点</dt><dd>校内活动空间</dd></div>
+            <div><dt>费用</dt><dd>免费参加</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="events" class="content-section" aria-labelledby="events-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">先选兴趣，再看时间</p>
+            <h2 id="events-title">活动安排</h2>
+          </div>
+          <p>每项活动都有清晰的时间、地点和准备清单。</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="按活动类型筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="making" aria-pressed="false">动手制作</button>
+          <button type="button" data-filter="reading" aria-pressed="false">阅读表达</button>
+          <button type="button" data-filter="sports" aria-pressed="false">运动合作</button>
+        </div>
+        <p id="filter-status" class="filter-status" role="status">共 3 项活动</p>
+        <noscript><p class="noscript-note">启用 JavaScript 后可以筛选活动并展开准备清单；所有活动的基本信息仍可阅读。</p></noscript>
+
+        <div class="event-grid">
+          <article class="event-card" data-category="making">
+            <p class="event-type">动手制作</p>
+            <h3>纸桥承重挑战</h3>
+            <p>只用纸和胶带搭一座桥，看看它能托起几枚棋子。</p>
+            <dl class="event-facts">
+              <div><dt>时间</dt><dd><time datetime="2027-04-15T09:30">4 月 15 日 09:30</time></dd></div>
+              <div><dt>地点</dt><dd>一层创客教室</dd></div>
+              <div><dt>时长</dt><dd>50 分钟</dd></div>
+            </dl>
+            <button class="details-toggle" type="button" aria-expanded="false" aria-controls="bridge-details">看看要准备什么</button>
+            <div id="bridge-details" class="event-details" hidden>
+              <h4>准备清单</h4>
+              <p>材料在现场领取。可以带一把自己的安全剪刀，也可以直接使用教室里的工具。</p>
+            </div>
+          </article>
+
+          <article class="event-card" data-category="reading">
+            <p class="event-type">阅读表达</p>
+            <h3>故事换结尾</h3>
+            <p>和小组成员读同一个开头，再写出三个完全不同的结尾。</p>
+            <dl class="event-facts">
+              <div><dt>时间</dt><dd><time datetime="2027-04-15T13:30">4 月 15 日 13:30</time></dd></div>
+              <div><dt>地点</dt><dd>二层阅读角</dd></div>
+              <div><dt>时长</dt><dd>40 分钟</dd></div>
+            </dl>
+            <button class="details-toggle" type="button" aria-expanded="false" aria-controls="story-details">看看要准备什么</button>
+            <div id="story-details" class="event-details" hidden>
+              <h4>准备清单</h4>
+              <p>不用带书。现场提供原创故事卡和铅笔，也可以带一支自己喜欢的笔。</p>
+            </div>
+          </article>
+
+          <article class="event-card" data-category="sports">
+            <p class="event-type">运动合作</p>
+            <h3>彩虹接力赛</h3>
+            <p>四人一组完成运球、跳绳和合作拼图，比速度也比配合。</p>
+            <dl class="event-facts">
+              <div><dt>时间</dt><dd><time datetime="2027-04-16T10:00">4 月 16 日 10:00</time></dd></div>
+              <div><dt>地点</dt><dd>风雨操场</dd></div>
+              <div><dt>时长</dt><dd>45 分钟</dd></div>
+            </dl>
+            <button class="details-toggle" type="button" aria-expanded="false" aria-controls="relay-details">看看要准备什么</button>
+            <div id="relay-details" class="event-details" hidden>
+              <h4>准备清单</h4>
+              <p>穿方便活动的衣服和运动鞋，带一壶水。现场会分组并说明安全规则。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="visit-guide" class="content-section guide-section" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">第一次参加也不用慌</p>
+            <h2 id="guide-title">三步参加</h2>
+          </div>
+        </div>
+        <ol class="guide-list">
+          <li><span aria-hidden="true">1</span><div><h3>选活动</h3><p>先看兴趣，再核对时间，避免选择同一时段的两项活动。</p></div></li>
+          <li><span aria-hidden="true">2</span><div><h3>到集合点</h3><p>提前十分钟到活动地点，向现场值日同学签到。</p></div></li>
+          <li><span aria-hidden="true">3</span><div><h3>完成再分享</h3><p>结束后把作品或收获贴到分享墙，也可以写下下一次想改的地方。</p></div></li>
+        </ol>
+      </section>
+
+      <aside id="design-notes" class="design-note" aria-labelledby="design-title">
+        <p class="eyebrow">给小小策划人</p>
+        <h2 id="design-title">活动信息要回答四个问题</h2>
+        <p>是什么、什么时候、在哪里、要准备什么。把重要信息写进正文，不只藏在颜色或装饰里，读者就能更快做决定。</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>向阳学校、所有活动与人物均为虚构，仅用于网页设计学习。</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+  </body>
+</html>
