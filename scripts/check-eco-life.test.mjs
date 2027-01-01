@@ -26,6 +26,10 @@ const projects = [
   },
 ];
 const variants = ["starter", "solution"];
+const domIds = {
+  "water-observatory": ["period-label", "total-water", "average-water", "highest-water", "goal-label", "water-tip", "water-table", "empty-message", "water-rows", "water-chart"],
+  "low-carbon-travel": ["total-trips", "total-points", "zero-trips", "goal-label", "travel-tip", "travel-table", "empty-message", "travel-rows", "travel-chart"],
+};
 
 function projectDirectory(slug) {
   return path.join("public/projects", slug);
@@ -216,7 +220,7 @@ test("出行规则、小计、合计和零值边界在两个版本中一致有�
     assert.equal(zero.zeroPointTrips, 2);
     assert.equal(zero.highestSubtotal, 0);
     assert.equal(api.buildTravelReport(rules, []).rows.length, 0);
-    assert.match(api.getTravelTip(0, 0), /0/);
+    assert.match(api.getTravelTip(0, 0), /0 点.*正好等于.*0 点/);
     assert.match(api.getTravelTip(16, 16), /正好/);
     assert.match(api.getTravelTip(15, 16), /低于/);
     assert.match(api.getTravelTip(17, 16), /高于/);
@@ -231,10 +235,6 @@ test("出行规则、小计、合计和零值边界在两个版本中一致有�
 });
 
 test("四套作品都能渲染摘要、表格和图表", async () => {
-  const domIds = {
-    "water-observatory": ["period-label", "total-water", "average-water", "highest-water", "goal-label", "water-tip", "water-table", "empty-message", "water-rows", "water-chart"],
-    "low-carbon-travel": ["total-trips", "total-points", "zero-trips", "goal-label", "travel-tip", "travel-table", "empty-message", "travel-rows", "travel-chart"],
-  };
   for (const project of projects) {
     for (const variant of variants) {
       const html = await readVariant(project.slug, variant, "index.html");
@@ -256,6 +256,38 @@ test("四套作品都能渲染摘要、表格和图表", async () => {
         assert.ok(elements.get("travel-chart").children.some((row) => row.children[1].children[0].styles.get("--bar-width") === "100%"));
       }
     }
+  }
+});
+
+test("空用水记录和零点零目标在渲染函数执行后显示一致状态", async () => {
+  for (const variant of variants) {
+    const waterProject = projects[0];
+    const waterHtml = await readVariant(waterProject.slug, variant, "index.html");
+    const waterScript = (await readVariant(waterProject.slug, variant, waterProject.script))
+      .replace(/const waterRecords = \[[\s\S]*?\];/, "const waterRecords = [];");
+    const waterPage = makeDocument(waterHtml, domIds[waterProject.slug]);
+    vm.runInNewContext(waterScript, { document: waterPage.document });
+    assert.equal(waterPage.elements.get("period-label").textContent, "暂无记录");
+    assert.equal(waterPage.elements.get("total-water").textContent, "—");
+    assert.equal(waterPage.elements.get("average-water").textContent, "无法计算");
+    assert.equal(waterPage.elements.get("highest-water").textContent, "—");
+    assert.match(waterPage.elements.get("water-tip").textContent, /无法计算平均量/);
+    assert.doesNotMatch(waterPage.elements.get("average-water").textContent, /0\.0/);
+    assert.equal(waterPage.elements.get("water-table").hidden, true);
+    assert.equal(waterPage.elements.get("empty-message").hidden, false);
+    assert.equal(waterPage.elements.get("water-rows").children.length, 0);
+    assert.equal(waterPage.elements.get("water-chart").children.length, 0);
+
+    const travelProject = projects[1];
+    const travelHtml = await readVariant(travelProject.slug, variant, "index.html");
+    const travelScript = (await readVariant(travelProject.slug, variant, travelProject.script))
+      .replace(/pointsEach: \d+/g, "pointsEach: 0")
+      .replace(/const travelGoal = \d+;/, "const travelGoal = 0;");
+    const travelPage = makeDocument(travelHtml, domIds[travelProject.slug]);
+    vm.runInNewContext(travelScript, { document: travelPage.document });
+    assert.equal(travelPage.elements.get("total-points").textContent, "0 点");
+    assert.match(travelPage.elements.get("goal-label").textContent, /0 点/);
+    assert.match(travelPage.elements.get("travel-tip").textContent, /0 点.*正好等于.*0 点/);
   }
 });
 

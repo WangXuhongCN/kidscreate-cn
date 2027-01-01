@@ -55,11 +55,11 @@ function getTravelTip(totalPoints, goal) {
   if (!Number.isFinite(totalPoints) || !Number.isFinite(goal) || totalPoints < 0 || goal < 0) {
     return "点数和目标都必须是大于或等于 0 的数字。";
   }
+  if (totalPoints === goal) {
+    return `点数合计 ${totalPoints} 点，正好等于练习目标 ${goal} 点。这是“相等”的边界情况。`;
+  }
   if (totalPoints === 0) {
     return "这组虚构行程的点数合计为 0。检查一下：0 次和每次 0 点有什么不同？";
-  }
-  if (totalPoints === goal) {
-    return `点数合计正好等于练习目标 ${goal}。这是“相等”的边界情况。`;
   }
   if (totalPoints < goal) {
     return `点数合计低于练习目标 ${goal}。请尝试改变一条虚构记录，看看能否正好达到目标。`;

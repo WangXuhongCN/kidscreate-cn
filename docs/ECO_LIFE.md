@@ -15,7 +15,6 @@
 npm ci
 node scripts/package-eco-life.mjs
 npm run validate
-node --test scripts/check-eco-life.test.mjs
 ```
 
-章节测试覆盖课程结构、离线资源、ZIP 新鲜度、JavaScript 语法、页面渲染、计算结果、相等与零值边界、非法数据、来源登记，以及构建后的页面和内部链接。构建链接测试读取 `dist`，因此应先运行 `npm run validate`。
+`validate` 在构建后运行章节测试。测试覆盖课程结构、离线资源、ZIP 新鲜度、JavaScript 语法、页面渲染、计算结果、相等与零值边界、空记录状态、非法数据、来源登记，以及构建后的页面和内部链接。

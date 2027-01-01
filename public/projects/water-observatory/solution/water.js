@@ -65,14 +65,14 @@ function addWaterCell(row, text) {
 function renderWaterDashboard() {
   const summary = getWaterSummary(waterRecords);
   const hasRecords = waterRecords.length > 0;
-  document.querySelector("#period-label").textContent = `${waterRecords.length} 天合计`;
-  document.querySelector("#total-water").textContent = `${summary.total} 升`;
-  document.querySelector("#average-water").textContent = `${summary.average.toFixed(1)} 升`;
-  document.querySelector("#highest-water").textContent = `${summary.highest} 升`;
+  document.querySelector("#period-label").textContent = hasRecords ? `${waterRecords.length} 天合计` : "暂无记录";
+  document.querySelector("#total-water").textContent = hasRecords ? `${summary.total} 升` : "—";
+  document.querySelector("#average-water").textContent = hasRecords ? `${summary.average.toFixed(1)} 升` : "无法计算";
+  document.querySelector("#highest-water").textContent = hasRecords ? `${summary.highest} 升` : "—";
   document.querySelector("#goal-label").textContent = `参考目标 ${waterRules.dailyGoal} 升`;
   document.querySelector("#water-tip").textContent = hasRecords
     ? getWaterTip(summary.average, waterRules.dailyGoal)
-    : "还没有虚构记录，暂时不能计算平均量。请先添加数据。";
+    : "还没有虚构记录，无法计算平均量。请先添加数据。";
   document.querySelector("#water-table").hidden = !hasRecords;
   document.querySelector("#empty-message").hidden = hasRecords;
 
