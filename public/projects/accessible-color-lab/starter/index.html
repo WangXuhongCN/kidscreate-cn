@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="一个原创的本地配色实验室，用来检查文字与背景对比度，并试用按钮的不同状态。" />
+    <title>无障碍配色实验室｜微光广播站</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="#top">微光广播站 <span>配色实验区</span></a>
+      <nav aria-label="页面导航">
+        <a href="#color-lab">配色实验</a>
+        <a href="#state-guide">状态检查</a>
+        <a href="#readability-guide">可读性清单</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">不只问“好不好看”，还要问“能不能读清”</p>
+        <h1 id="page-title">无障碍配色实验室</h1>
+        <p>选择文字色和背景色，立刻查看对比度。再用真实的按钮试试悬停、键盘聚焦和禁用状态。</p>
+      </section>
+
+      <section id="color-lab" class="lab-section" aria-labelledby="lab-title">
+        <div class="section-heading">
+          <p class="eyebrow">第一步 · 调颜色</p>
+          <h2 id="lab-title">为广播站做一张任务卡</h2>
+          <p>修改下面两个颜色，右侧预览和检查结果会一起更新。</p>
+        </div>
+
+        <div class="lab-layout">
+          <form class="controls" aria-label="配色控制" onsubmit="return false">
+            <div class="color-field">
+              <label for="foreground">文字颜色</label>
+              <div class="color-control">
+                <input id="foreground" type="color" value="#17253d" />
+                <output id="foreground-value" for="foreground">#17253D</output>
+              </div>
+            </div>
+            <div class="color-field">
+              <label for="background">背景颜色</label>
+              <div class="color-control">
+                <input id="background" type="color" value="#fff4c7" />
+                <output id="background-value" for="background">#FFF4C7</output>
+              </div>
+            </div>
+            <button id="swap-colors" class="secondary-button" type="button">交换两种颜色</button>
+            <fieldset class="preset-fieldset">
+              <legend>试一组起始配色</legend>
+              <div class="preset-buttons">
+                <button type="button" data-foreground="#17253d" data-background="#fff4c7">深海与米黄</button>
+                <button type="button" data-foreground="#ffffff" data-background="#254c9a">白纸与蓝墨</button>
+                <button type="button" data-foreground="#777777" data-background="#ffffff">灰色试验</button>
+              </div>
+            </fieldset>
+            <p id="preset-status" class="control-status" role="status">可以试配色，也可以自己选颜色。</p>
+            <noscript><p class="noscript-note">请启用 JavaScript 使用颜色计算和按钮演示。下面的可读性清单仍然可以阅读。</p></noscript>
+          </form>
+
+          <article id="preview" class="preview" aria-labelledby="preview-title">
+            <p class="preview-label">微光广播站 · 今日任务</p>
+            <h3 id="preview-title">录一段 30 秒的天气播报</h3>
+            <p>说清楚时间、天气和出门建议。先写要点，再用自己的声音完成播报。</p>
+            <div class="preview-actions">
+              <button id="demo-action" class="demo-button" type="button">领取一张任务卡</button>
+              <a href="#readability-guide">先看可读性清单</a>
+            </div>
+            <label class="disabled-control" for="disabled-preview">
+              <input id="disabled-preview" type="checkbox" />
+              预览按钮的禁用状态
+            </label>
+            <p id="action-message" class="action-message" role="status">按钮现在可以使用。试试鼠标悬停和键盘聚焦。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-section" aria-labelledby="result-title">
+        <div class="section-heading">
+          <p class="eyebrow">第二步 · 看结果</p>
+          <h2 id="result-title">这组颜色的对比度</h2>
+        </div>
+        <p class="ratio-line"><output id="contrast-ratio" aria-label="文字与背景的对比度">--</output><span>: 1</span></p>
+        <ul class="result-list">
+          <li id="normal-result" data-state="waiting">
+            <strong>正文文字</strong>
+            <span id="normal-result-text">等待检查 · 至少 4.5:1</span>
+          </li>
+          <li id="large-result" data-state="waiting">
+            <strong>大字号文字</strong>
+            <span id="large-result-text">等待检查 · 至少 3:1</span>
+          </li>
+          <li id="control-result" data-state="waiting">
+            <strong>控件边界与图形</strong>
+            <span id="control-result-text">等待检查 · 至少 3:1</span>
+          </li>
+        </ul>
+        <p id="contrast-advice" class="contrast-advice">选择颜色后，这里会给出调整建议。</p>
+        <p class="result-note">本页的大字号指至少 24 CSS 像素，或约 18.66 CSS 像素并加粗。达标只表示这一项对比度检查通过，不等于整个页面已经无障碍。</p>
+      </section>
+
+      <section id="state-guide" class="guide-section" aria-labelledby="state-title">
+        <div class="section-heading">
+          <p class="eyebrow">第三步 · 不只依赖颜色</p>
+          <h2 id="state-title">按钮的四种状态</h2>
+        </div>
+        <div class="state-grid">
+          <article><h3>默认</h3><p>按钮文字直接说明动作，边界与相邻背景容易区分。</p></article>
+          <article><h3>悬停</h3><p>把鼠标移到任务卡按钮上，观察背景和文字互换。</p></article>
+          <article><h3>键盘聚焦</h3><p>按 Tab 移到按钮，清晰的外框说明当前位置，不能只靠轻微变色。</p></article>
+          <article><h3>禁用</h3><p>勾选“预览按钮的禁用状态”，文字也会明确说明现在不能领取。</p></article>
+        </div>
+      </section>
+
+      <section id="readability-guide" class="guide-section" aria-labelledby="readability-title">
+        <div class="section-heading">
+          <p class="eyebrow">最后一步 · 请真人读一读</p>
+          <h2 id="readability-title">对比度之外，还要检查</h2>
+        </div>
+        <ul class="readability-list">
+          <li><strong>句子是否具体？</strong> 标题说清任务，正文给出必要信息，按钮使用“领取任务卡”而不是“点这里”。</li>
+          <li><strong>排版是否轻松？</strong> 正文不要过长，段落之间留有空白，窄屏下也不需要左右滚动。</li>
+          <li><strong>信息是否只藏在颜色里？</strong> 达标结果同时写出“达标”或“未达标”，禁用状态也有文字说明。</li>
+          <li><strong>键盘能否完成操作？</strong> 只用 Tab、Shift + Tab、Enter 和空格，也能选择、交换和试用按钮。</li>
+        </ul>
+        <p class="scope-note">这个实验室只计算两种纯色的对比度，不检查图片文字、渐变、字号自动识别或屏幕阅读器朗读效果。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>微光广播站、任务与人物均为虚构。本作品离线运行，不上传颜色或操作记录。</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+  </body>
+</html>

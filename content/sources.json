@@ -44,5 +44,73 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5m-campus-event-home-course",
+    "kind": "original",
+    "title": "校园活动主页（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；学校、活动与人物均为虚构",
+    "assets": [
+      "src/content/projects/campus-event-home.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5m-campus-event-home-code",
+    "kind": "original",
+    "title": "校园活动主页（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/campus-event-home/starter/index.html",
+      "public/projects/campus-event-home/starter/style.css",
+      "public/projects/campus-event-home/starter/script.js",
+      "public/projects/campus-event-home/solution/index.html",
+      "public/projects/campus-event-home/solution/style.css",
+      "public/projects/campus-event-home/solution/script.js",
+      "public/projects/campus-event-home/downloads/campus-event-home-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5m-accessible-color-lab-course",
+    "kind": "original",
+    "title": "无障碍配色实验室（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；WCAG 名称与阈值仅作事实性学习参考；社团、任务与人物均为虚构",
+    "assets": [
+      "src/content/projects/accessible-color-lab.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5m-accessible-color-lab-code",
+    "kind": "original",
+    "title": "无障碍配色实验室（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/accessible-color-lab/starter/index.html",
+      "public/projects/accessible-color-lab/starter/style.css",
+      "public/projects/accessible-color-lab/starter/script.js",
+      "public/projects/accessible-color-lab/solution/index.html",
+      "public/projects/accessible-color-lab/solution/style.css",
+      "public/projects/accessible-color-lab/solution/script.js",
+      "public/projects/accessible-color-lab/downloads/accessible-color-lab-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

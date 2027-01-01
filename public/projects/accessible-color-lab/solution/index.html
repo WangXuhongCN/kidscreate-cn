@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="星舰阅读社的原创配色实验室参考版，用来检查对比度、按钮状态和文字可读性。" />
+    <title>无障碍配色实验室｜星舰阅读社</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="#top">星舰阅读社 <span>视觉控制台</span></a>
+      <nav aria-label="页面导航">
+        <a href="#color-lab">配色实验</a>
+        <a href="#state-guide">状态检查</a>
+        <a href="#readability-guide">可读性清单</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">让颜色帮助阅读，而不是挡住阅读</p>
+        <h1 id="page-title">星舰阅读社配色台</h1>
+        <p>为一张阅读任务卡选择深色星空或明亮纸张，实时比较文字和背景，再用键盘走一遍操作。</p>
+      </section>
+
+      <section id="color-lab" class="lab-section" aria-labelledby="lab-title">
+        <div class="section-heading">
+          <p class="eyebrow">第一步 · 选择前景与背景</p>
+          <h2 id="lab-title">设计一张阅读任务卡</h2>
+          <p>颜色值、任务卡预览和三项检查结果会同步变化。</p>
+        </div>
+
+        <div class="lab-layout">
+          <form class="controls" aria-label="配色控制" onsubmit="return false">
+            <div class="color-field">
+              <label for="foreground">文字颜色</label>
+              <div class="color-control">
+                <input id="foreground" type="color" value="#f4f7ff" />
+                <output id="foreground-value" for="foreground">#F4F7FF</output>
+              </div>
+            </div>
+            <div class="color-field">
+              <label for="background">背景颜色</label>
+              <div class="color-control">
+                <input id="background" type="color" value="#17345e" />
+                <output id="background-value" for="background">#17345E</output>
+              </div>
+            </div>
+            <button id="swap-colors" class="secondary-button" type="button">交换前景与背景</button>
+            <fieldset class="preset-fieldset">
+              <legend>从一处场景出发</legend>
+              <div class="preset-buttons">
+                <button type="button" data-foreground="#f4f7ff" data-background="#17345e">夜空航行</button>
+                <button type="button" data-foreground="#2e2117" data-background="#f6e6bd">纸上故事</button>
+                <button type="button" data-foreground="#777777" data-background="#ffffff">灰字挑战</button>
+              </div>
+            </fieldset>
+            <p id="preset-status" class="control-status" role="status">选择场景，或打开颜色选择器自己调色。</p>
+            <noscript><p class="noscript-note">请启用 JavaScript 使用颜色计算和按钮演示。下面的可读性清单仍然可以阅读。</p></noscript>
+          </form>
+
+          <article id="preview" class="preview" aria-labelledby="preview-title">
+            <p class="preview-label">星舰阅读社 · 第 07 次航行</p>
+            <h3 id="preview-title">找到故事里的一个转折点</h3>
+            <p>读一张原创故事卡，圈出改变角色决定的句子，再用一句话告诉同伴原因。</p>
+            <div class="preview-actions">
+              <button id="demo-action" class="demo-button" type="button">加入这次阅读任务</button>
+              <a href="#readability-guide">检查文字是否好读</a>
+            </div>
+            <label class="disabled-control" for="disabled-preview">
+              <input id="disabled-preview" type="checkbox" />
+              演示“任务已满”的禁用状态
+            </label>
+            <p id="action-message" class="action-message" role="status">任务按钮可以使用。可以用 Tab 找到它，再按 Enter。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-section" aria-labelledby="result-title">
+        <div class="section-heading">
+          <p class="eyebrow">第二步 · 用数字帮助判断</p>
+          <h2 id="result-title">对比度检查结果</h2>
+        </div>
+        <p class="ratio-line"><output id="contrast-ratio" aria-label="文字与背景的对比度">--</output><span>: 1</span></p>
+        <ul class="result-list">
+          <li id="normal-result" data-state="waiting">
+            <strong>正文文字</strong>
+            <span id="normal-result-text">等待检查 · 至少 4.5:1</span>
+          </li>
+          <li id="large-result" data-state="waiting">
+            <strong>大字号文字</strong>
+            <span id="large-result-text">等待检查 · 至少 3:1</span>
+          </li>
+          <li id="control-result" data-state="waiting">
+            <strong>控件边界与图形</strong>
+            <span id="control-result-text">等待检查 · 至少 3:1</span>
+          </li>
+        </ul>
+        <p id="contrast-advice" class="contrast-advice">选择颜色后，这里会给出下一步调整建议。</p>
+        <p class="result-note">大字号指至少 24 CSS 像素，或约 18.66 CSS 像素并加粗。数字通过不代表所有无障碍问题都已解决。</p>
+      </section>
+
+      <section id="state-guide" class="guide-section" aria-labelledby="state-title">
+        <div class="section-heading">
+          <p class="eyebrow">第三步 · 看清每一种状态</p>
+          <h2 id="state-title">同一按钮，四种明确反馈</h2>
+        </div>
+        <div class="state-grid">
+          <article><h3>默认：说明动作</h3><p>“加入阅读任务”比“确定”更具体，按钮边界也清楚可见。</p></article>
+          <article><h3>悬停：反转明暗</h3><p>鼠标移入后前景和背景交换，文字仍然保持同样的对比度。</p></article>
+          <article><h3>聚焦：显示外框</h3><p>键盘用户能看到粗外框，不必猜测当前焦点在哪里。</p></article>
+          <article><h3>禁用：写出原因</h3><p>勾选禁用演示后，按钮文字变成“任务已满”，不只把颜色变淡。</p></article>
+        </div>
+      </section>
+
+      <section id="readability-guide" class="guide-section" aria-labelledby="readability-title">
+        <div class="section-heading">
+          <p class="eyebrow">最后一步 · 让内容服务读者</p>
+          <h2 id="readability-title">配色通过以后，再检查四件事</h2>
+        </div>
+        <ul class="readability-list">
+          <li><strong>标题能否预测内容？</strong> “找到故事里的一个转折点”告诉读者具体要做什么。</li>
+          <li><strong>一段是否只说一件事？</strong> 任务说明保留短句和必要细节，不把许多要求挤在一起。</li>
+          <li><strong>状态是否有文字？</strong> 对比度结果和禁用按钮都使用文字，不让颜色成为唯一线索。</li>
+          <li><strong>窄屏与键盘是否正常？</strong> 缩小页面后顺序仍然清楚，所有操作也都能用键盘到达。</li>
+        </ul>
+        <p class="scope-note">这里只比较两种纯色，不代替图片、渐变、动画、屏幕阅读器或完整页面的无障碍测试。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>星舰阅读社、任务与人物均为虚构。所有计算都在本机完成，不保存个人信息。</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+  </body>
+</html>
