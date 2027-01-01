@@ -44,5 +44,77 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5q-sorting-animator-course",
+    "kind": "original",
+    "title": "排序动画师（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/sorting-animator.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5q-sorting-animator-code",
+    "kind": "original",
+    "title": "排序动画师（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/sorting-animator/starter/index.html",
+      "public/projects/sorting-animator/starter/style.css",
+      "public/projects/sorting-animator/starter/sorter.js",
+      "public/projects/sorting-animator/starter/app.js",
+      "public/projects/sorting-animator/solution/index.html",
+      "public/projects/sorting-animator/solution/style.css",
+      "public/projects/sorting-animator/solution/sorter.js",
+      "public/projects/sorting-animator/solution/app.js",
+      "public/projects/sorting-animator/downloads/sorting-animator-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5q-maze-pathfinder-course",
+    "kind": "original",
+    "title": "迷宫寻路器（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/maze-pathfinder.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5q-maze-pathfinder-code",
+    "kind": "original",
+    "title": "迷宫寻路器（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/maze-pathfinder/starter/index.html",
+      "public/projects/maze-pathfinder/starter/style.css",
+      "public/projects/maze-pathfinder/starter/maze.js",
+      "public/projects/maze-pathfinder/starter/app.js",
+      "public/projects/maze-pathfinder/solution/index.html",
+      "public/projects/maze-pathfinder/solution/style.css",
+      "public/projects/maze-pathfinder/solution/maze.js",
+      "public/projects/maze-pathfinder/solution/app.js",
+      "public/projects/maze-pathfinder/downloads/maze-pathfinder-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
