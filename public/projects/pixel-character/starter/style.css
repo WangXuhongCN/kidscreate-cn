@@ -59,8 +59,7 @@ h1 {
 }
 
 .pixel-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  display: block;
   width: min(100%, 520px);
   margin-inline: auto;
   border: 3px solid #49306d;
@@ -73,6 +72,11 @@ h1 {
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   background-size: 16px 16px;
   touch-action: none;
+}
+
+.pixel-row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
 }
 
 .pixel {

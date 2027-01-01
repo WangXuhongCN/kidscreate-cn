@@ -34,6 +34,7 @@ const pixelCount = document.querySelector("#pixel-count");
 const exportStatus = document.querySelector("#export-status");
 
 let pixels = [];
+const cells = [];
 let selectedColor = colors.D.value;
 let selectedName = colors.D.name;
 let isDrawing = false;
@@ -49,7 +50,7 @@ function updateCount() {
 }
 
 function updateCell(index) {
-  const cell = grid.children[index];
+  const cell = cells[index];
   const row = Math.floor(index / gridSize) + 1;
   const column = index % gridSize + 1;
   cell.style.backgroundColor = pixels[index] || "transparent";
@@ -84,43 +85,50 @@ function moveFocus(index, key) {
   if (key === "ArrowLeft") nextColumn = Math.max(0, column - 1);
   if (key === "ArrowRight") nextColumn = Math.min(gridSize - 1, column + 1);
 
-  grid.children[nextRow * gridSize + nextColumn].focus();
+  cells[nextRow * gridSize + nextColumn].focus();
 }
 
 function buildGrid() {
-  for (let index = 0; index < gridSize * gridSize; index += 1) {
-    const cell = document.createElement("button");
-    cell.type = "button";
-    cell.className = "pixel";
-    cell.setAttribute("role", "gridcell");
-    cell.setAttribute("aria-rowindex", String(Math.floor(index / gridSize) + 1));
-    cell.setAttribute("aria-colindex", String(index % gridSize + 1));
-    cell.tabIndex = index === 0 ? 0 : -1;
+  for (let rowIndex = 0; rowIndex < gridSize; rowIndex += 1) {
+    const row = document.createElement("div");
+    row.className = "pixel-row";
+    row.setAttribute("role", "row");
+    row.setAttribute("aria-rowindex", String(rowIndex + 1));
 
-    cell.addEventListener("focus", () => {
-      for (const otherCell of grid.children) otherCell.tabIndex = -1;
-      cell.tabIndex = 0;
-    });
-    cell.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      event.preventDefault();
-      isDrawing = true;
-      cell.focus({ preventScroll: true });
-      paintCell(index);
-    });
-    cell.addEventListener("pointerenter", () => {
-      if (isDrawing) paintCell(index);
-    });
-    cell.addEventListener("click", (event) => {
-      if (event.detail === 0) paintCell(index);
-    });
-    cell.addEventListener("keydown", (event) => {
-      if (event.key.startsWith("Arrow")) {
+    for (let columnIndex = 0; columnIndex < gridSize; columnIndex += 1) {
+      const index = rowIndex * gridSize + columnIndex;
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "pixel";
+      cell.dataset.index = String(index);
+      cell.setAttribute("role", "gridcell");
+      cell.setAttribute("aria-colindex", String(columnIndex + 1));
+      cell.tabIndex = index === 0 ? 0 : -1;
+
+      cell.addEventListener("focus", () => {
+        for (const otherCell of cells) otherCell.tabIndex = -1;
+        cell.tabIndex = 0;
+      });
+      cell.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
         event.preventDefault();
-        moveFocus(index, event.key);
-      }
-    });
-    grid.append(cell);
+        isDrawing = true;
+        cell.focus({ preventScroll: true });
+        paintCell(index);
+      });
+      cell.addEventListener("click", (event) => {
+        if (event.detail === 0) paintCell(index);
+      });
+      cell.addEventListener("keydown", (event) => {
+        if (event.key.startsWith("Arrow")) {
+          event.preventDefault();
+          moveFocus(index, event.key);
+        }
+      });
+      cells.push(cell);
+      row.append(cell);
+    }
+    grid.append(row);
   }
 }
 
@@ -215,6 +223,13 @@ window.addEventListener("pointerup", () => {
 });
 window.addEventListener("pointercancel", () => {
   isDrawing = false;
+});
+window.addEventListener("pointermove", (event) => {
+  if (!isDrawing) return;
+  const hit = document.elementFromPoint(event.clientX, event.clientY);
+  const cell = hit ? hit.closest(".pixel") : null;
+  if (!cell || !grid.contains(cell)) return;
+  paintCell(Number(cell.dataset.index));
 });
 
 buildGrid();
