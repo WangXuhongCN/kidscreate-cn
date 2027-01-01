@@ -25,7 +25,7 @@ const { Content } = await render(project);
     <h1>{project.data.title}</h1>
     <p class="project-summary">{project.data.summary}</p>
     <section class="learning-goals" aria-labelledby="goals-title">
-      <h2 id="goals-title">这个示例关注什么</h2>
+      <h2 id="goals-title">这个项目关注什么</h2>
       <ul>
         {project.data.learningGoals.map((goal) => <li>{goal}</li>)}
       </ul>

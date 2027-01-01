@@ -40,9 +40,9 @@ const learningLoop = [
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-title">
-    <p class="eyebrow">项目列表雏形</p>
-    <h2 id="projects-title">从一个短示例开始</h2>
-    <p>下面的内容用于验证项目数据与 MDX 渲染，不是完整课程。</p>
+    <p class="eyebrow">动手做第一个作品</p>
+    <h2 id="projects-title">从完整项目或短示例开始</h2>
+    <p>完整项目提供可运行的起始文件、短步骤和参考答案；短示例只用于观察一个小修改。</p>
     <div class="project-grid">
       {projects.map((project) => (
         <article class="project-card">
@@ -57,7 +57,7 @@ const learningLoop = [
             {project.data.learningGoals.map((goal) => <li>{goal}</li>)}
           </ul>
           <a href={`${import.meta.env.BASE_URL}/projects/${project.id}/`}>
-            查看渲染示例<span aria-hidden="true"> →</span>
+            查看项目<span aria-hidden="true"> →</span>
           </a>
         </article>
       ))}

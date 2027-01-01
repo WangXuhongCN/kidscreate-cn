@@ -10,5 +10,38 @@
     "changes": "原创，无第三方改动",
     "assets": [],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr1-forest-letter-course",
+    "kind": "original",
+    "title": "互动故事：森林来信（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/forest-letter.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr1-forest-letter-code",
+    "kind": "original",
+    "title": "互动故事：森林来信（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/forest-letter/starter/index.html",
+      "public/projects/forest-letter/starter/style.css",
+      "public/projects/forest-letter/starter/story.js",
+      "public/projects/forest-letter/solution/index.html",
+      "public/projects/forest-letter/solution/style.css",
+      "public/projects/forest-letter/solution/story.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

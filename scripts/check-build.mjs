@@ -2,8 +2,15 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const pages = ["dist/index.html", "dist/projects/greeting-card/index.html"];
+const pages = [
+  "dist/index.html",
+  "dist/projects/greeting-card/index.html",
+  "dist/projects/forest-letter/index.html",
+  "dist/projects/forest-letter/starter/index.html",
+  "dist/projects/forest-letter/solution/index.html",
+];
 const missingTargets = [];
+const baseUrl = "https://kidscreate.local/kidscreate-cn/";
 
 for (const page of pages) {
   if (!existsSync(page)) {
@@ -12,15 +19,26 @@ for (const page of pages) {
   }
 
   const html = await readFile(page, "utf8");
-  for (const match of html.matchAll(/href="([^"]+)"/g)) {
-    const href = match[1].split("#")[0];
-    if (!href.startsWith("/kidscreate-cn")) continue;
+  const pagePath = page === "dist/index.html"
+    ? baseUrl
+    : new URL(page.slice("dist/".length, -"index.html".length), baseUrl).href;
 
-    const relativePath = href.replace(/^\/kidscreate-cn\/?/, "");
-    const target = relativePath
-      ? path.join("dist", relativePath, "index.html")
-      : "dist/index.html";
-    if (!existsSync(target)) missingTargets.push(`${page} -> ${href}`);
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const reference = match[1];
+    if (reference.startsWith("#")) continue;
+
+    const targetUrl = new URL(reference, pagePath);
+    if (targetUrl.origin !== new URL(baseUrl).origin) continue;
+
+    const relativePath = targetUrl.pathname.replace(/^\/kidscreate-cn\/?/, "");
+    let target = path.join("dist", relativePath);
+    if (!relativePath || targetUrl.pathname.endsWith("/")) {
+      target = path.join(target, "index.html");
+    } else if (!path.extname(target)) {
+      target = path.join(target, "index.html");
+    }
+
+    if (!existsSync(target)) missingTargets.push(`${page} -> ${reference}`);
   }
 }
 

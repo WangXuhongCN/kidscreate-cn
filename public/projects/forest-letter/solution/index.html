@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>雨夜的星光来信</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="story.js" defer></script>
+  </head>
+  <body>
+    <main class="story">
+      <p class="story-label">互动故事</p>
+      <h1>雨夜的星光来信</h1>
+      <p id="opening">雨点轻轻敲着树叶，小栗在窗边发现了一封会发光的信。</p>
+      <div class="forest" aria-label="小栗站在两棵绿树之间">
+        <span class="tree"></span>
+        <span class="character">小栗</span>
+        <span class="tree"></span>
+      </div>
+      <button id="open-letter" type="button">拆开星光来信</button>
+      <section id="letter" class="letter" aria-live="polite" hidden>
+        <h2 id="letter-title"></h2>
+        <p id="letter-message"></p>
+        <p id="reply" class="reply"></p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再打开这封信。</noscript>
+    </main>
+  </body>
+</html>

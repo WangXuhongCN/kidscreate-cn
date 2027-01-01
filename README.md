@@ -4,16 +4,20 @@
 
 本仓库与 Raspberry Pi Foundation 及其 Projects 网站没有官方关联，不复制其文本、图片或代码。
 
-## PR0 当前范围
+## PR1 当前范围
 
-当前分支只提供静态站点基础设施：
+当前分支提供静态站点基础设施和第一个完整原创项目：
 
 - Astro + TypeScript + Markdown/MDX 内容集合。
-- 最小首页、项目列表和一个短内容渲染示例。
-- 内容元数据校验、基础样式、双许可和素材登记规范。
+- 完整入门项目“互动故事：森林来信”，以及保留的 PR0 短渲染示例。
+- 可直接在浏览器打开的起始作品与参考答案，不依赖外部 CDN。
+- 完整项目的工具与资源路径校验、内容结构检查和静态作品行为检查。
+- 基础样式、双许可和素材登记规范。
 - GitHub Actions 检查与 GitHub Pages 部署工作流。
 
-示例不是完整课程。互动运行器、AI 助教、学习进度、账号、云同步和真实 AI 后端均不在 PR0 范围内。
+项目正文位于 `src/content/projects/forest-letter.mdx`。起始作品与参考答案分别位于 `public/projects/forest-letter/starter/` 和 `public/projects/forest-letter/solution/`，入口均为 `index.html`。
+
+互动运行器、AI 助教、学习进度、账号、云同步和真实 AI 后端均不在 PR1 范围内；目前需要用本地文本编辑器修改文件，再刷新浏览器观察结果。
 
 ## 本地开发
 
@@ -29,15 +33,16 @@ npm run dev
 
 ```bash
 npm run check     # Astro 与 TypeScript 检查
+npm run check:content  # 完整项目结构、资源与浏览器行为检查
 npm run build     # 内容集合校验与静态构建
-npm run check:build  # 检查构建后的内部链接
+npm run check:build  # 检查构建后的内部链接与静态资源
 npm run validate  # 完整本地验证
 npm run preview   # 预览构建结果
 ```
 
 ## 内容模型
 
-项目位于 `src/content/projects/`，支持 `.md` 和 `.mdx`。必填字段由 `src/content.config.ts` 校验，包括标题、摘要、年龄范围、预计时长、难度、学习目标、排序、状态和来源编号。
+项目位于 `src/content/projects/`，支持 `.md` 和 `.mdx`。必填字段由 `src/content.config.ts` 校验，包括标题、摘要、年龄范围、预计时长、难度、学习目标、排序、状态和来源编号。`published` 完整项目还必须填写所需工具，以及起始作品、参考答案和入口文件路径。
 
 新增内容前必须阅读 `docs/CONTENT_SOURCES.md`，并在 `content/sources.json` 登记来源与许可。原创课程内容使用 CC BY-SA 4.0；未经许可核查的第三方素材不得入库。
 
