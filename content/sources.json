@@ -43,5 +43,63 @@
       "public/projects/forest-letter/solution/story.js"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5c-magic-name-course",
+    "kind": "original",
+    "title": "魔法名字生成器（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/magic-name-generator.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5c-magic-name-code",
+    "kind": "original",
+    "title": "魔法名字生成器（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；仅使用 Python 标准能力",
+    "assets": [
+      "public/projects/magic-name-generator/starter/main.py",
+      "public/projects/magic-name-generator/solution/main.py"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5c-number-explorer-course",
+    "kind": "original",
+    "title": "数字探险家（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/number-explorer.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5c-number-explorer-code",
+    "kind": "original",
+    "title": "数字探险家（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；仅使用 Python 标准库 random",
+    "assets": [
+      "public/projects/number-explorer/starter/main.py",
+      "public/projects/number-explorer/solution/main.py"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
