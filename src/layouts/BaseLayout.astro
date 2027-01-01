@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "面向 6–12 岁零基础小学生的项目制编程与 AI 创作学习平台",
+} = Astro.props;
+const pageTitle = title === "童创星球" ? title : `${title}｜童创星球`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href={import.meta.env.BASE_URL}>童创星球</a>
+      <span class="stage-label">PR0 基础版</span>
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>代码采用 Apache-2.0，原创课程内容采用 CC BY-SA 4.0。</p>
+      <p>独立开源项目，与 Raspberry Pi Foundation 无官方关联。</p>
+    </footer>
+  </body>
+</html>
