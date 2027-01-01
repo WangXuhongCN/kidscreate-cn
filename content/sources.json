@@ -44,5 +44,73 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5p-rhyme-lab-course",
+    "kind": "original",
+    "title": "中文押韵实验室（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；未复制或仿写已有诗句",
+    "assets": [
+      "src/content/projects/rhyme-lab.mdx",
+      "docs/LANGUAGE_PROJECTS.md"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5p-rhyme-lab-code",
+    "kind": "original",
+    "title": "中文押韵实验室（起始作品、参考答案与原创韵脚数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或 AI 服务",
+    "assets": [
+      "public/projects/rhyme-lab/starter/index.html",
+      "public/projects/rhyme-lab/starter/style.css",
+      "public/projects/rhyme-lab/starter/rhyme.js",
+      "public/projects/rhyme-lab/solution/index.html",
+      "public/projects/rhyme-lab/solution/style.css",
+      "public/projects/rhyme-lab/solution/rhyme.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5p-word-chain-course",
+    "kind": "original",
+    "title": "班级词语接龙（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/word-chain.mdx",
+      "docs/LANGUAGE_PROJECTS.md"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5p-word-chain-code",
+    "kind": "original",
+    "title": "班级词语接龙（起始作品、参考答案与常见词表编排）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创代码与词表编排；仅使用通用中文词，未复制第三方词库、图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/word-chain/starter/index.html",
+      "public/projects/word-chain/starter/style.css",
+      "public/projects/word-chain/starter/chain.js",
+      "public/projects/word-chain/solution/index.html",
+      "public/projects/word-chain/solution/style.css",
+      "public/projects/word-chain/solution/chain.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
