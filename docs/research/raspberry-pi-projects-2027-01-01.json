@@ -1,0 +1,5591 @@
+{
+  "schemaVersion": 1,
+  "directoryUrl": "https://projects.raspberrypi.org/en/projects",
+  "apiUrl": "https://learning-admin.raspberrypi.org/api/v2/projects?locale=en",
+  "retrievedAt": "2027-01-01T14:05:39.778Z",
+  "sourceDate": "Fri, 01 Jan 2027 14:05:41 GMT",
+  "responseSha256": "11d99ed8900b92af614764b1609167fab16a6f875e67b311bbd76b359216ce33",
+  "enumeration": {
+    "locale": "en",
+    "deduplication": "repositoryName（slug）与项目 ID 均必须唯一",
+    "included": "仅官方 projects API 返回的英文项目目录记录",
+    "excluded": "pathway、步骤/打印/完成/编辑器子页、其他语言副本、作者/检索/账户页及目录外页面",
+    "semanticDeduplication": "不按标题合并；同标题的不同 slug 保留并单独披露"
+  },
+  "baseline": {
+    "uniqueProjectSlugs": 289,
+    "minimumTarget": 578
+  },
+  "primaryTechnologyDistribution": {
+    "3d_and_cad": 31,
+    "ai_and_data": 17,
+    "physical_computing": 28,
+    "python": 91,
+    "scratch": 89,
+    "uncategorized": 5,
+    "web_development": 28
+  },
+  "interestLabelDistribution": {
+    "art": 74,
+    "communication": 48,
+    "games": 95,
+    "health": 20,
+    "music": 20,
+    "nature": 34,
+    "science": 28,
+    "space": 15,
+    "sports": 19,
+    "stories": 15
+  },
+  "projectsWithoutInterestLabels": 34,
+  "sameTitleSlugGroups": [
+    [
+      "dishwasher-sim",
+      "editor-dishwasher-sim"
+    ],
+    [
+      "scary-spot-the-difference",
+      "scary-spot-the-difference-scratch"
+    ]
+  ],
+  "projects": [
+    {
+      "projectId": 1605,
+      "slug": "321-make-mentor-guide",
+      "url": "https://projects.raspberrypi.org/en/projects/321-make-mentor-guide",
+      "primaryTechnology": null,
+      "difficultyLevel": null,
+      "stepCount": 11,
+      "technologyLabels": [],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:45.573Z",
+      "gitCommit": "d759591df3f3fd367ada787aae4abd9e1f4a4afe"
+    },
+    {
+      "projectId": 1404,
+      "slug": "3d-adventure",
+      "url": "https://projects.raspberrypi.org/en/projects/3d-adventure",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "music",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:37.273Z",
+      "gitCommit": "5c8ef73b886e38463113ec7cc8b60c1b350f3f23"
+    },
+    {
+      "projectId": 1881,
+      "slug": "active-assistant",
+      "url": "https://projects.raspberrypi.org/en/projects/active-assistant",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:48.642Z",
+      "gitCommit": "b67666233efc9241f1bf8f14e6e44dba173ccaac"
+    },
+    {
+      "projectId": 252,
+      "slug": "against-the-clock",
+      "url": "https://projects.raspberrypi.org/en/projects/against-the-clock",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:25.151Z",
+      "gitCommit": "be34854ceeeabc4ff106f72f7cf23be6d78c0cdf"
+    },
+    {
+      "projectId": 2084,
+      "slug": "ai-image",
+      "url": "https://projects.raspberrypi.org/en/projects/ai-image",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 3,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:26:57.686Z",
+      "gitCommit": "6e80d57f4a468d2d98bb3fdbb6466755257697b8"
+    },
+    {
+      "projectId": 2097,
+      "slug": "ai-image-prompt",
+      "url": "https://projects.raspberrypi.org/en/projects/ai-image-prompt",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 2,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:26:45.638Z",
+      "gitCommit": "7bf270aacf36affc43a8cc694e8e7fe795678148"
+    },
+    {
+      "projectId": 2098,
+      "slug": "ai-images-on-pi",
+      "url": "https://projects.raspberrypi.org/en/projects/ai-images-on-pi",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 2,
+      "stepCount": 3,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication",
+        "art"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-12-10T12:13:32.931Z",
+      "gitCommit": "da548fbf77bcba4c5cfa493c3aa4caaf746c1712"
+    },
+    {
+      "projectId": 2099,
+      "slug": "ai-LLM-prompt",
+      "url": "https://projects.raspberrypi.org/en/projects/ai-LLM-prompt",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 3,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-10T11:46:07.753Z",
+      "gitCommit": "7808514aca06c1966a4eef5fa914585e40b1dee6"
+    },
+    {
+      "projectId": 719,
+      "slug": "alien-language",
+      "url": "https://projects.raspberrypi.org/en/projects/alien-language",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-11T09:39:28.441Z",
+      "gitCommit": "ecf609cbe2cdada554df5a97e9e93c324ef6b2ce"
+    },
+    {
+      "projectId": 1117,
+      "slug": "amazing-image-identifier",
+      "url": "https://projects.raspberrypi.org/en/projects/amazing-image-identifier",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-18T10:17:02.255Z",
+      "gitCommit": "f028c0ab640eb680b28d1bcbff40eb1074b90bf3"
+    },
+    {
+      "projectId": 1993,
+      "slug": "animated-story",
+      "url": "https://projects.raspberrypi.org/en/projects/animated-story",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:10.097Z",
+      "gitCommit": "96f1150ef52a8f12b6fbedf2a27cec66628081bf"
+    },
+    {
+      "projectId": 2091,
+      "slug": "apple-vs-tomato",
+      "url": "https://projects.raspberrypi.org/en/projects/apple-vs-tomato",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-22T12:35:49.617Z",
+      "gitCommit": "751219c7cb0397965af613cf18d7c98989784c05"
+    },
+    {
+      "projectId": 194,
+      "slug": "archery",
+      "url": "https://projects.raspberrypi.org/en/projects/archery",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:34.202Z",
+      "gitCommit": "b5c2288995cc9cd8a843453224ca6816e44be2dc"
+    },
+    {
+      "projectId": 1387,
+      "slug": "astro-pi-flight-case-mk2",
+      "url": "https://projects.raspberrypi.org/en/projects/astro-pi-flight-case-mk2",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 3,
+      "stepCount": 12,
+      "technologyLabels": [
+        "physical_computing",
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art",
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:25.131Z",
+      "gitCommit": "f979b7219769e8f2d23efaed44e50e6991186ad3"
+    },
+    {
+      "projectId": 267,
+      "slug": "astro-pi-flight-data-analysis",
+      "url": "https://projects.raspberrypi.org/en/projects/astro-pi-flight-data-analysis",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 2,
+      "stepCount": 4,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:53.209Z",
+      "gitCommit": "dbf74aff3a4844a4265e87c7ff397e9321d22cbd"
+    },
+    {
+      "projectId": 407,
+      "slug": "astro-pi-mission-zero",
+      "url": "https://projects.raspberrypi.org/en/projects/astro-pi-mission-zero",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art",
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [
+        "sense_hat"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-23T12:04:57.889Z",
+      "gitCommit": "7411a056d02f5b4b35a83f0171511e29136d88f0"
+    },
+    {
+      "projectId": 268,
+      "slug": "astronaut-reaction-times",
+      "url": "https://projects.raspberrypi.org/en/projects/astronaut-reaction-times",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:34.102Z",
+      "gitCommit": "a306a1a1be3cd92d3fc940543b4f78590d00135f"
+    },
+    {
+      "projectId": 1601,
+      "slug": "astropi-iss-speed",
+      "url": "https://projects.raspberrypi.org/en/projects/astropi-iss-speed",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:01.867Z",
+      "gitCommit": "443cea982eb535af3f6166e8422620ec371ecd25"
+    },
+    {
+      "projectId": 1331,
+      "slug": "astropi-ndvi",
+      "url": "https://projects.raspberrypi.org/en/projects/astropi-ndvi",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "nature",
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "raspberry_pi_camera_module"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:09.785Z",
+      "gitCommit": "e420dd0b5517f5a941d80dbe3da44a1def1686e6"
+    },
+    {
+      "projectId": 269,
+      "slug": "balloon-pi-tay-popper",
+      "url": "https://projects.raspberrypi.org/en/projects/balloon-pi-tay-popper",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games",
+        "science"
+      ],
+      "hardwareLabels": [
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:29.265Z",
+      "gitCommit": "da89cc7638c7410bbe692eb1428ad1829e87a872"
+    },
+    {
+      "projectId": 195,
+      "slug": "balloons",
+      "url": "https://projects.raspberrypi.org/en/projects/balloons",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:48.256Z",
+      "gitCommit": "2edca8b70caeb421ba906084c441d2c72b4d99c6"
+    },
+    {
+      "projectId": 196,
+      "slug": "beat-the-goalie",
+      "url": "https://projects.raspberrypi.org/en/projects/beat-the-goalie",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:20.299Z",
+      "gitCommit": "b0bf9cfc0f85803b5c12e16340c74364087116e2"
+    },
+    {
+      "projectId": 1489,
+      "slug": "beating-heart",
+      "url": "https://projects.raspberrypi.org/en/projects/beating-heart",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art",
+        "health",
+        "science"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:00.771Z",
+      "gitCommit": "3d027d622b96ccc2c7ecd5615bcedd44ed9150f4"
+    },
+    {
+      "projectId": 2423,
+      "slug": "bike-gloves",
+      "url": "https://projects.raspberrypi.org/en/projects/bike-gloves",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 4,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "sports",
+        "health"
+      ],
+      "hardwareLabels": [
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:36:04.329Z",
+      "gitCommit": "f5afa1fe5706a7d7bc707d7603203d36173b90e4"
+    },
+    {
+      "projectId": 356,
+      "slug": "binary-hero",
+      "url": "https://projects.raspberrypi.org/en/projects/binary-hero",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:11.914Z",
+      "gitCommit": "10237c8741975251b1669ec043f59ec5de4b619c"
+    },
+    {
+      "projectId": 465,
+      "slug": "blender-animate-snow-scene",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-animate-snow-scene",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:17.373Z",
+      "gitCommit": "8b3b33d55a33831c2e0ee3556b98eab931260f57"
+    },
+    {
+      "projectId": 459,
+      "slug": "blender-block-house",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-block-house",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 5,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:07.693Z",
+      "gitCommit": "54fb2069ff74b53084133882c4376140d951b4a8"
+    },
+    {
+      "projectId": 457,
+      "slug": "blender-colour-snowman",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-colour-snowman",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 5,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:07.529Z",
+      "gitCommit": "9c4616cde5433e2ecc766e23a10db39145bfb0e9"
+    },
+    {
+      "projectId": 1744,
+      "slug": "blender-marble",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-marble",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:59.131Z",
+      "gitCommit": "2e2c4436e4f29b24f219f30797993463ac7d4082"
+    },
+    {
+      "projectId": 432,
+      "slug": "blender-party-monkey",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-party-monkey",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 9,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:50.433Z",
+      "gitCommit": "b37e5976ece1bc9e3242f38ab826721fbbd3720a"
+    },
+    {
+      "projectId": 469,
+      "slug": "blender-render-snow-scene",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-render-snow-scene",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:46.513Z",
+      "gitCommit": "92156fbdbf766adeb0486d8f3d184577186373f9"
+    },
+    {
+      "projectId": 464,
+      "slug": "blender-rocket",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-rocket",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:07.848Z",
+      "gitCommit": "69406c27086cbe943a412835dba00881504666c1"
+    },
+    {
+      "projectId": 456,
+      "slug": "blender-snowman",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-snowman",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:47.841Z",
+      "gitCommit": "7f7753f1a093640197aaffde7839464f7ae3e232"
+    },
+    {
+      "projectId": 1742,
+      "slug": "blender-tiled-floor",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-tiled-floor",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:29.435Z",
+      "gitCommit": "941f449cb02c4f0f96f91e71fd32aa5f6e55ddeb"
+    },
+    {
+      "projectId": 445,
+      "slug": "blender-tree-of-cubes",
+      "url": "https://projects.raspberrypi.org/en/projects/blender-tree-of-cubes",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:56.585Z",
+      "gitCommit": "c1ec977d64663879e01fefa868b26b7cbeefbdbe"
+    },
+    {
+      "projectId": 642,
+      "slug": "blockscad-bug",
+      "url": "https://projects.raspberrypi.org/en/projects/blockscad-bug",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:39.021Z",
+      "gitCommit": "53c2107f2116dd285bf8675817eff20815a1641b"
+    },
+    {
+      "projectId": 512,
+      "slug": "blockscad-coder-keyring",
+      "url": "https://projects.raspberrypi.org/en/projects/blockscad-coder-keyring",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:56.797Z",
+      "gitCommit": "0a9867dbfeb012041939eb668091969085d1e4b6"
+    },
+    {
+      "projectId": 534,
+      "slug": "blockscad-pendant",
+      "url": "https://projects.raspberrypi.org/en/projects/blockscad-pendant",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:34.386Z",
+      "gitCommit": "28fe8e3edd24f5a77b786c7cbaf29660e6f602c3"
+    },
+    {
+      "projectId": 2277,
+      "slug": "brain-game",
+      "url": "https://projects.raspberrypi.org/en/projects/brain-game",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:20.380Z",
+      "gitCommit": "f6185b3de76befb1c6e14670397ea866c8414ffb"
+    },
+    {
+      "projectId": 1231,
+      "slug": "broadcasting-spells",
+      "url": "https://projects.raspberrypi.org/en/projects/broadcasting-spells",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:53.382Z",
+      "gitCommit": "77b8a1ad3806d9485f7688ea06e1ebbe7f8f9644"
+    },
+    {
+      "projectId": 168,
+      "slug": "build-a-buggy",
+      "url": "https://projects.raspberrypi.org/en/projects/build-a-buggy",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:48.749Z",
+      "gitCommit": "223cdcb0d13e52cb4138182f2f878e772e779690"
+    },
+    {
+      "projectId": 1613,
+      "slug": "build-a-webpage",
+      "url": "https://projects.raspberrypi.org/en/projects/build-a-webpage",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-17T11:18:28.620Z",
+      "gitCommit": "9a0b888438b84c0a1476c4cfe44c965f4e5e6212"
+    },
+    {
+      "projectId": 97,
+      "slug": "build-an-octapi",
+      "url": "https://projects.raspberrypi.org/en/projects/build-an-octapi",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 12,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:00.425Z",
+      "gitCommit": "4a23a3402ee2519ea3c3f7dd2e306f8a971e0c0b"
+    },
+    {
+      "projectId": 992,
+      "slug": "butterfly-garden",
+      "url": "https://projects.raspberrypi.org/en/projects/butterfly-garden",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:08.267Z",
+      "gitCommit": "2f560019593aa31229bbd505d3be51e5e91d6718"
+    },
+    {
+      "projectId": 1156,
+      "slug": "catch-the-bus",
+      "url": "https://projects.raspberrypi.org/en/projects/catch-the-bus",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:11.273Z",
+      "gitCommit": "02ad637f4c0080652d49a5b927a4a64dc5da53ec"
+    },
+    {
+      "projectId": 197,
+      "slug": "catch-the-dots",
+      "url": "https://projects.raspberrypi.org/en/projects/catch-the-dots",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:54.811Z",
+      "gitCommit": "beeafc3a77a993c762c4017ad66cd3385d6deac3"
+    },
+    {
+      "projectId": 383,
+      "slug": "cats",
+      "url": "https://projects.raspberrypi.org/en/projects/cats",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:58.635Z",
+      "gitCommit": "32fe7752876a2a30b9fff9703da9e3d197073872"
+    },
+    {
+      "projectId": 1115,
+      "slug": "cats-vs-dogs",
+      "url": "https://projects.raspberrypi.org/en/projects/cats-vs-dogs",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:48.132Z",
+      "gitCommit": "9566d91402d519b96cc18745cf21b2fafa5b1a7c"
+    },
+    {
+      "projectId": 1395,
+      "slug": "charting-champions",
+      "url": "https://projects.raspberrypi.org/en/projects/charting-champions",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:13.391Z",
+      "gitCommit": "09b1680e272c3d44695c2adfad97a4b8d120613f"
+    },
+    {
+      "projectId": 78,
+      "slug": "chatbot",
+      "url": "https://projects.raspberrypi.org/en/projects/chatbot",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:32.524Z",
+      "gitCommit": "bf9bce39c0fdef1f82653c7f94c558d7f3c30cd7"
+    },
+    {
+      "projectId": 2089,
+      "slug": "chomp-the-cheese",
+      "url": "https://projects.raspberrypi.org/en/projects/chomp-the-cheese",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "ai_and_data",
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-08T08:31:30.131Z",
+      "gitCommit": "4d82f0ff4309f08b6f7931cc74a8f1a6da9e16d6"
+    },
+    {
+      "projectId": 145,
+      "slug": "clone-wars",
+      "url": "https://projects.raspberrypi.org/en/projects/clone-wars",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:03.380Z",
+      "gitCommit": "79ffdcfd9fea05c21754b0b9ad4ab2973f9194b0"
+    },
+    {
+      "projectId": 1818,
+      "slug": "collisions-and-colours",
+      "url": "https://projects.raspberrypi.org/en/projects/collisions-and-colours",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 1,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:43.228Z",
+      "gitCommit": "a452f2a27171840dd763657b61fe55e426f445a0"
+    },
+    {
+      "projectId": 1048,
+      "slug": "count-the-creatures",
+      "url": "https://projects.raspberrypi.org/en/projects/count-the-creatures",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:22.854Z",
+      "gitCommit": "2663b02dd9d3f9dff9da4aa1647fc537bd77fe0f"
+    },
+    {
+      "projectId": 2451,
+      "slug": "crafty-critters",
+      "url": "https://projects.raspberrypi.org/en/projects/crafty-critters",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T11:36:11.607Z",
+      "gitCommit": "e25bddee6f2dd82690693295ebac21366452d918"
+    },
+    {
+      "projectId": 182,
+      "slug": "create-your-own-world",
+      "url": "https://projects.raspberrypi.org/en/projects/create-your-own-world",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 12,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:50.111Z",
+      "gitCommit": "d0153869baaaf47baff32ba093ed06c649cdc4a5"
+    },
+    {
+      "projectId": 272,
+      "slug": "cress-egg-heads",
+      "url": "https://projects.raspberrypi.org/en/projects/cress-egg-heads",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_camera_module",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:38.984Z",
+      "gitCommit": "72e7b9e31742ec6d2efa7ccbb5411c242b6ca92c"
+    },
+    {
+      "projectId": 2238,
+      "slug": "cricket",
+      "url": "https://projects.raspberrypi.org/en/projects/cricket",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:36:12.689Z",
+      "gitCommit": "6bbc90e74f5ae306f2cd21b8d422c97f0b840a11"
+    },
+    {
+      "projectId": 2092,
+      "slug": "dance-detector",
+      "url": "https://projects.raspberrypi.org/en/projects/dance-detector",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "ai_and_data",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-12-10T10:32:25.840Z",
+      "gitCommit": "beffbbddb07ba31bcd5c075c81b5bc3f4cbc97fb"
+    },
+    {
+      "projectId": 2085,
+      "slug": "decision-tree",
+      "url": "https://projects.raspberrypi.org/en/projects/decision-tree",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:37:31.389Z",
+      "gitCommit": "7fc841b9ae605d1be9f973cfaf06952f26f360a4"
+    },
+    {
+      "projectId": 822,
+      "slug": "did-you-like-it",
+      "url": "https://projects.raspberrypi.org/en/projects/did-you-like-it",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:39.628Z",
+      "gitCommit": "1f2ed8643f08334e16115a763c630645a855c677"
+    },
+    {
+      "projectId": 1751,
+      "slug": "disco-dance-floor",
+      "url": "https://projects.raspberrypi.org/en/projects/disco-dance-floor",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "music",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:20.607Z",
+      "gitCommit": "c7c1eea892047908aa7758c9d7dbcc76723ead56"
+    },
+    {
+      "projectId": 2575,
+      "slug": "dishwasher-sim",
+      "url": "https://projects.raspberrypi.org/en/projects/dishwasher-sim",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-04T11:27:32.793Z",
+      "gitCommit": "88237670f5572b50d8c337d03a52bff400f97df4"
+    },
+    {
+      "projectId": 489,
+      "slug": "documenting-your-code",
+      "url": "https://projects.raspberrypi.org/en/projects/documenting-your-code",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 11,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:06.911Z",
+      "gitCommit": "27c6debdc510edf53a8e5b73191dcf53d0532359"
+    },
+    {
+      "projectId": 199,
+      "slug": "dodgeball",
+      "url": "https://projects.raspberrypi.org/en/projects/dodgeball",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:38.991Z",
+      "gitCommit": "b6f9ac37c61c4ad9f035e07a6b7d62e3cd88ca51"
+    },
+    {
+      "projectId": 1234,
+      "slug": "dont-fall-in",
+      "url": "https://projects.raspberrypi.org/en/projects/dont-fall-in",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:27.895Z",
+      "gitCommit": "9b7c92ced656d580dcaa6e91ec4201d404c8fe83"
+    },
+    {
+      "projectId": 1752,
+      "slug": "dont-fall-through",
+      "url": "https://projects.raspberrypi.org/en/projects/dont-fall-through",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:56.234Z",
+      "gitCommit": "9cb1403bab9215df709910832e5a3839c9b20555"
+    },
+    {
+      "projectId": 2081,
+      "slug": "doodle-detector",
+      "url": "https://projects.raspberrypi.org/en/projects/doodle-detector",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "ai_and_data",
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:37:03.369Z",
+      "gitCommit": "8b5beab7f047ad2eb27833cf7517b2692e42b6fe"
+    },
+    {
+      "projectId": 1233,
+      "slug": "drum-star",
+      "url": "https://projects.raspberrypi.org/en/projects/drum-star",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T11:49:34.129Z",
+      "gitCommit": "cf0bec917ff068f33a12872164b09d685c695f9b"
+    },
+    {
+      "projectId": 2578,
+      "slug": "duck-island",
+      "url": "https://projects.raspberrypi.org/en/projects/duck-island",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 3,
+      "stepCount": 12,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-01T16:08:32.896Z",
+      "gitCommit": "972d9763cdacc7d9a3df39e4c6e8af5cb79b6b0f"
+    },
+    {
+      "projectId": 2425,
+      "slug": "editor-about-me",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-about-me",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T11:54:38.302Z",
+      "gitCommit": "eb7aecf1418d75fe3a0a49d0972320dc524da3ec"
+    },
+    {
+      "projectId": 1957,
+      "slug": "editor-anime-expressions",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-anime-expressions",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": null,
+      "stepCount": 17,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-17T10:52:46.299Z",
+      "gitCommit": "2f9746cf2bf7249cd9936bc9992e324283a3329c"
+    },
+    {
+      "projectId": 2622,
+      "slug": "editor-boat-race",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-boat-race",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 13,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-23T10:02:02.883Z",
+      "gitCommit": "91accbcbe1261a73db264603a2a7c9e6889b6bfa"
+    },
+    {
+      "projectId": 2452,
+      "slug": "editor-build-a-robot",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-build-a-robot",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:06:50.260Z",
+      "gitCommit": "cc84e6518555a83d51741b44b97352e47b140a3f"
+    },
+    {
+      "projectId": 2455,
+      "slug": "editor-cd-sebento-htmlcss-1",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-cd-sebento-htmlcss-1",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 14,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:07:54.979Z",
+      "gitCommit": "5913ff523395829b80fa5becd236e43a20281c39"
+    },
+    {
+      "projectId": 2500,
+      "slug": "editor-cd-sebento-htmlcss-2",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-cd-sebento-htmlcss-2",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 3,
+      "stepCount": 11,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:08:59.311Z",
+      "gitCommit": "29d4884b333c55f2398afd31024ae3528a238881"
+    },
+    {
+      "projectId": 2504,
+      "slug": "editor-cd-sebento-htmlcss-3",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-cd-sebento-htmlcss-3",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 14,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:10:06.042Z",
+      "gitCommit": "e054043044258e8d1beb326c0dd755781c9c0002"
+    },
+    {
+      "projectId": 2431,
+      "slug": "editor-codebreaker",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-codebreaker",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:21:06.272Z",
+      "gitCommit": "617588ab2d0b7bc73652e9341e63b12002253587"
+    },
+    {
+      "projectId": 2434,
+      "slug": "editor-colourful-creations",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-colourful-creations",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:22:07.232Z",
+      "gitCommit": "454ea0563bebc7a572ea325329e8c381003f41d8"
+    },
+    {
+      "projectId": 2503,
+      "slug": "editor-comic-character",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-comic-character",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 12,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:23:18.517Z",
+      "gitCommit": "c5cb25d356d14a430c07353308194f22b3a5207d"
+    },
+    {
+      "projectId": 2619,
+      "slug": "editor-dino-jump",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-dino-jump",
+      "primaryTechnology": null,
+      "difficultyLevel": 1,
+      "stepCount": 16,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:24:27.495Z",
+      "gitCommit": "1061f555dd8afb7b61d694e9379e1b3b4b02a10a"
+    },
+    {
+      "projectId": 2623,
+      "slug": "editor-dishwasher-sim",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-dishwasher-sim",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 29,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-12-21T15:35:36.594Z",
+      "gitCommit": "c765e0d05e45f361ff6d5a4f210a61b48f5e452a"
+    },
+    {
+      "projectId": 2063,
+      "slug": "editor-dont-collide",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-dont-collide",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-10T15:56:01.674Z",
+      "gitCommit": "440286a050762997ad9c32514889a5ee371a6b40"
+    },
+    {
+      "projectId": 2076,
+      "slug": "editor-emoji-animation",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-emoji-animation",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-09-30T07:31:32.701Z",
+      "gitCommit": "a3b2e2de61dfdd72e5f0462c017fe563d78f6212"
+    },
+    {
+      "projectId": 2428,
+      "slug": "editor-encoded-art",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-encoded-art",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:36:30.431Z",
+      "gitCommit": "347360feedb0d3504d808f9b3b725cc308c0b8b7"
+    },
+    {
+      "projectId": 2491,
+      "slug": "editor-flip-treat-webcards",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-flip-treat-webcards",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "games",
+        "communication",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:37:44.510Z",
+      "gitCommit": "23a1da424d429f43a516b151dbbb0d79411b2f4f"
+    },
+    {
+      "projectId": 2453,
+      "slug": "editor-happy-birthday",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-happy-birthday",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:38:44.631Z",
+      "gitCommit": "79fa5a372015860ebf67468729eb7ae2e631007d"
+    },
+    {
+      "projectId": 1954,
+      "slug": "editor-hello-world",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-hello-world",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 16,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:40:52.859Z",
+      "gitCommit": "9d6826ad8b8d0c468e487e76bd92ec94fe284714"
+    },
+    {
+      "projectId": 2221,
+      "slug": "editor-holi",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-holi",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-07-10T15:01:07.088Z",
+      "gitCommit": "d36fe88a559b006d7af0919343a9b7182eb0f3ca"
+    },
+    {
+      "projectId": 2456,
+      "slug": "editor-magazine",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-magazine",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": null,
+      "stepCount": 12,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:50:59.959Z",
+      "gitCommit": "95e7dbbcebb1ff211e22f76b42897ef7f045d761"
+    },
+    {
+      "projectId": 2061,
+      "slug": "editor-make-a-face",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-make-a-face",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-09-30T07:42:50.909Z",
+      "gitCommit": "04ef1c8fcf67c083e8d10f27f158121a0271895f"
+    },
+    {
+      "projectId": 2435,
+      "slug": "editor-mapping-data",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-mapping-data",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "ai_and_data",
+        "python"
+      ],
+      "interestLabels": [
+        "communication",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:51:55.574Z",
+      "gitCommit": "d9e17ca709e9865118cf346f64fbe9e69a914a6d"
+    },
+    {
+      "projectId": 2429,
+      "slug": "editor-modern-art",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-modern-art",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:52:59.107Z",
+      "gitCommit": "fba52bbdb98ce8cef2a9e879a95a3dc3d91cd610"
+    },
+    {
+      "projectId": 2457,
+      "slug": "editor-mystery-letter",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-mystery-letter",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T12:54:04.766Z",
+      "gitCommit": "3de21fff97ec977c28ce993fd09e3db3d01809a0"
+    },
+    {
+      "projectId": 2570,
+      "slug": "editor-neil-the-seal",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-neil-the-seal",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 21,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-24T14:52:43.413Z",
+      "gitCommit": "41b78bfdb37348c9ff89158bf37f38f07fc7c63f"
+    },
+    {
+      "projectId": 2432,
+      "slug": "editor-password-generator",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-password-generator",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:05:11.391Z",
+      "gitCommit": "22e03583db94b0c9ded04082665dd837e227923a"
+    },
+    {
+      "projectId": 2436,
+      "slug": "editor-persuasive-data-presentation",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-persuasive-data-presentation",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "ai_and_data",
+        "python"
+      ],
+      "interestLabels": [
+        "communication",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:06:18.996Z",
+      "gitCommit": "4fa00a4a6b02b771d813b51490133cfd68e60140"
+    },
+    {
+      "projectId": 2077,
+      "slug": "editor-pixel-art",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-pixel-art",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-09-30T07:44:27.318Z",
+      "gitCommit": "7601859f03ff7606e160052e8d5f74068f678064"
+    },
+    {
+      "projectId": 2437,
+      "slug": "editor-pixel-pet",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-pixel-pet",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing",
+        "python"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [
+        "sense_hat"
+      ],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:08:23.488Z",
+      "gitCommit": "460fa76f7849fbd95a6dc52e0bea79683fc33f7e"
+    },
+    {
+      "projectId": 2333,
+      "slug": "editor-popular-pets",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-popular-pets",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-07-10T18:43:05.351Z",
+      "gitCommit": "e1b61e3b54e037c6723b9328d81d849a3517358d"
+    },
+    {
+      "projectId": 2440,
+      "slug": "editor-powerful-patterns",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-powerful-patterns",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:18:31.772Z",
+      "gitCommit": "98990e28423037904818127e2dcd8da164c75eac"
+    },
+    {
+      "projectId": 2501,
+      "slug": "editor-quiz-time",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-quiz-time",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:19:34.196Z",
+      "gitCommit": "79d961da6ac544ac535795b5469812585647ab57"
+    },
+    {
+      "projectId": 2357,
+      "slug": "editor-recipe",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-recipe",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-07-10T19:33:49.017Z",
+      "gitCommit": "b4b0d8a2b723efd5157b9e08abc130408e665fe2"
+    },
+    {
+      "projectId": 2444,
+      "slug": "editor-rock-paper-scissors",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-rock-paper-scissors",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:21:38.240Z",
+      "gitCommit": "99ca592bb87dc27fa7d945993d6a2df779e106ad"
+    },
+    {
+      "projectId": 2058,
+      "slug": "editor-rocket-launch",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-rocket-launch",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "science",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-07-10T20:26:55.415Z",
+      "gitCommit": "569a32cbb0605565a4c2c10e71252dbb20621621"
+    },
+    {
+      "projectId": 2446,
+      "slug": "editor-rpg",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-rpg",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:22:43.403Z",
+      "gitCommit": "3236088a3a9f7276eded07c9eae146a24767b0d5"
+    },
+    {
+      "projectId": 2427,
+      "slug": "editor-secure-messages",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-secure-messages",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:33:51.846Z",
+      "gitCommit": "1b595182d6810e25e2bf03206353f9d37566e590"
+    },
+    {
+      "projectId": 2443,
+      "slug": "editor-sense-hat-random-sparkles",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-sense-hat-random-sparkles",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 4,
+      "technologyLabels": [
+        "physical_computing",
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi",
+        "sense_hat"
+      ],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:35:53.393Z",
+      "gitCommit": "9436d7e3d605dcfc7ef9bed8b151e7da7586d0a6"
+    },
+    {
+      "projectId": 2445,
+      "slug": "editor-solar-system-simulator",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-solar-system-simulator",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "science",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:48:11.770Z",
+      "gitCommit": "76a5b92455d1c61e8d2811a2bc6c2821904123fa"
+    },
+    {
+      "projectId": 2492,
+      "slug": "editor-stickers",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-stickers",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:49:16.579Z",
+      "gitCommit": "3cfb08f787536b8c0d6cc6f2da05804e363e9fb8"
+    },
+    {
+      "projectId": 2329,
+      "slug": "editor-storytime",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-storytime",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-17T10:24:33.182Z",
+      "gitCommit": "cf9825114bd75657825cc775a5e2161b17e735d6"
+    },
+    {
+      "projectId": 2494,
+      "slug": "editor-sunrise",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-sunrise",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T13:50:19.993Z",
+      "gitCommit": "c01a9aa41150f804d73eaf41a63f4adb2b6edaf6"
+    },
+    {
+      "projectId": 1958,
+      "slug": "editor-target-practice",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-target-practice",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 12,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-10T15:48:41.605Z",
+      "gitCommit": "40586d85b9bf8e0f083cbc4c548fa799253e93fc"
+    },
+    {
+      "projectId": 2449,
+      "slug": "editor-team-chooser",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-team-chooser",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:01:33.164Z",
+      "gitCommit": "7b947407c1379455c157a8211689e7371d64afad"
+    },
+    {
+      "projectId": 2497,
+      "slug": "editor-tell-a-story",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-tell-a-story",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:02:30.677Z",
+      "gitCommit": "15324cdac66209d2d8b9b470545cfa2efd7d2276"
+    },
+    {
+      "projectId": 2496,
+      "slug": "editor-top-5-emoji-list",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-top-5-emoji-list",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:03:36.678Z",
+      "gitCommit": "b20daa3830003e3984d80b6d9ab395953019a583"
+    },
+    {
+      "projectId": 2352,
+      "slug": "editor-turtle-race",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-turtle-race",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:05:11.396Z",
+      "gitCommit": "96f302304df2938bb0d49dd6ddec2b3c40a7acba"
+    },
+    {
+      "projectId": 2447,
+      "slug": "editor-turtle-snowflakes",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-turtle-snowflakes",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 13,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:05:50.389Z",
+      "gitCommit": "e3184c4f99520b050559a3c1d1350157fa354691"
+    },
+    {
+      "projectId": 2331,
+      "slug": "editor-turtley-amazing",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-turtley-amazing",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-07-11T12:26:40.576Z",
+      "gitCommit": "1c3cafd5d29f59a59a74ccf9fbb9b95fc43510f5"
+    },
+    {
+      "projectId": 2499,
+      "slug": "editor-wanted",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-wanted",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:15:52.209Z",
+      "gitCommit": "1ccf5b52c88d1be79f859f8654f6f6d2c661f36a"
+    },
+    {
+      "projectId": 2502,
+      "slug": "editor-welcome-to-antarctica",
+      "url": "https://projects.raspberrypi.org/en/projects/editor-welcome-to-antarctica",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 3,
+      "stepCount": 10,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T14:16:54.543Z",
+      "gitCommit": "13b1bd22f3de47363335fe202a3b1be771d9b00e"
+    },
+    {
+      "projectId": 1056,
+      "slug": "electricity-generation",
+      "url": "https://projects.raspberrypi.org/en/projects/electricity-generation",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:45.292Z",
+      "gitCommit": "46cbf21c5cad8938d45ec6ad7b5015dc485cbdfc"
+    },
+    {
+      "projectId": 1405,
+      "slug": "explore-a-3d-world",
+      "url": "https://projects.raspberrypi.org/en/projects/explore-a-3d-world",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "stories",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:54.161Z",
+      "gitCommit": "cd768b678399235bf21f519f2d50dde6366a2536"
+    },
+    {
+      "projectId": 275,
+      "slug": "explorer-hat-buggy",
+      "url": "https://projects.raspberrypi.org/en/projects/explorer-hat-buggy",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:21.753Z",
+      "gitCommit": "2bbcaf628620c80c6391c33b3aeec7ed901a54d3"
+    },
+    {
+      "projectId": 1192,
+      "slug": "find-the-bug",
+      "url": "https://projects.raspberrypi.org/en/projects/find-the-bug",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:00.665Z",
+      "gitCommit": "726cfef9615e3c21dfaa5694ac4f676bcff894f7"
+    },
+    {
+      "projectId": 2094,
+      "slug": "fish-food",
+      "url": "https://projects.raspberrypi.org/en/projects/fish-food",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "ai_and_data",
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-14T16:17:30.759Z",
+      "gitCommit": "8931a99cd67578f6acfebc522834f8357a2a293c"
+    },
+    {
+      "projectId": 278,
+      "slug": "flappy-astronaut",
+      "url": "https://projects.raspberrypi.org/en/projects/flappy-astronaut",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 17,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games",
+        "space"
+      ],
+      "hardwareLabels": [
+        "sense_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-26T09:46:03.467Z",
+      "gitCommit": "1bd930b265a476dc2021bcf2421b65fd7749f34f"
+    },
+    {
+      "projectId": 174,
+      "slug": "flappy-parrot",
+      "url": "https://projects.raspberrypi.org/en/projects/flappy-parrot",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:51.654Z",
+      "gitCommit": "24e513104434d61be5079b5c9375e3da718c1752"
+    },
+    {
+      "projectId": 2293,
+      "slug": "flatgame",
+      "url": "https://projects.raspberrypi.org/en/projects/flatgame",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:19:07.640Z",
+      "gitCommit": "28d5d8f610bf3acdbf976303866635e0de52b15b"
+    },
+    {
+      "projectId": 261,
+      "slug": "flower-generator",
+      "url": "https://projects.raspberrypi.org/en/projects/flower-generator",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:30.370Z",
+      "gitCommit": "284789749cb226fcc4fa385eeb0ed1bb987b14e7"
+    },
+    {
+      "projectId": 995,
+      "slug": "focus-on-the-prize",
+      "url": "https://projects.raspberrypi.org/en/projects/focus-on-the-prize",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:16.870Z",
+      "gitCommit": "f9da4161894d025242f93a4996f0c48d3aecebb9"
+    },
+    {
+      "projectId": 253,
+      "slug": "fortune-teller",
+      "url": "https://projects.raspberrypi.org/en/projects/fortune-teller",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:12.646Z",
+      "gitCommit": "5ccb443421f2199706cad363b6c375349544175f"
+    },
+    {
+      "projectId": 704,
+      "slug": "freecad-chess-set",
+      "url": "https://projects.raspberrypi.org/en/projects/freecad-chess-set",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:09.642Z",
+      "gitCommit": "357d09333ab8f20115583baf1bee0aa7d8af3d54"
+    },
+    {
+      "projectId": 636,
+      "slug": "freecad-dice",
+      "url": "https://projects.raspberrypi.org/en/projects/freecad-dice",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:17.851Z",
+      "gitCommit": "1bc3b081007fa5c9f43351ddac54d3c36a7445a4"
+    },
+    {
+      "projectId": 698,
+      "slug": "freecad-headphone-tidy",
+      "url": "https://projects.raspberrypi.org/en/projects/freecad-headphone-tidy",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 9,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:23.731Z",
+      "gitCommit": "940034ea2849980b4d8f61b09dae44fa3fae43dd"
+    },
+    {
+      "projectId": 2415,
+      "slug": "friend-frame",
+      "url": "https://projects.raspberrypi.org/en/projects/friend-frame",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 3,
+      "stepCount": 10,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:20:05.803Z",
+      "gitCommit": "27b87fe6883689bd20196eef882116ab4e520fe8"
+    },
+    {
+      "projectId": 1036,
+      "slug": "from-me-to-you",
+      "url": "https://projects.raspberrypi.org/en/projects/from-me-to-you",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-28T09:24:16.335Z",
+      "gitCommit": "9884c01ee67cc9e20b7df744a140f3affe0ecbfb"
+    },
+    {
+      "projectId": 1002,
+      "slug": "fruit-salad",
+      "url": "https://projects.raspberrypi.org/en/projects/fruit-salad",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:43.702Z",
+      "gitCommit": "2aac71f4c8e8a9f054758eda76c5a32674667bfe"
+    },
+    {
+      "projectId": 254,
+      "slug": "frustration",
+      "url": "https://projects.raspberrypi.org/en/projects/frustration",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:57.292Z",
+      "gitCommit": "94b6ee2cee96b1ac3c844f3c55afb5f81c2c4b74"
+    },
+    {
+      "projectId": 1653,
+      "slug": "get-started-pico-w",
+      "url": "https://projects.raspberrypi.org/en/projects/get-started-pico-w",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:00.709Z",
+      "gitCommit": "6e03a6e04a7f6a7443d5ca5293255a6b238a448a"
+    },
+    {
+      "projectId": 2013,
+      "slug": "getting-started-guide-editor-html",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-guide-editor-html",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": null,
+      "stepCount": 7,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:14.415Z",
+      "gitCommit": "1e805196496ad25ad11e0cebbc7231f270851a8f"
+    },
+    {
+      "projectId": 2053,
+      "slug": "getting-started-guide-editor-python",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-guide-editor-python",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:31.769Z",
+      "gitCommit": "7424dd771b7f1c8a44a8038613273ac386505dde"
+    },
+    {
+      "projectId": 1875,
+      "slug": "getting-started-guide-microbit",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-guide-microbit",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": null,
+      "stepCount": 11,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:09.316Z",
+      "gitCommit": "05c51e518a8d1b074334b406d7e611b7cc8f44e9"
+    },
+    {
+      "projectId": 281,
+      "slug": "getting-started-with-guis",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-with-guis",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 13,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:00.421Z",
+      "gitCommit": "4af0c9301378753af5846a61161627b232953e98"
+    },
+    {
+      "projectId": 286,
+      "slug": "getting-started-with-picamera",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-with-picamera",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_camera_module",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:47.056Z",
+      "gitCommit": "9aeb5ca06297d9c3d14d3d2d3e36bf5cd8c6466b"
+    },
+    {
+      "projectId": 288,
+      "slug": "getting-started-with-soldering",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-with-soldering",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:19.441Z",
+      "gitCommit": "35ba968b3e4f636c2eb11061803df2fd82ff22a7"
+    },
+    {
+      "projectId": 1099,
+      "slug": "getting-started-with-the-pico",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-with-the-pico",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:58.217Z",
+      "gitCommit": "f67470613439ea4dc7996f9f4ce83b34c2103fb4"
+    },
+    {
+      "projectId": 290,
+      "slug": "getting-started-with-the-sense-hat",
+      "url": "https://projects.raspberrypi.org/en/projects/getting-started-with-the-sense-hat",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 11,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [
+        "sense_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-26T09:45:13.837Z",
+      "gitCommit": "679caa5ca9b7bef189d08a8f0f518d80106545e7"
+    },
+    {
+      "projectId": 22,
+      "slug": "ghostbusters",
+      "url": "https://projects.raspberrypi.org/en/projects/ghostbusters",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-31T15:42:57.543Z",
+      "gitCommit": "c92e1f1b7e176485fb1d7fc4bd6b3e8b0c63b748"
+    },
+    {
+      "projectId": 49,
+      "slug": "gpio-music-box",
+      "url": "https://projects.raspberrypi.org/en/projects/gpio-music-box",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:21.603Z",
+      "gitCommit": "21b17e162b3acdc76b7a7380dd355e3d7f2967c9"
+    },
+    {
+      "projectId": 1047,
+      "slug": "green-goals",
+      "url": "https://projects.raspberrypi.org/en/projects/green-goals",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:22.770Z",
+      "gitCommit": "90ef6abcefbb979f7327f3030d014066e82efeca"
+    },
+    {
+      "projectId": 1232,
+      "slug": "grow-a-dragonfly",
+      "url": "https://projects.raspberrypi.org/en/projects/grow-a-dragonfly",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature",
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:33:50.274Z",
+      "gitCommit": "aacb72055dc31384859873fceb83f3696c4f2c8d"
+    },
+    {
+      "projectId": 987,
+      "slug": "grow-a-tree",
+      "url": "https://projects.raspberrypi.org/en/projects/grow-a-tree",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 3,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:08.108Z",
+      "gitCommit": "a520fff9a8a7332d6fe55587f28beb3312dabcba"
+    },
+    {
+      "projectId": 384,
+      "slug": "guess-the-flag",
+      "url": "https://projects.raspberrypi.org/en/projects/guess-the-flag",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:37.413Z",
+      "gitCommit": "f72019dcf1b09dbe14b8ea26ba8fa73ded358be2"
+    },
+    {
+      "projectId": 1857,
+      "slug": "hobby-selector",
+      "url": "https://projects.raspberrypi.org/en/projects/hobby-selector",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 1,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-12-08T09:24:29.855Z",
+      "gitCommit": "f689335189d1eacec47bcdfa6957945e58496733"
+    },
+    {
+      "projectId": 986,
+      "slug": "how-are-you",
+      "url": "https://projects.raspberrypi.org/en/projects/how-are-you",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 3,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:32:15.631Z",
+      "gitCommit": "d2ee2c024e487af94aaca9e5183fe8fdd39b7b83"
+    },
+    {
+      "projectId": 1880,
+      "slug": "hows-your-day",
+      "url": "https://projects.raspberrypi.org/en/projects/hows-your-day",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music",
+        "health"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:07.152Z",
+      "gitCommit": "2be6a9ef3d293fe8af0da710944450bcd42bb6ee"
+    },
+    {
+      "projectId": 1196,
+      "slug": "i-made-you-a-book",
+      "url": "https://projects.raspberrypi.org/en/projects/i-made-you-a-book",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "stories",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:07.398Z",
+      "gitCommit": "9b9a596422928b40c0302bba9e0db122680116cd"
+    },
+    {
+      "projectId": 2572,
+      "slug": "icing-on-the-cake",
+      "url": "https://projects.raspberrypi.org/en/projects/icing-on-the-cake",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-17T08:56:45.784Z",
+      "gitCommit": "3090c4f0a7e36a9e027a352cd990e0cfbc535e30"
+    },
+    {
+      "projectId": 298,
+      "slug": "infrared-bird-box",
+      "url": "https://projects.raspberrypi.org/en/projects/infrared-bird-box",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 14,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_camera_module",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:03.618Z",
+      "gitCommit": "3e814535f51951e6d1f279f7eb661c24028fdadf"
+    },
+    {
+      "projectId": 255,
+      "slug": "interactive-badge",
+      "url": "https://projects.raspberrypi.org/en/projects/interactive-badge",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art",
+        "health"
+      ],
+      "hardwareLabels": [
+        "microbit",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:00.774Z",
+      "gitCommit": "a2b331f54491d7ed1bcca3b0accb99b5fa68944c"
+    },
+    {
+      "projectId": 1495,
+      "slug": "introduction-to-the-pico",
+      "url": "https://projects.raspberrypi.org/en/projects/introduction-to-the-pico",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 14,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:15.381Z",
+      "gitCommit": "54ab266802fc6f00d58c65dabc5384801ce17100"
+    },
+    {
+      "projectId": 436,
+      "slug": "jazzy-jumpers",
+      "url": "https://projects.raspberrypi.org/en/projects/jazzy-jumpers",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:15.689Z",
+      "gitCommit": "e10c367e20cc1d388e5502b041af9882268cbed5"
+    },
+    {
+      "projectId": 2280,
+      "slug": "jukskei",
+      "url": "https://projects.raspberrypi.org/en/projects/jukskei",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:34:42.667Z",
+      "gitCommit": "95e7518d5deeba03f8480d1ef23fbf2221e37ace"
+    },
+    {
+      "projectId": 2275,
+      "slug": "kabaddi",
+      "url": "https://projects.raspberrypi.org/en/projects/kabaddi",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:44:35.188Z",
+      "gitCommit": "32bbd197386eb0da4bb3d69e977396bc1dad9118"
+    },
+    {
+      "projectId": 2276,
+      "slug": "kit-chooser",
+      "url": "https://projects.raspberrypi.org/en/projects/kit-chooser",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:45:38.448Z",
+      "gitCommit": "29cc37bcf9abac63341def751278a7a6104ff6e7"
+    },
+    {
+      "projectId": 301,
+      "slug": "lamp-web-server-with-wordpress",
+      "url": "https://projects.raspberrypi.org/en/projects/lamp-web-server-with-wordpress",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:57.879Z",
+      "gitCommit": "09d9911b3208385e13cda998a0544e308c915cab"
+    },
+    {
+      "projectId": 85,
+      "slug": "laser-tripwire",
+      "url": "https://projects.raspberrypi.org/en/projects/laser-tripwire",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing",
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:23.820Z",
+      "gitCommit": "948f898a97d4cb5e2362dbd66dff8dc56fff4662"
+    },
+    {
+      "projectId": 1493,
+      "slug": "led-firefly",
+      "url": "https://projects.raspberrypi.org/en/projects/led-firefly",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-27T13:39:47.713Z",
+      "gitCommit": "6da770bf777684ec325e26a80be8ba92f8624190"
+    },
+    {
+      "projectId": 1394,
+      "slug": "lego-data-dash",
+      "url": "https://projects.raspberrypi.org/en/projects/lego-data-dash",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [
+        "build_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:27.273Z",
+      "gitCommit": "7ae2465e42abdec0fa9230adfbbbf5aa961bb375"
+    },
+    {
+      "projectId": 1098,
+      "slug": "lego-game-controller",
+      "url": "https://projects.raspberrypi.org/en/projects/lego-game-controller",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "build_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:36.084Z",
+      "gitCommit": "185148439647deb9f2b56b4066fe02a5b8af0361"
+    },
+    {
+      "projectId": 1107,
+      "slug": "lego-plotter",
+      "url": "https://projects.raspberrypi.org/en/projects/lego-plotter",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [
+        "build_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:47.751Z",
+      "gitCommit": "fbdd7094eee3f6b3246e9efe06b44f05619e768f"
+    },
+    {
+      "projectId": 942,
+      "slug": "lego-robot-car",
+      "url": "https://projects.raspberrypi.org/en/projects/lego-robot-car",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "build_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:17.140Z",
+      "gitCommit": "45449acc36e5d3eda6a3175ee71e541799989f21"
+    },
+    {
+      "projectId": 941,
+      "slug": "lego-robot-face",
+      "url": "https://projects.raspberrypi.org/en/projects/lego-robot-face",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "build_hat",
+        "raspberry_pi",
+        "raspberry_pi_camera_module"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:08.765Z",
+      "gitCommit": "8ef6f790bc789566d91f3385d014cc4d805226c5"
+    },
+    {
+      "projectId": 377,
+      "slug": "lineup",
+      "url": "https://projects.raspberrypi.org/en/projects/lineup",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-13T14:37:25.684Z",
+      "gitCommit": "b1c4a60cc372c4d4c37bbc80fab580b6673d1960"
+    },
+    {
+      "projectId": 2095,
+      "slug": "llm-rpi",
+      "url": "https://projects.raspberrypi.org/en/projects/llm-rpi",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 3,
+      "stepCount": 5,
+      "technologyLabels": [
+        "physical_computing",
+        "ai_and_data"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-09-02T15:46:25.084Z",
+      "gitCommit": "d676b822fe667d4f14f1b5fd211eb5e7d9047a10"
+    },
+    {
+      "projectId": 94,
+      "slug": "lost-in-space",
+      "url": "https://projects.raspberrypi.org/en/projects/lost-in-space",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:37.685Z",
+      "gitCommit": "a6772604d327a7219468c764295ec2ba6be1ae5b"
+    },
+    {
+      "projectId": 1318,
+      "slug": "mandala",
+      "url": "https://projects.raspberrypi.org/en/projects/mandala",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-22T09:36:40.590Z",
+      "gitCommit": "ae60bd7b8dfc3d684920eec4d1ba26ca71e234f4"
+    },
+    {
+      "projectId": 1800,
+      "slug": "marble-mayhem",
+      "url": "https://projects.raspberrypi.org/en/projects/marble-mayhem",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:14.785Z",
+      "gitCommit": "d858876f18b230609534185e45868afa968e5be1"
+    },
+    {
+      "projectId": 201,
+      "slug": "memory",
+      "url": "https://projects.raspberrypi.org/en/projects/memory",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:46.664Z",
+      "gitCommit": "08fd0d5d1c6fce23afb5f92812cce1eeda64d5e7"
+    },
+    {
+      "projectId": 2086,
+      "slug": "microbit-balloon-pop",
+      "url": "https://projects.raspberrypi.org/en/projects/microbit-balloon-pop",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": null,
+      "stepCount": 6,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:12.484Z",
+      "gitCommit": "0640e49061c38a1b29dc3b93bc904df38e410586"
+    },
+    {
+      "projectId": 1945,
+      "slug": "mission-space-lab-creator-guide",
+      "url": "https://projects.raspberrypi.org/en/projects/mission-space-lab-creator-guide",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 7,
+      "technologyLabels": [
+        "ai_and_data",
+        "physical_computing",
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T17:24:03.308Z",
+      "gitCommit": "0d238f0b9b1956c069f3793623784fecf3e98a9b"
+    },
+    {
+      "projectId": 1611,
+      "slug": "mood-board",
+      "url": "https://projects.raspberrypi.org/en/projects/mood-board",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:29.530Z",
+      "gitCommit": "ef00040c42ba8cf7dfddc536b85cdac0fde8ef76"
+    },
+    {
+      "projectId": 1491,
+      "slug": "mood-indicator",
+      "url": "https://projects.raspberrypi.org/en/projects/mood-indicator",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art",
+        "health"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:42.348Z",
+      "gitCommit": "a13e91e71e4b3f584757902d50a3745f9d4616ee"
+    },
+    {
+      "projectId": 1329,
+      "slug": "music-maker",
+      "url": "https://projects.raspberrypi.org/en/projects/music-maker",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:45.493Z",
+      "gitCommit": "682ba101e53592d85eddac5a67e1ca4aa1865959"
+    },
+    {
+      "projectId": 1859,
+      "slug": "music-player",
+      "url": "https://projects.raspberrypi.org/en/projects/music-player",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music",
+        "health"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T14:49:31.318Z",
+      "gitCommit": "0b538c9a9f9fb2b06d45e4be7dcc037d34c49159"
+    },
+    {
+      "projectId": 1241,
+      "slug": "nature-rover",
+      "url": "https://projects.raspberrypi.org/en/projects/nature-rover",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:40.386Z",
+      "gitCommit": "55c2d8a9c9279772211b99844908e891786b983e"
+    },
+    {
+      "projectId": 1239,
+      "slug": "next-customer-please",
+      "url": "https://projects.raspberrypi.org/en/projects/next-customer-please",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:01:13.007Z",
+      "gitCommit": "4c6658a5641c39f877d64d5c635ac04160440686"
+    },
+    {
+      "projectId": 1410,
+      "slug": "non-player-characters",
+      "url": "https://projects.raspberrypi.org/en/projects/non-player-characters",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:58.285Z",
+      "gitCommit": "2abd2a002873e556290a5d17ee5009fe702dc0af"
+    },
+    {
+      "projectId": 409,
+      "slug": "octapi-brute-force-enigma",
+      "url": "https://projects.raspberrypi.org/en/projects/octapi-brute-force-enigma",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 9,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:19.493Z",
+      "gitCommit": "10f6ccab22cdbfa08c1cb292ed24783835c45f61"
+    },
+    {
+      "projectId": 143,
+      "slug": "octapi-calculating-pi",
+      "url": "https://projects.raspberrypi.org/en/projects/octapi-calculating-pi",
+      "primaryTechnology": "python",
+      "difficultyLevel": null,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:29.629Z",
+      "gitCommit": "8a84d7e3c95cb3dd66b1eb888c4db9a63fb537d2"
+    },
+    {
+      "projectId": 99,
+      "slug": "octapi-public-key-cryptography",
+      "url": "https://projects.raspberrypi.org/en/projects/octapi-public-key-cryptography",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 10,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-26T09:45:14.424Z",
+      "gitCommit": "fa60335e99ff8dcd6043e314160ba23711448c9b"
+    },
+    {
+      "projectId": 2100,
+      "slug": "olympic-rings",
+      "url": "https://projects.raspberrypi.org/en/projects/olympic-rings",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:55:24.664Z",
+      "gitCommit": "d81bfa71e52dcfc4842fb959f02ea94431fa6036"
+    },
+    {
+      "projectId": 2292,
+      "slug": "our-beat",
+      "url": "https://projects.raspberrypi.org/en/projects/our-beat",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-12-22T10:30:17.125Z",
+      "gitCommit": "0fb08350fa01a1c127a4a73d3d1579afefb548f8"
+    },
+    {
+      "projectId": 474,
+      "slug": "pacman-terminal",
+      "url": "https://projects.raspberrypi.org/en/projects/pacman-terminal",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:10.504Z",
+      "gitCommit": "868bddc97e0329652e88ab2e4110d3ca8decccaf"
+    },
+    {
+      "projectId": 203,
+      "slug": "paint-box",
+      "url": "https://projects.raspberrypi.org/en/projects/paint-box",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:40.571Z",
+      "gitCommit": "014d3cdbb56a66ce61add8e98fa6ab761d72933e"
+    },
+    {
+      "projectId": 81,
+      "slug": "parent-detector",
+      "url": "https://projects.raspberrypi.org/en/projects/parent-detector",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi_camera_module",
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:39.032Z",
+      "gitCommit": "5eeedad8cdd8e58f8601ffb265e91429927d2ef3"
+    },
+    {
+      "projectId": 1882,
+      "slug": "party-game",
+      "url": "https://projects.raspberrypi.org/en/projects/party-game",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 3,
+      "stepCount": 5,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:54.741Z",
+      "gitCommit": "749508873fac4107a104c52409306b9d47bb01a2"
+    },
+    {
+      "projectId": 1532,
+      "slug": "party-pinata",
+      "url": "https://projects.raspberrypi.org/en/projects/party-pinata",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:25.623Z",
+      "gitCommit": "b093171493db170c312412e2cf7b7736c1acf1c5"
+    },
+    {
+      "projectId": 1492,
+      "slug": "party-popper",
+      "url": "https://projects.raspberrypi.org/en/projects/party-popper",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music",
+        "art"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:41.236Z",
+      "gitCommit": "22818e10a5d65bc0d39cf4049d03d7a85f214dba"
+    },
+    {
+      "projectId": 106,
+      "slug": "people-in-space-indicator",
+      "url": "https://projects.raspberrypi.org/en/projects/people-in-space-indicator",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "space"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:39.324Z",
+      "gitCommit": "2e17054068d7436f31a524ec8849b87d25925369"
+    },
+    {
+      "projectId": 47,
+      "slug": "physical-computing",
+      "url": "https://projects.raspberrypi.org/en/projects/physical-computing",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 15,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:44.628Z",
+      "gitCommit": "20f52519131f0e6033750a773a440da1e6e69df5"
+    },
+    {
+      "projectId": 316,
+      "slug": "physical-computing-with-scratch",
+      "url": "https://projects.raspberrypi.org/en/projects/physical-computing-with-scratch",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:36.947Z",
+      "gitCommit": "d5dae58b0f521c0d4b4977c79ffa8ecfea6c30ec"
+    },
+    {
+      "projectId": 2022,
+      "slug": "pick-your-favourite",
+      "url": "https://projects.raspberrypi.org/en/projects/pick-your-favourite",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:31.004Z",
+      "gitCommit": "34848cd00b06765394073545ff8925eaef41d7b9"
+    },
+    {
+      "projectId": 1785,
+      "slug": "pixel-art-reveal",
+      "url": "https://projects.raspberrypi.org/en/projects/pixel-art-reveal",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:06.486Z",
+      "gitCommit": "117e7d383bad1442c247a0436f545ae9c405ebcf"
+    },
+    {
+      "projectId": 632,
+      "slug": "pixel-art-unplugged",
+      "url": "https://projects.raspberrypi.org/en/projects/pixel-art-unplugged",
+      "primaryTechnology": null,
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:29.073Z",
+      "gitCommit": "1626ac52ed1a09f5572aa42d927e8bcd06ca3131"
+    },
+    {
+      "projectId": 2571,
+      "slug": "pizza-party",
+      "url": "https://projects.raspberrypi.org/en/projects/pizza-party",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 3,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-21T15:52:25.857Z",
+      "gitCommit": "8a6405d4af3fe50af666eaf0918b2fc00d5ff17f"
+    },
+    {
+      "projectId": 204,
+      "slug": "poetry-generator",
+      "url": "https://projects.raspberrypi.org/en/projects/poetry-generator",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 10,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "stories",
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:27.011Z",
+      "gitCommit": "18fd47644e15fff62daa19b6795b5f84c391975e"
+    },
+    {
+      "projectId": 319,
+      "slug": "push-button-stop-motion",
+      "url": "https://projects.raspberrypi.org/en/projects/push-button-stop-motion",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi",
+        "raspberry_pi_camera_module"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:30.263Z",
+      "gitCommit": "a89d19b7fb6d1431a1ba192e596bb2100b6fb272"
+    },
+    {
+      "projectId": 1285,
+      "slug": "puzzle-room",
+      "url": "https://projects.raspberrypi.org/en/projects/puzzle-room",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:49.347Z",
+      "gitCommit": "a7d80e063e19e49ec8f54cced4e7b50e9f36027c"
+    },
+    {
+      "projectId": 2226,
+      "slug": "python-bytes-disgusting-dishes",
+      "url": "https://projects.raspberrypi.org/en/projects/python-bytes-disgusting-dishes",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:02:18.900Z",
+      "gitCommit": "90420a336253055f840bf59c08c674e940e3526b"
+    },
+    {
+      "projectId": 2227,
+      "slug": "python-bytes-gross-groceries",
+      "url": "https://projects.raspberrypi.org/en/projects/python-bytes-gross-groceries",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:03:25.596Z",
+      "gitCommit": "6cfd404be9f5af3ba1bb5b1f2598a93b89b5de80"
+    },
+    {
+      "projectId": 2228,
+      "slug": "python-bytes-recipe-wreckers",
+      "url": "https://projects.raspberrypi.org/en/projects/python-bytes-recipe-wreckers",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:13:33.061Z",
+      "gitCommit": "ecc16493eb79c793e234c058b983cbf783eb9691"
+    },
+    {
+      "projectId": 321,
+      "slug": "python-quick-reaction-game",
+      "url": "https://projects.raspberrypi.org/en/projects/python-quick-reaction-game",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:56.514Z",
+      "gitCommit": "97cae9ac837c88c37e111d3d847aa02173966101"
+    },
+    {
+      "projectId": 322,
+      "slug": "python-web-server-with-flask",
+      "url": "https://projects.raspberrypi.org/en/projects/python-web-server-with-flask",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:14:32.745Z",
+      "gitCommit": "08203446aa2969b605e3691d998b301e44655cb0"
+    },
+    {
+      "projectId": 2229,
+      "slug": "python-wild-dot-the-bug",
+      "url": "https://projects.raspberrypi.org/en/projects/python-wild-dot-the-bug",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:15:43.630Z",
+      "gitCommit": "98b7769c69d430ffb1c33f5b378cee4e301ea156"
+    },
+    {
+      "projectId": 2231,
+      "slug": "python-wild-hop-the-frog",
+      "url": "https://projects.raspberrypi.org/en/projects/python-wild-hop-the-frog",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:16:53.644Z",
+      "gitCommit": "9774fc01341ce81480fa53e75f64d5c69883b33a"
+    },
+    {
+      "projectId": 2230,
+      "slug": "python-wild-wiggle-the-snake",
+      "url": "https://projects.raspberrypi.org/en/projects/python-wild-wiggle-the-snake",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": true,
+      "importedAt": "2026-11-18T15:17:59.009Z",
+      "gitCommit": "e3e3e3ac3cdf91c84be0b35d717e7fed420e0d27"
+    },
+    {
+      "projectId": 1425,
+      "slug": "quest-seeker",
+      "url": "https://projects.raspberrypi.org/en/projects/quest-seeker",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:58.014Z",
+      "gitCommit": "d7c91e583c31fc6241dc9d4926193b996bf2966b"
+    },
+    {
+      "projectId": 1748,
+      "slug": "rainbow-run",
+      "url": "https://projects.raspberrypi.org/en/projects/rainbow-run",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 9,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:46.252Z",
+      "gitCommit": "dfa1a437a95f1a8bb60684afb3cc6aca20b28550"
+    },
+    {
+      "projectId": 697,
+      "slug": "raspberry-pi-command",
+      "url": "https://projects.raspberrypi.org/en/projects/raspberry-pi-command",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:23.838Z",
+      "gitCommit": "46b3c93bfdc77d1e71f1f2864cac4f41ff6ad187"
+    },
+    {
+      "projectId": 2059,
+      "slug": "raspberry-pi-connect",
+      "url": "https://projects.raspberrypi.org/en/projects/raspberry-pi-connect",
+      "primaryTechnology": null,
+      "difficultyLevel": null,
+      "stepCount": 1,
+      "technologyLabels": [],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:19.240Z",
+      "gitCommit": "302af32f94e982881f973bb266a22a1bbd42d349"
+    },
+    {
+      "projectId": 239,
+      "slug": "raspberry-pi-getting-started",
+      "url": "https://projects.raspberrypi.org/en/projects/raspberry-pi-getting-started",
+      "primaryTechnology": null,
+      "difficultyLevel": null,
+      "stepCount": 8,
+      "technologyLabels": [],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:15.805Z",
+      "gitCommit": "c66d8a79f813edd87ee9626e86f5cfbffafbf3e6"
+    },
+    {
+      "projectId": 541,
+      "slug": "raspberry-pi-setting-up",
+      "url": "https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": null,
+      "stepCount": 9,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:28.407Z",
+      "gitCommit": "5df2b300c7f516e118b89988d8aac01b87baaf32"
+    },
+    {
+      "projectId": 542,
+      "slug": "raspberry-pi-using",
+      "url": "https://projects.raspberrypi.org/en/projects/raspberry-pi-using",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": null,
+      "stepCount": 12,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:29.537Z",
+      "gitCommit": "eae1dc1f439c4744727427f062b6c93a9cd19c37"
+    },
+    {
+      "projectId": 256,
+      "slug": "rate-your-mates",
+      "url": "https://projects.raspberrypi.org/en/projects/rate-your-mates",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:22.854Z",
+      "gitCommit": "9b65932e034a705e9bf6ea12fe0651079b451c8f"
+    },
+    {
+      "projectId": 257,
+      "slug": "reaction",
+      "url": "https://projects.raspberrypi.org/en/projects/reaction",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:25.900Z",
+      "gitCommit": "097e808304c5e6abb068ff04926e6b34ca492aaf"
+    },
+    {
+      "projectId": 990,
+      "slug": "relax-stretch",
+      "url": "https://projects.raspberrypi.org/en/projects/relax-stretch",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:19.344Z",
+      "gitCommit": "ac8b80a25822c24cd4838b9fecac18bf5df46bf4"
+    },
+    {
+      "projectId": 222,
+      "slug": "robo-trumps",
+      "url": "https://projects.raspberrypi.org/en/projects/robo-trumps",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-09T20:13:37.438Z",
+      "gitCommit": "54c4746165a887a69e150ff62b4cac89327637bd"
+    },
+    {
+      "projectId": 21,
+      "slug": "rock-band",
+      "url": "https://projects.raspberrypi.org/en/projects/rock-band",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:44.970Z",
+      "gitCommit": "1ea7bb36c7cf524e6f8e7dd9504921008ae409ae"
+    },
+    {
+      "projectId": 1118,
+      "slug": "rock-paper-scissors-by-hand",
+      "url": "https://projects.raspberrypi.org/en/projects/rock-paper-scissors-by-hand",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:30.051Z",
+      "gitCommit": "8ecd00ec4ccd00074ff7de94e261b7f2eb9b3024"
+    },
+    {
+      "projectId": 522,
+      "slug": "rpi-python-line-following",
+      "url": "https://projects.raspberrypi.org/en/projects/rpi-python-line-following",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:38.444Z",
+      "gitCommit": "2620becd39f58dbcf2d0263d54056dc8684da497"
+    },
+    {
+      "projectId": 1154,
+      "slug": "rpi-stress-buster-with-scratch",
+      "url": "https://projects.raspberrypi.org/en/projects/rpi-stress-buster-with-scratch",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games",
+        "music",
+        "art",
+        "health"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:23.304Z",
+      "gitCommit": "0dd612dcd682b2737dbb1fc54cf93c1da2e40c9b"
+    },
+    {
+      "projectId": 1189,
+      "slug": "rpi-wire-loop-game-scratch",
+      "url": "https://projects.raspberrypi.org/en/projects/rpi-wire-loop-game-scratch",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:48.355Z",
+      "gitCommit": "647fc892c4e11df43854bd1522970ab1ff87e63e"
+    },
+    {
+      "projectId": 325,
+      "slug": "santa-detector",
+      "url": "https://projects.raspberrypi.org/en/projects/santa-detector",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:37.153Z",
+      "gitCommit": "c324bb2d72f74bd50ffd57afffa81dca625b657d"
+    },
+    {
+      "projectId": 1046,
+      "slug": "save-the-shark",
+      "url": "https://projects.raspberrypi.org/en/projects/save-the-shark",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-21T15:41:52.902Z",
+      "gitCommit": "c4f6b7018003b70089999d835835844009a24d60"
+    },
+    {
+      "projectId": 326,
+      "slug": "scary-spot-the-difference",
+      "url": "https://projects.raspberrypi.org/en/projects/scary-spot-the-difference",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:39.930Z",
+      "gitCommit": "37517147046e209b66126fbac4b1cbb49db3da1b"
+    },
+    {
+      "projectId": 375,
+      "slug": "scary-spot-the-difference-scratch",
+      "url": "https://projects.raspberrypi.org/en/projects/scary-spot-the-difference-scratch",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:21.346Z",
+      "gitCommit": "2292b7e2eed114cadb6db9f922c15ecc12785abb"
+    },
+    {
+      "projectId": 1193,
+      "slug": "scratch-3d-science",
+      "url": "https://projects.raspberrypi.org/en/projects/scratch-3d-science",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "art",
+        "space",
+        "science"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:48.416Z",
+      "gitCommit": "c71505638df05522a9ed4b05b0a5119683a40aea"
+    },
+    {
+      "projectId": 473,
+      "slug": "scratch-cat-goes-skiing",
+      "url": "https://projects.raspberrypi.org/en/projects/scratch-cat-goes-skiing",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:04.456Z",
+      "gitCommit": "c2115502b6d41808534959fce5af455f74428de9"
+    },
+    {
+      "projectId": 1190,
+      "slug": "scratch-led-game",
+      "url": "https://projects.raspberrypi.org/en/projects/scratch-led-game",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-12-17T09:10:09.490Z",
+      "gitCommit": "82b002ee7bba51880df8dda565bade21447dd2de"
+    },
+    {
+      "projectId": 1222,
+      "slug": "scratchpc-interactive-book",
+      "url": "https://projects.raspberrypi.org/en/projects/scratchpc-interactive-book",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music",
+        "stories",
+        "art",
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:50.713Z",
+      "gitCommit": "2fe04ce5577249a1cb04290ddbc717d995ad59e2"
+    },
+    {
+      "projectId": 1220,
+      "slug": "scratchpc-musical-instrument",
+      "url": "https://projects.raspberrypi.org/en/projects/scratchpc-musical-instrument",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 5,
+      "technologyLabels": [
+        "scratch",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music",
+        "art"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:32.509Z",
+      "gitCommit": "d8b162392b564105cae58a47bede974fe716e23f"
+    },
+    {
+      "projectId": 1612,
+      "slug": "sell-me-something",
+      "url": "https://projects.raspberrypi.org/en/projects/sell-me-something",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:33.145Z",
+      "gitCommit": "459f0db7f4d8d2d82bda38221a7a0674e1704e6f"
+    },
+    {
+      "projectId": 331,
+      "slug": "sense-hat-data-logger",
+      "url": "https://projects.raspberrypi.org/en/projects/sense-hat-data-logger",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [
+        "sense_hat",
+        "raspberry_pi"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:06.917Z",
+      "gitCommit": "9b16d4a8ac17c7bf1d282509f0434ff5ec6e4840"
+    },
+    {
+      "projectId": 545,
+      "slug": "sensehat-scratch-mp3-player",
+      "url": "https://projects.raspberrypi.org/en/projects/sensehat-scratch-mp3-player",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "physical_computing",
+        "scratch"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "sense_hat"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-26T09:45:16.653Z",
+      "gitCommit": "c45001bf250a31ecfffe044d5d7447c315a07115"
+    },
+    {
+      "projectId": 1494,
+      "slug": "sensory-gadget",
+      "url": "https://projects.raspberrypi.org/en/projects/sensory-gadget",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "health",
+        "science",
+        "communication"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:35.233Z",
+      "gitCommit": "ac08a56bc6081258153841d62e5f4f6aa90b41ef"
+    },
+    {
+      "projectId": 989,
+      "slug": "serene-scene",
+      "url": "https://projects.raspberrypi.org/en/projects/serene-scene",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:09.798Z",
+      "gitCommit": "bf1a1fb9e17984153165b063c8d4c9c47c162a84"
+    },
+    {
+      "projectId": 337,
+      "slug": "shakespearean-insult-generator",
+      "url": "https://projects.raspberrypi.org/en/projects/shakespearean-insult-generator",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [
+        "communication",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:08.484Z",
+      "gitCommit": "fb150b0c42284e998a1a1a38970cea2cc30853f3"
+    },
+    {
+      "projectId": 2043,
+      "slug": "share-your-world",
+      "url": "https://projects.raspberrypi.org/en/projects/share-your-world",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:22.097Z",
+      "gitCommit": "2733017c0205b84698b315fccbf9950f783f50fc"
+    },
+    {
+      "projectId": 739,
+      "slug": "shauns-space-mission",
+      "url": "https://projects.raspberrypi.org/en/projects/shauns-space-mission",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:43.780Z",
+      "gitCommit": "98eefe0db57f42b7b9871c69bd8e2d2be2f04972"
+    },
+    {
+      "projectId": 2178,
+      "slug": "shoe-charm",
+      "url": "https://projects.raspberrypi.org/en/projects/shoe-charm",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "art"
+      ],
+      "hardwareLabels": [
+        "3d_printer"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:39.707Z",
+      "gitCommit": "8739567fd056a1f7f7604748be7a46273c15298b"
+    },
+    {
+      "projectId": 1191,
+      "slug": "silly-eyes",
+      "url": "https://projects.raspberrypi.org/en/projects/silly-eyes",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:17.543Z",
+      "gitCommit": "2938546aacb4c9b39b5ef6b1d3dc98137c8a1943"
+    },
+    {
+      "projectId": 1858,
+      "slug": "silly-reminder",
+      "url": "https://projects.raspberrypi.org/en/projects/silly-reminder",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 1,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:12.578Z",
+      "gitCommit": "4075bf178f4d33fa8ec97c9c013351399739ee10"
+    },
+    {
+      "projectId": 1868,
+      "slug": "sleep-tracker",
+      "url": "https://projects.raspberrypi.org/en/projects/sleep-tracker",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "health"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:59.578Z",
+      "gitCommit": "4e83c697e0cbfc345d330699869403cb28b76836"
+    },
+    {
+      "projectId": 703,
+      "slug": "smart-assistant",
+      "url": "https://projects.raspberrypi.org/en/projects/smart-assistant",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "ai_and_data",
+        "scratch"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:28:25.788Z",
+      "gitCommit": "d69c5b7c0147f23ca92bb717f6e01a6840f048b6"
+    },
+    {
+      "projectId": 205,
+      "slug": "snowball-fight",
+      "url": "https://projects.raspberrypi.org/en/projects/snowball-fight",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:08.859Z",
+      "gitCommit": "aa3363d3fa3b818976f0515e444d1368fe9d9792"
+    },
+    {
+      "projectId": 2414,
+      "slug": "sock-puppet",
+      "url": "https://projects.raspberrypi.org/en/projects/sock-puppet",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:28:42.801Z",
+      "gitCommit": "d3010881cda19bf40758289e1d1b52a1b99020ab"
+    },
+    {
+      "projectId": 1490,
+      "slug": "sound-machine",
+      "url": "https://projects.raspberrypi.org/en/projects/sound-machine",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:44.423Z",
+      "gitCommit": "4db81da3494baef7adb90356a9d55fe75e039f7e"
+    },
+    {
+      "projectId": 1867,
+      "slug": "sound-meter",
+      "url": "https://projects.raspberrypi.org/en/projects/sound-meter",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "physical_computing",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "games",
+        "music"
+      ],
+      "hardwareLabels": [
+        "microbit"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:30:50.595Z",
+      "gitCommit": "0511895afeb57d85175bde3d968c6c28ee50812e"
+    },
+    {
+      "projectId": 1155,
+      "slug": "space-talk",
+      "url": "https://projects.raspberrypi.org/en/projects/space-talk",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 9,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "communication",
+        "space"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:38:23.898Z",
+      "gitCommit": "1d5337074244fda237081dc944ff003721f879c2"
+    },
+    {
+      "projectId": 207,
+      "slug": "sprint",
+      "url": "https://projects.raspberrypi.org/en/projects/sprint",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:14.728Z",
+      "gitCommit": "490e5b94682873d74d71ac1b6cf8901c8bbd190f"
+    },
+    {
+      "projectId": 1409,
+      "slug": "star-collector",
+      "url": "https://projects.raspberrypi.org/en/projects/star-collector",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:24.092Z",
+      "gitCommit": "2c7cdfa06f1965ed0ef6751d47938d257bf1dfad"
+    },
+    {
+      "projectId": 988,
+      "slug": "stress-ball",
+      "url": "https://projects.raspberrypi.org/en/projects/stress-ball",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "health"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:08.156Z",
+      "gitCommit": "adebff94a6ff63867d8fc061e47d6f8c92086296"
+    },
+    {
+      "projectId": 2380,
+      "slug": "sunset",
+      "url": "https://projects.raspberrypi.org/en/projects/sunset",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "art",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T15:31:53.702Z",
+      "gitCommit": "74e496d0ee958476de8470ebec951210a021aa27"
+    },
+    {
+      "projectId": 1195,
+      "slug": "surprise-animation",
+      "url": "https://projects.raspberrypi.org/en/projects/surprise-animation",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:34.498Z",
+      "gitCommit": "8061bb02d48f058e3c8f8a1dee6f258fabfb1a0d"
+    },
+    {
+      "projectId": 1321,
+      "slug": "swarms-schools-flocks",
+      "url": "https://projects.raspberrypi.org/en/projects/swarms-schools-flocks",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:35.929Z",
+      "gitCommit": "c2df8beea5be62f3bd13f67aeef5209e19f1633b"
+    },
+    {
+      "projectId": 180,
+      "slug": "synchronised-swimming",
+      "url": "https://projects.raspberrypi.org/en/projects/synchronised-swimming",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "sports"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:36.229Z",
+      "gitCommit": "61f9fe9996eac1493d16502ad546b301b930f896"
+    },
+    {
+      "projectId": 342,
+      "slug": "talk-like-a-pirate",
+      "url": "https://projects.raspberrypi.org/en/projects/talk-like-a-pirate",
+      "primaryTechnology": "web_development",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "web_development"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:08.782Z",
+      "gitCommit": "959bc9d5b26769973724fb2f5fbef64b41d8915d"
+    },
+    {
+      "projectId": 1116,
+      "slug": "teach-a-computer-to-read",
+      "url": "https://projects.raspberrypi.org/en/projects/teach-a-computer-to-read",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:02:35.089Z",
+      "gitCommit": "5f38c8391b6fee23bb832d8b220c6edd0e889b90"
+    },
+    {
+      "projectId": 2067,
+      "slug": "teach-a-machine",
+      "url": "https://projects.raspberrypi.org/en/projects/teach-a-machine",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 4,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T16:00:06.421Z",
+      "gitCommit": "c97260511c640daca862df5a093709ad5c663afd"
+    },
+    {
+      "projectId": 1114,
+      "slug": "testing-your-computers-vision",
+      "url": "https://projects.raspberrypi.org/en/projects/testing-your-computers-vision",
+      "primaryTechnology": "python",
+      "difficultyLevel": 3,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python",
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:36.035Z",
+      "gitCommit": "c0322791bf56952bcabef61bc3bebc850019aca4"
+    },
+    {
+      "projectId": 1275,
+      "slug": "this-sprite-needs-you",
+      "url": "https://projects.raspberrypi.org/en/projects/this-sprite-needs-you",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games",
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:41.766Z",
+      "gitCommit": "a4c5066c4b37fc60d062f32284515c40abcdb945"
+    },
+    {
+      "projectId": 2422,
+      "slug": "time-to-make",
+      "url": "https://projects.raspberrypi.org/en/projects/time-to-make",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 10,
+      "technologyLabels": [
+        "physical_computing",
+        "python"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T16:00:44.058Z",
+      "gitCommit": "45c05b6f89093467253f4b0fd4b91ef35d76ca08"
+    },
+    {
+      "projectId": 2420,
+      "slug": "touch-free-tap",
+      "url": "https://projects.raspberrypi.org/en/projects/touch-free-tap",
+      "primaryTechnology": "physical_computing",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "health",
+        "science"
+      ],
+      "hardwareLabels": [
+        "electronic_components",
+        "raspberry_pi_pico"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-11-18T16:02:41.632Z",
+      "gitCommit": "6a440d1b5dc4b5b8e682d5b1761505570158a06e"
+    },
+    {
+      "projectId": 1786,
+      "slug": "track-designer",
+      "url": "https://projects.raspberrypi.org/en/projects/track-designer",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 3,
+      "stepCount": 8,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:19.092Z",
+      "gitCommit": "ba852212d7d05622af8bc6c07e5ac88526084552"
+    },
+    {
+      "projectId": 1054,
+      "slug": "tree-life-simulator",
+      "url": "https://projects.raspberrypi.org/en/projects/tree-life-simulator",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 8,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:18.681Z",
+      "gitCommit": "c409e218a75c0814198b32ecf7aa32f2fec7d8c7"
+    },
+    {
+      "projectId": 1052,
+      "slug": "turtle-tracker",
+      "url": "https://projects.raspberrypi.org/en/projects/turtle-tracker",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature",
+        "science"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:59.836Z",
+      "gitCommit": "dc10c8817322eebeac86620b8f900c6f8f7ccdfb"
+    },
+    {
+      "projectId": 350,
+      "slug": "ultrasonic-theremin",
+      "url": "https://projects.raspberrypi.org/en/projects/ultrasonic-theremin",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "music"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-10-19T12:04:20.474Z",
+      "gitCommit": "43d7ed65bac3f2471099b3742296b8b46d89c99c"
+    },
+    {
+      "projectId": 1428,
+      "slug": "unity-guide",
+      "url": "https://projects.raspberrypi.org/en/projects/unity-guide",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 1,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:59:21.945Z",
+      "gitCommit": "739444558cb89b8e9ae12f14661d886f9770b39a"
+    },
+    {
+      "projectId": 211,
+      "slug": "username-generator",
+      "url": "https://projects.raspberrypi.org/en/projects/username-generator",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "communication"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:36.923Z",
+      "gitCommit": "9162a8f6f67f95ce92f64c4f436e4ead03281cba"
+    },
+    {
+      "projectId": 503,
+      "slug": "using-pip-on-raspberry-pi",
+      "url": "https://projects.raspberrypi.org/en/projects/using-pip-on-raspberry-pi",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:55.140Z",
+      "gitCommit": "34ccf5be0271c9aea85c373565189b0deb8afde6"
+    },
+    {
+      "projectId": 352,
+      "slug": "using-pip-on-windows",
+      "url": "https://projects.raspberrypi.org/en/projects/using-pip-on-windows",
+      "primaryTechnology": "python",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "python"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:46.916Z",
+      "gitCommit": "066944ae7c3b594f1e197978bbed33ff60ebe0a7"
+    },
+    {
+      "projectId": 2577,
+      "slug": "watermelon-drop",
+      "url": "https://projects.raspberrypi.org/en/projects/watermelon-drop",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 2,
+      "stepCount": 11,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-12-01T11:44:10.702Z",
+      "gitCommit": "a55e60b717e93000dec741738ddaacab004a0045"
+    },
+    {
+      "projectId": 1330,
+      "slug": "welcome-to-my-world",
+      "url": "https://projects.raspberrypi.org/en/projects/welcome-to-my-world",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 3,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-09-03T17:03:38.024Z",
+      "gitCommit": "4b9b4b62d72075d6bdc1582c841467caad995e85"
+    },
+    {
+      "projectId": 46,
+      "slug": "whoopi-cushion",
+      "url": "https://projects.raspberrypi.org/en/projects/whoopi-cushion",
+      "primaryTechnology": "python",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "python",
+        "physical_computing"
+      ],
+      "interestLabels": [
+        "games"
+      ],
+      "hardwareLabels": [
+        "raspberry_pi",
+        "electronic_components"
+      ],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:00:45.415Z",
+      "gitCommit": "34d3fc4bb87c2aab21fe4b3f9735e6ba6ced0d43"
+    },
+    {
+      "projectId": 1413,
+      "slug": "world-builder",
+      "url": "https://projects.raspberrypi.org/en/projects/world-builder",
+      "primaryTechnology": "3d_and_cad",
+      "difficultyLevel": 2,
+      "stepCount": 7,
+      "technologyLabels": [
+        "3d_and_cad"
+      ],
+      "interestLabels": [
+        "games",
+        "art"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:02.642Z",
+      "gitCommit": "422ec6011fe5e416125640eb5c93f3e3311fcf3a"
+    },
+    {
+      "projectId": 2054,
+      "slug": "world-environment-day",
+      "url": "https://projects.raspberrypi.org/en/projects/world-environment-day",
+      "primaryTechnology": "scratch",
+      "difficultyLevel": 1,
+      "stepCount": 6,
+      "technologyLabels": [
+        "scratch"
+      ],
+      "interestLabels": [
+        "nature"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T09:58:54.063Z",
+      "gitCommit": "784336a1811eeae01b07741a6ddcef48408a8fc0"
+    },
+    {
+      "projectId": 2289,
+      "slug": "your-codeclub-story",
+      "url": "https://projects.raspberrypi.org/en/projects/your-codeclub-story",
+      "primaryTechnology": "ai_and_data",
+      "difficultyLevel": 1,
+      "stepCount": 5,
+      "technologyLabels": [
+        "ai_and_data"
+      ],
+      "interestLabels": [
+        "communication",
+        "stories"
+      ],
+      "hardwareLabels": [],
+      "directToEditor": false,
+      "importedAt": "2026-07-07T10:01:04.735Z",
+      "gitCommit": "4e44283684a788e337767f73923af7d6b676de43"
+    }
+  ]
+}
