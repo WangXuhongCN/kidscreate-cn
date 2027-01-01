@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="社区低碳出行参考版：修改虚构点数规则、次数和图表。">
+  <title>星光社区出行点数实验室</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="travel.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">参考版 · 一套新的练习规则</p>
+      <h1>星光社区出行点数实验室</h1>
+      <p class="intro">我重新设定了公交车和小汽车的点数，也换了一周虚构次数。你能从表格里验算每一根柱子吗？</p>
+      <p class="notice">这些点数仍然只是练习规则，不是真实碳排放数据。参考版不是唯一正确答案。</p>
+    </header>
+
+    <section class="summary-grid" aria-label="出行统计摘要">
+      <article class="summary-card"><span>虚构行程总数</span><strong id="total-trips">等待计算</strong></article>
+      <article class="summary-card"><span>出行点数合计</span><strong id="total-points">等待计算</strong></article>
+      <article class="summary-card"><span>零点出行次数</span><strong id="zero-trips">等待计算</strong></article>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">参考版图表</p><h2 id="chart-title">先读小计，再比较柱子</h2></div>
+        <span id="goal-label" class="goal-label"></span>
+      </div>
+      <div id="travel-chart" class="chart" aria-live="polite"></div>
+      <p id="travel-tip" class="tip" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="rules-title">
+      <p class="eyebrow">计算过程</p>
+      <h2 id="rules-title">每一次修改都要能验算</h2>
+      <div class="table-wrap">
+        <table id="travel-table">
+          <caption>参考版的虚构一周练习卡</caption>
+          <thead><tr><th scope="col">出行方式</th><th scope="col">虚构次数</th><th scope="col">每次点数</th><th scope="col">点数小计</th></tr></thead>
+          <tbody id="travel-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty-message" hidden>还没有行程。请在 travel.js 的 weeklyTrips 中添加虚构练习记录。</p>
+    </section>
+
+    <aside class="science-note">
+      <h2>规则变了，结论也会变</h2>
+      <p>点数是作者自己定的，所以不同规则之间不能当作真实排放来比较。这里只练习检查计算过程，不收集真实位置或行程。</p>
+    </aside>
+    <noscript>请启用浏览器 JavaScript，才能运行计算和图表。</noscript>
+  </main>
+</body>
+</html>

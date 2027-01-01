@@ -44,5 +44,73 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5n-water-observatory-course",
+    "kind": "original",
+    "title": "家庭用水观察站（课程文字、学习设计与虚构数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；家庭名称和用水数字全部为虚构练习内容",
+    "assets": [
+      "src/content/projects/water-observatory.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5n-water-observatory-code",
+    "kind": "original",
+    "title": "家庭用水观察站（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或数据服务",
+    "assets": [
+      "public/projects/water-observatory/starter/index.html",
+      "public/projects/water-observatory/starter/style.css",
+      "public/projects/water-observatory/starter/water.js",
+      "public/projects/water-observatory/solution/index.html",
+      "public/projects/water-observatory/solution/style.css",
+      "public/projects/water-observatory/solution/water.js",
+      "public/projects/water-observatory/downloads/water-observatory-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5n-low-carbon-travel-course",
+    "kind": "original",
+    "title": "社区低碳出行（课程文字、学习设计、虚构规则与数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；社区名称、点数规则和出行次数全部为虚构练习内容",
+    "assets": [
+      "src/content/projects/low-carbon-travel.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5n-low-carbon-travel-code",
+    "kind": "original",
+    "title": "社区低碳出行（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、代码库或数据服务",
+    "assets": [
+      "public/projects/low-carbon-travel/starter/index.html",
+      "public/projects/low-carbon-travel/starter/style.css",
+      "public/projects/low-carbon-travel/starter/travel.js",
+      "public/projects/low-carbon-travel/solution/index.html",
+      "public/projects/low-carbon-travel/solution/style.css",
+      "public/projects/low-carbon-travel/solution/travel.js",
+      "public/projects/low-carbon-travel/downloads/low-carbon-travel-starter.zip"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
