@@ -26,6 +26,7 @@
 - 静态作品分别位于 `public/projects/rhyme-lab/` 和 `public/projects/word-chain/`，每个版本包含 `index.html`、`style.css` 与一个 JavaScript 文件。
 - 原创课程文字采用 CC BY-SA 4.0，原创代码、韵脚数据和词表编排采用 Apache-2.0，登记见 `content/sources.json`。
 - 本章专属结构、语法、交互规则与边界检查位于 `scripts/check-language-projects.test.mjs`，运行 `node --test scripts/check-language-projects.test.mjs`。
+- `scripts/verify-language-browser.mjs` 自动启动无头 Chrome，以 `file://` 检查四个版本；运行 `node scripts/verify-language-browser.mjs`，可通过 `CHROME_BIN` 指定浏览器。脚本覆盖课程修改后的“打开→开门→门铃”、默认目标提前终止、其他规则边界、390px 布局与外部请求，并在 `/tmp` 保存四张证据截图。
 - 全站内容模式与构建仍使用 `npm run validate`，本章不修改全站索引、共享运行器或其他章节。
 
 ## 人工验收要点
@@ -33,3 +34,4 @@
 1. 两个版本分别直接打开，不经过本地服务器也应可运行；开发者工具网络面板不应出现外部资源请求。
 2. 押韵实验室：每组连续组装会变化；正确末字与句尾多标点通过，空、短、长和错误末字均有明确反馈。
 3. 词语接龙：有效词加分换队，无效词保持状态；目标达成后停用输入，重新开始复位，无词可接不误判有候选的状态。
+4. 课程操作顺序：起始版默认 3 分时会在“打开”后以 3:2 结束；按课程先改为 4 分并新增词后，“打开”时不结束，“开门”后为 3:3，“门铃”被接受后才以 4:3 结束。

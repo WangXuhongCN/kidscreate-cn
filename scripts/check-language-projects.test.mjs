@@ -283,6 +283,66 @@ test("词语接龙在目标分数停止，重新开始完整复位", async () =>
   }
 });
 
+test("默认 3 分目标在打开后终止并拒绝开门和门铃", async () => {
+  const project = projects[1];
+  const starter = await readProject("word-chain", "starter", "chain.js");
+  const script = starter.replace(
+    '    "饭盒", "盒子", "生活", "活动", "动物",\n',
+    '    "饭盒", "盒子", "生活", "活动", "动物", "门铃", "铃声", "声音", "音乐",\n',
+  );
+  assert.notEqual(script, starter, "测试必须加入步骤 3 的四个词");
+  const chain = runScript(script, project.ids);
+
+  for (const word of ["空气", "气球", "球拍", "拍打", "打开"]) chain.submitWord(word);
+  assert.equal(chain.evaluate("currentWord"), "打开");
+  assert.equal(chain.evaluate("scores.join(',')"), "3,2");
+  assert.equal(chain.evaluate("finished"), true);
+  assert.equal(chain.elements.get("word-input").disabled, true);
+
+  for (const word of ["开门", "门铃"]) {
+    chain.submitWord(word);
+    assert.match(chain.elements.get("message").textContent, /已经结束/);
+    assert.equal(chain.evaluate("currentWord"), "打开");
+    assert.equal(chain.evaluate("scores.join(',')"), "3,2");
+  }
+});
+
+test("课程先改成 4 分后可完整验证打开到开门再到门铃", async () => {
+  const project = projects[1];
+  const content = await readFile("src/content/projects/word-chain.mdx", "utf8");
+  const goalStep = content.indexOf("### 步骤 2：改变目标分数");
+  const wordsStep = content.indexOf("### 步骤 3：给词表增加一条新支路");
+  assert.ok(goalStep >= 0 && wordsStep > goalStep, "课程必须先提高目标，再执行新增词路线");
+  assert.match(content, /提交“打开”后比分是 3:2，本轮还没有结束/);
+
+  const starter = await readProject("word-chain", "starter", "chain.js");
+  const script = starter
+    .replace("goal: 3,", "goal: 4,")
+    .replace(
+      '    "饭盒", "盒子", "生活", "活动", "动物",\n',
+      '    "饭盒", "盒子", "生活", "活动", "动物", "门铃", "铃声", "声音", "音乐",\n',
+    );
+  assert.match(script, /goal: 4,/);
+  assert.match(script, /"动物", "门铃", "铃声", "声音", "音乐"/);
+  const chain = runScript(script, project.ids);
+
+  for (const word of ["空气", "气球", "球拍", "拍打", "打开"]) chain.submitWord(word);
+  assert.equal(chain.evaluate("currentWord"), "打开");
+  assert.equal(chain.evaluate("scores.join(',')"), "3,2");
+  assert.equal(chain.evaluate("finished"), false);
+
+  chain.submitWord("开门");
+  assert.equal(chain.evaluate("currentWord"), "开门");
+  assert.equal(chain.evaluate("scores.join(',')"), "3,3");
+  assert.equal(chain.evaluate("finished"), false);
+
+  chain.submitWord("门铃");
+  assert.equal(chain.evaluate("currentWord"), "门铃");
+  assert.equal(chain.evaluate("scores.join(',')"), "4,3");
+  assert.equal(chain.evaluate("finished"), true);
+  assert.equal(chain.elements.get("submit-word").disabled, true);
+});
+
 test("无词可接同时检查首尾和已用状态，参考版新增词可实际使用", async () => {
   for (const variant of variants) {
     const project = projects[1];
