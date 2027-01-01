@@ -159,7 +159,7 @@ export function initializeWorkbench(root: HTMLElement): void {
     ) return;
 
     runtimeFailed = true;
-    runStatus.textContent = "作品遇到了代码问题。请检查 JS 的括号和引号是否配对，再运行一次。";
+    runStatus.textContent = "作品遇到了代码问题。请检查 HTML 或 JS 的括号和引号是否配对，再运行一次。";
     runStatus.dataset.state = "error";
   });
 

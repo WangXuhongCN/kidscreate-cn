@@ -76,7 +76,7 @@ const previewPlaceholder = `<!doctype html><html lang="zh-CN"><head><meta charse
   <details class="privacy-note">
     <summary>作品保存在哪里？</summary>
     <p>代码和所选步骤只自动保存在当前浏览器的 localStorage 中，不会上传，也没有账号或云同步。清除本地进度会删除这份记录；下载可保存一份独立 HTML 文件。</p>
-    <p>预览使用没有同源权限的 sandboxed iframe，并通过内容安全策略禁止网络连接。预览代码不能读取宿主页面的内容或本地存储。</p>
+    <p>预览使用双层、没有同源权限的 sandboxed iframe：内层限制资源与连接，外层阻止导航请求。预览代码不能读取宿主页面的内容或本地存储。</p>
   </details>
   <noscript><p class="noscript-note">需要启用浏览器 JavaScript 才能编辑和运行作品；你仍可阅读上面的示例步骤。</p></noscript>
 </section>

@@ -8,20 +8,44 @@ const documents = {
   js: "document.querySelector('p').textContent = '你好';",
 };
 
-test("预览包含禁止网络连接的 CSP 和错误回报器", () => {
+function innerPreviewDocument(output: string): string {
+  const source = output.match(/<iframe[^>]+srcdoc="([^"]+)"[^>]*>/)?.[1];
+  assert.ok(source, "外层守卫应包含内层 srcdoc");
+  return source
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+}
+
+test("预览包含外层导航守卫、内层 CSP 和错误回报转发", () => {
   const output = buildPreviewDocument(documents, "run-1");
+  const inner = innerPreviewDocument(output);
+  assert.match(output, /child-src 'none'/);
+  assert.match(output, /frame-src 'none'/);
+  assert.match(output, /sandbox="allow-scripts"/);
+  assert.ok(output.indexOf("kidscreate-preview") < output.indexOf("<iframe"));
   assert.match(output, /default-src 'none'/);
   assert.match(output, /connect-src 'none'/);
-  assert.match(output, /form-action 'none'/);
-  assert.match(output, /kidscreate-preview/);
-  assert.match(output, /run-1/);
+  assert.match(inner, /form-action 'none'/);
+  assert.match(inner, /kidscreate-preview/);
+  assert.match(inner, /run-1/);
+});
+
+test("错误回报器先于任何用户 HTML 脚本安装", () => {
+  const earlyHtml = '<script>throw new Error("early")</script><p>错误测试</p>';
+  const inner = innerPreviewDocument(buildPreviewDocument(
+    { ...documents, html: earlyHtml, js: "" },
+    "run-early",
+  ));
+  assert.ok(inner.indexOf("kidscreate-preview") < inner.indexOf(earlyHtml));
 });
 
 test("脚本和样式中的结束标签不会提前截断作品文档", () => {
-  const output = buildPreviewDocument(
+  const output = innerPreviewDocument(buildPreviewDocument(
     { html: "", css: "/* </style> */", js: "const text = '</script>';" },
     "run-2",
-  );
+  ));
   assert.doesNotMatch(output, /const text = '<\/script>'/);
   assert.match(output, /const text = '<\\\/script>'/);
   assert.match(output, /<\\\/style/);

@@ -16,6 +16,7 @@
     "check:logic": "tsc --noEmit -p tsconfig.logic.json",
     "check:styles": "node scripts/check-focus-contrast.mjs",
     "test:unit": "rm -rf .test-dist && tsc -p tsconfig.tests.json && node --test .test-dist/tests/*.test.js",
+    "test:browser": "npm run build && node tests/browser/preview-regressions.mjs",
     "validate": "npm run check && npm run check:styles && npm run test:unit && npm run build && npm run check:build"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@types/node": "^24.19.5",
+    "playwright": "^1.66.1",
     "typescript": "5.9.3"
   },
   "overrides": {

@@ -36,11 +36,18 @@ PR2 在 PR0 静态站点上验证最小互动闭环：选择短示例步骤、�
 
 ## 预览安全边界
 
-- 宿主页面把完整作品文档写入 `iframe.srcdoc`，iframe 只带 `sandbox="allow-scripts"`，不带 `allow-same-origin`、弹窗、表单或下载权限。
-- 预览文档的 CSP 使用 `default-src 'none'` 与 `connect-src 'none'`，只允许内联脚本、样式及 data/blob 媒体；外部请求不是运行作品的前提。
-- 预览不注入任何凭据。错误回报器只发送无代码内容的固定错误信号，宿主同时校验消息来源窗口和每次运行的独立编号。
+- 宿主页面使用双层 srcdoc iframe，两层都只带 `sandbox="allow-scripts"`，不带 `allow-same-origin`、弹窗、表单或下载权限。
+- 内层作品文档的 CSP 使用 `default-src 'none'` 与 `connect-src 'none'`，只允许内联脚本、样式及 data/blob 媒体。
+- 外层不含用户代码，并以 `child-src 'none'`、`frame-src 'none'` 限制所有嵌套浏览上下文导航。这样链接、`location.href` 等 iframe 自导航在请求发出前被拦截；仅在内层设置 `default-src` 或 `connect-src` 不具备这个边界。
+- 预览不注入任何凭据。内层错误回报器先于任何用户 HTML 安装，只发送无代码内容的固定错误信号；外层先安装来源和编号校验，再转发给宿主。宿主校验外层窗口和每次运行的独立编号。
 - 通用运行错误提示引导孩子检查 JS，不声称由 AI 诊断。浏览器对无效 HTML/CSS 的静默容错不属于完整校验器。
-- 下载得到用户自己的独立 HTML 文件；它不再处于页面内的 iframe 中，打开时仍保留禁止网络连接的 CSP。
+- 下载得到用户自己的独立 HTML 文件；它不经过预览外层导航守卫。文件保留限制子资源与 fetch 等连接的 CSP，但不能依靠该 CSP 阻止页面导航。
+
+## 浏览器回归边界
+
+`tests/browser/preview-regressions.mjs` 通过 Playwright 启动真实 Chromium/Chrome，断言正常作品交互、链接/父页面/JS 自导航没有目标网络请求，以及 HTML 早期异常不会显示成功。Chrome 中被 CSP 拦截的内层导航可能进入浏览器错误页；安全断言是请求未发出且未到达目标，不承诺保留被拦截前的预览内容。
+
+目前只验证 Chromium/Chrome。Firefox 和 Safari 对 srcdoc、继承 CSP、sandbox 与错误事件的行为尚未验证，不把 Chromium 结果外推到这些浏览器。
 
 ## 与 PR1 内容集成
 
