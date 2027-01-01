@@ -43,5 +43,67 @@
       "public/projects/forest-letter/solution/story.js"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5d-geometry-garden-course",
+    "kind": "original",
+    "title": "Python 海龟艺术：几何花园（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/geometry-garden.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5d-geometry-garden-code",
+    "kind": "original",
+    "title": "Python 海龟艺术：几何花园（起始代码、参考代码与运行说明页）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；调用 Python 标准库 turtle，未复制其源码；未使用外部图片、字体或音频",
+    "assets": [
+      "public/projects/geometry-garden/starter/garden.py",
+      "public/projects/geometry-garden/starter/index.html",
+      "public/projects/geometry-garden/solution/garden.py",
+      "public/projects/geometry-garden/solution/index.html"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5d-night-constellations-course",
+    "kind": "original",
+    "title": "Python 海龟艺术：夜空星座（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；星座为原创练习，不对应真实天文星图",
+    "assets": [
+      "src/content/projects/night-constellations.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5d-night-constellations-code",
+    "kind": "original",
+    "title": "Python 海龟艺术：夜空星座（起始代码、参考代码与运行说明页）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；调用 Python 标准库 turtle 与 random，未复制其源码；未使用外部图片、字体、音频或星图",
+    "assets": [
+      "public/projects/night-constellations/starter/stars.py",
+      "public/projects/night-constellations/starter/index.html",
+      "public/projects/night-constellations/solution/stars.py",
+      "public/projects/night-constellations/solution/index.html"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
