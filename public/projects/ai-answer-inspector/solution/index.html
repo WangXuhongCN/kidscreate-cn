@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 答案质检员 · 参考版</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="quality.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">本地测试实验室 · 参考版</p>
+        <h1>AI 答案质检员</h1>
+        <p>这一版覆盖全部六条虚构回答，补充了不确定提示词，并保留无证据时的默认判断。</p>
+        <p class="fiction-note">星球、生物、回答和证据卡全部为虚构。本作品不调用 AI，不联网，也没有输入框。</p>
+      </header>
+
+      <section class="lab-panel" aria-labelledby="lab-title">
+        <p class="section-number">01 · 运行测试</p>
+        <h2 id="lab-title">不是看回答像不像，而是检查证据</h2>
+        <p>参考测试不是唯一答案。你可以新增虚构回答和证据卡，再设计自己的测试用例。</p>
+        <div class="status-key" aria-label="质检结果说明">
+          <span class="status-pass">与证据一致</span>
+          <span class="status-fail">与证据不一致</span>
+          <span class="status-uncertain">需要保留不确定</span>
+        </div>
+        <button id="run-tests" type="button">运行质检测试</button>
+        <p id="summary" class="summary" role="status">还没有运行测试。</p>
+      </section>
+
+      <section aria-labelledby="tests-title">
+        <p class="section-number">02 · 检查测试用例</p>
+        <h2 id="tests-title">我的测试清单</h2>
+        <div id="test-list" class="test-list"></div>
+      </section>
+
+      <section aria-labelledby="answers-title">
+        <p class="section-number">03 · 核对回答与证据</p>
+        <h2 id="answers-title">虚构回答样本库</h2>
+        <p>这些回答是提前写好的练习数据，不是 AI 实时生成。证据卡也只属于这个虚构世界。</p>
+        <div id="answer-list" class="answer-list"></div>
+      </section>
+
+      <aside class="thinking-card">
+        <strong>“不确定”不是测试失败。</strong>
+        <p>当回答已经承认不确定，或本地没有证据时，质检员应该显示“不确定”，而不是猜一个确定结论。</p>
+      </aside>
+      <noscript>请在浏览器中启用 JavaScript，再运行这个本地练习。</noscript>
+    </main>
+  </body>
+</html>
