@@ -12,6 +12,7 @@
     "build": "astro build",
     "check:build": "node scripts/check-build.mjs",
     "check:content": "node --test scripts/check-project-content.test.mjs",
+    "package:starter": "node scripts/package-forest-letter.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "npm run check && npm run check:content && npm run build && npm run check:build"
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "fflate": "0.8.3",
     "typescript": "5.9.3"
   },
   "overrides": {

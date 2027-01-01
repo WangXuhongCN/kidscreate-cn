@@ -5,8 +5,10 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import vm from "node:vm";
+import { unzipSync } from "fflate";
 
 const projectDirectory = "public/projects/forest-letter";
+const starterPackage = `${projectDirectory}/downloads/forest-letter-starter.zip`;
 const variants = ["starter", "solution"];
 const requiredFiles = ["index.html", "style.css", "story.js"];
 const elementIds = ["open-letter", "letter", "letter-title", "letter-message", "reply"];
@@ -57,9 +59,24 @@ test("完整课程包含元数据、六步学习路径和理解迁移环节", as
   const steps = [...content.matchAll(/^### 步骤 ([1-6])：/gm)].map((match) => Number(match[1]));
   assert.deepEqual(steps, [1, 2, 3, 4, 5, 6]);
   assert.match(content, /\[先打开起始作品\]\(starter\/\)/);
+  assert.match(content, /<a href="downloads\/forest-letter-starter\.zip" download>下载起始作品（ZIP）<\/a>/);
+  assert.match(content, /双击其中的 `index\.html`/);
   assert.match(content, /\[打开参考答案\]\(solution\/\)/);
   assert.ok(existsSync(path.join(projectDirectory, "starter/index.html")));
   assert.ok(existsSync(path.join(projectDirectory, "solution/index.html")));
+});
+
+test("下载入口对应 ZIP，包内路径与课程步骤一致且内容未过期", async () => {
+  assert.ok(existsSync(starterPackage), "缺少起始作品下载包");
+  const entries = unzipSync(await readFile(starterPackage));
+  const expectedPaths = requiredFiles.map((file) => `starter/${file}`).sort();
+  assert.deepEqual(Object.keys(entries).sort(), expectedPaths);
+
+  for (const file of requiredFiles) {
+    const archived = Buffer.from(entries[`starter/${file}`]);
+    const source = await readFile(path.join(projectDirectory, "starter", file));
+    assert.deepEqual(archived, source, `ZIP 中的 starter/${file} 与源文件不一致`);
+  }
 });
 
 test("两套作品的本地资源齐全，不依赖外部地址", async () => {

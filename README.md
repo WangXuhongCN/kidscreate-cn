@@ -15,7 +15,7 @@
 - 基础样式、双许可和素材登记规范。
 - GitHub Actions 检查与 GitHub Pages 部署工作流。
 
-项目正文位于 `src/content/projects/forest-letter.mdx`。起始作品与参考答案分别位于 `public/projects/forest-letter/starter/` 和 `public/projects/forest-letter/solution/`，入口均为 `index.html`。
+项目正文位于 `src/content/projects/forest-letter.mdx`。起始作品与参考答案分别位于 `public/projects/forest-letter/starter/` 和 `public/projects/forest-letter/solution/`，入口均为 `index.html`。网页学习者可下载 `public/projects/forest-letter/downloads/forest-letter-starter.zip`，解压后直接打开 `starter/index.html`。
 
 互动运行器、AI 助教、学习进度、账号、云同步和真实 AI 后端均不在 PR1 范围内；目前需要用本地文本编辑器修改文件，再刷新浏览器观察结果。
 
@@ -34,6 +34,7 @@ npm run dev
 ```bash
 npm run check     # Astro 与 TypeScript 检查
 npm run check:content  # 完整项目结构、资源与浏览器行为检查
+npm run package:starter  # 起始文件变更后重新生成下载 ZIP
 npm run build     # 内容集合校验与静态构建
 npm run check:build  # 检查构建后的内部链接与静态资源
 npm run validate  # 完整本地验证
