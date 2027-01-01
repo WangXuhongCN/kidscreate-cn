@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED 摩尔斯信号灯：HI 参考版</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="morse.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">虚拟硬件实验 · 参考版</p>
+      <h1>LED 摩尔斯信号灯</h1>
+      <p class="intro">这一版用稍快的长短闪光发送 HI。你也可以继续改成自己的信号。</p>
+
+      <section class="workbench" aria-label="虚拟 LED 灯板">
+        <div class="board">
+          <div id="led" class="led" role="img" aria-label="模拟 LED，当前熄灭"></div>
+          <p>模拟 LED</p>
+        </div>
+        <div class="controls">
+          <label for="message">要发送的英文字母或数字</label>
+          <input id="message" value="HI" maxlength="12" autocomplete="off" spellcheck="false">
+          <div class="button-row">
+            <button id="start-button" type="button">开始发送</button>
+            <button id="stop-button" type="button" class="secondary" disabled>停止</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="readout" aria-label="信号信息">
+        <h2>本次信号</h2>
+        <p id="signal-preview">按“开始发送”后显示点与划。</p>
+        <p id="status" role="status" aria-live="polite">准备好了，试试发送 HI。</p>
+      </section>
+    </main>
+  </body>
+</html>

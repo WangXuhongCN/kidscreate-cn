@@ -44,5 +44,108 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5i-led-morse-course",
+    "kind": "original",
+    "title": "LED 摩尔斯信号灯（课程文字、学习设计与实体版说明）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；未复制 Raspberry Pi 文档，未暗示官方关联",
+    "assets": [
+      "src/content/projects/led-morse.mdx",
+      "public/projects/led-morse/hardware/README.md"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5i-led-morse-code",
+    "kind": "original",
+    "title": "LED 摩尔斯信号灯（浏览器起始版、参考版与树莓派示例代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；浏览器版无外部依赖，实体版仅显式使用 GPIOZero",
+    "assets": [
+      "public/projects/led-morse/starter/index.html",
+      "public/projects/led-morse/starter/style.css",
+      "public/projects/led-morse/starter/morse.js",
+      "public/projects/led-morse/solution/index.html",
+      "public/projects/led-morse/solution/style.css",
+      "public/projects/led-morse/solution/morse.js",
+      "public/projects/led-morse/hardware/led_morse.py"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5i-button-vote-course",
+    "kind": "original",
+    "title": "按键投票器（课程文字、学习设计与实体版说明）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；未复制 Raspberry Pi 文档，未暗示官方关联",
+    "assets": [
+      "src/content/projects/button-vote.mdx",
+      "public/projects/button-vote/hardware/README.md"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5i-button-vote-code",
+    "kind": "original",
+    "title": "按键投票器（浏览器起始版、参考版与树莓派示例代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；浏览器版无外部依赖，实体版仅显式使用 GPIOZero",
+    "assets": [
+      "public/projects/button-vote/starter/index.html",
+      "public/projects/button-vote/starter/style.css",
+      "public/projects/button-vote/starter/vote.js",
+      "public/projects/button-vote/solution/index.html",
+      "public/projects/button-vote/solution/style.css",
+      "public/projects/button-vote/solution/vote.js",
+      "public/projects/button-vote/hardware/button_vote.py"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5i-hardware-browser-check",
+    "kind": "original",
+    "title": "硬件章节浏览器功能检查脚本",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；只使用 Node.js 内置模块与本机 Chrome DevTools Protocol",
+    "assets": [
+      "scripts/check-hardware-browser.mjs"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "third-party-gpiozero-optional-runtime",
+    "kind": "third-party",
+    "title": "GPIOZero（可选树莓派实体示例运行时依赖）",
+    "creator": "Ben Nuttall、Dave Jones 和 GPIO Zero 贡献者",
+    "sourceUrl": "https://github.com/gpiozero/gpiozero",
+    "license": "BSD 3-Clause",
+    "licenseUrl": "https://github.com/gpiozero/gpiozero/blob/main/LICENSE.rst",
+    "changes": "未复制、修改或捆绑 GPIOZero 源代码；仅在可选 Python 示例中导入，浏览器作品不加载此依赖",
+    "assets": [],
+    "dependencyName": "GPIOZero",
+    "purpose": "LED 示例使用 LED 接口输出 GPIO17；投票示例使用 Button 接口读取 GPIO17、GPIO27、GPIO22",
+    "officialDocumentation": "https://gpiozero.readthedocs.io/",
+    "usedBy": [
+      "public/projects/led-morse/hardware/led_morse.py",
+      "public/projects/button-vote/hardware/button_vote.py"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
