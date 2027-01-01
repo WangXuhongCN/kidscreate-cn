@@ -9,6 +9,7 @@ import { runPython } from "./python-runtime.mjs";
 const projects = [
   {
     slug: "magic-name-generator",
+    sourceId: "original-pr5c-magic-name-code",
     variants: {
       starter: { input: ["小星", "风筝"], output: ["你好，小星", "风筝", "个字符"] },
       solution: { input: ["小星", "风筝"], output: ["小星", "风筝", "个字符"] },
@@ -16,6 +17,7 @@ const projects = [
   },
   {
     slug: "number-explorer",
+    sourceId: "original-pr5c-number-explorer-code",
     variants: {
       starter: { input: ["1", "2", "3", "4", "5"], output: ["第 1 次", "秘密数字"] },
       solution: { input: ["1", "2", "3", "4", "5", "6", "7", "8"], output: ["第 1 次", "星光数字"] },
@@ -75,6 +77,61 @@ test("两个 Python 项目声明本地运行环境、下载地址和发布状态
     }
     assert.doesNotMatch(content, /在线运行器|不提供在线运行/);
   }
+});
+
+test("Python 3.9+ 启动版本检查与文档要求一致", async () => {
+  const versionedFiles = [
+    "README.md",
+    "docs/PYTHON_STORIES.md",
+    "docs/ARCHITECTURE.md",
+    "scripts/python-runtime.mjs",
+    "src/pages/projects/[...slug].astro",
+    ...projects.map((project) => `src/content/projects/${project.slug}.mdx`),
+  ];
+  for (const file of versionedFiles) {
+    assert.match(await readFile(file, "utf8"), /Python 3\.9\+/, `${file} 未明确 Python 3.9+`);
+  }
+
+  const packager = await readFile("scripts/package_python_projects.py", "utf8");
+  assert.match(packager, /MIN_PYTHON = \(3, 9\)/);
+  assert.match(packager, /def main\(\) -> None:\n    ensure_supported_python\(\)/);
+  const versionCheck = runPython(["-c", `
+import runpy
+
+module = runpy.run_path("scripts/package_python_projects.py")
+assert module["MIN_PYTHON"] == (3, 9)
+module["ensure_supported_python"]((3, 9))
+try:
+    module["ensure_supported_python"]((3, 8))
+except SystemExit as error:
+    assert "3.9" in str(error)
+else:
+    raise AssertionError("Python 3.8 未被拒绝")
+print("Python 3.9+ 版本守卫通过")
+`]);
+  assert.equal(versionCheck.status, 0, versionCheck.stderr);
+  assert.match(versionCheck.stdout, /版本守卫通过/);
+});
+
+test("四个生成 ZIP 均登记原创来源与 Apache-2.0 许可", async () => {
+  const sources = JSON.parse(await readFile("content/sources.json", "utf8"));
+  const expectedArchives = [];
+  for (const project of projects) {
+    const source = sources.find((entry) => entry.id === project.sourceId);
+    assert.ok(source, `${project.slug} 缺少代码来源条目`);
+    assert.equal(source.kind, "original");
+    assert.equal(source.license, "Apache-2.0");
+    for (const variant of ["starter", "solution"]) {
+      const archive = zipPath(project.slug, variant);
+      expectedArchives.push(archive);
+      assert.ok(source.assets.includes(archive), `${archive} 未登记到 ${project.sourceId}`);
+    }
+  }
+
+  const registeredArchives = sources.flatMap((source) => source.assets)
+    .filter((asset) => asset.endsWith(".zip"))
+    .sort();
+  assert.deepEqual(registeredArchives, expectedArchives.sort());
 });
 
 test("Python 文件语法有效，zip 内容完整且可重复生成", async () => {

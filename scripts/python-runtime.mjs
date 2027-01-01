@@ -19,5 +19,5 @@ export function runPython(args, options = {}) {
     return result;
   }
 
-  throw new Error("未找到 Python 3。请安装 Python 3，或用 PYTHON 环境变量指定解释器路径。");
+  throw new Error("未找到 Python 3。请安装 Python 3.9+，或用 PYTHON 环境变量指定解释器路径。");
 }

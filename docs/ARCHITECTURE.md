@@ -25,6 +25,13 @@ PR0 是可静态托管的互动学习网站的地基，只验证首页、内容�
 5. Python 项目的开发与构建前置步骤从源 `.py` 文件生成确定性 zip；详情页只给 `browser-html` 项目提供在线运行入口，给 `python-local` 项目提供本机下载与命令。
 6. GitHub Pages 只发布 `dist/` 中的静态产物。
 
+## Runtime 集成语义
+
+- `resources.runtime` 描述资源的交付与运行环境，是页面和构建集成的明确契约，不从文件扩展名或标签猜测。
+- `browser-html` 表示静态站点可以直接打开登记的 HTML 入口，因此详情页可以提供在线运行链接；这不代表已经具有网页内编辑器或通用互动运行器。
+- `python-local` 表示源目录用于生成完整 ZIP，并由学习者下载后在本机 Python 3.9+ 解释器中运行；它不提供在线运行入口，也不能仅凭修改文案改称为浏览器能力。
+- `status` 独立控制索引与详情页发布资格，不改变 runtime 的含义。完整项目只有在资源、内容和对应运行检查通过后才使用 `published`。
+
 ## 路径与部署
 
 站点使用 `https://wangxuhongcn.github.io/kidscreate-cn` 作为预期地址，内部链接通过 Astro 的 `BASE_URL` 生成，避免项目页部署到子路径时失效。

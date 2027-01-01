@@ -1,6 +1,6 @@
 # Python 文字互动章节
 
-本章包含两个完整的原创本地 Python 3 项目：
+本章包含两个完整的原创本地 Python 3.9+ 项目：
 
 | 项目 | 课程正文 | 起始代码 | 参考代码 | 主要概念 |
 | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@
 
 ## 运行与下载方式
 
-两个项目均为 `status: published`，会进入首页索引并生成详情页。它们声明 `resources.runtime: python-local`，页面明确提示需要本机 Python 3，不显示浏览器在线运行入口，也不需要第三方包或 Python 后端。
+两个项目均为 `status: published`，会进入首页索引并生成详情页。它们声明 `resources.runtime: python-local`，页面明确提示需要本机 Python 3.9+，不显示浏览器在线运行入口，也不需要第三方包或 Python 后端。
 
 详情页提供起始包与参考包下载。以“魔法名字生成器”起始包为例，下载并解压后运行：
 
@@ -42,7 +42,7 @@ python3 public/projects/number-explorer/solution/main.py
 
 ## 可复现打包
 
-安装 Python 3 后运行：
+安装 Python 3.9 或更高版本后运行。打包器启动时会拒绝低于 3.9 的解释器：
 
 ```bash
 npm run pack:python
@@ -74,4 +74,4 @@ CI 通过 `actions/setup-python` 提供 Python 3.12。本地可用 `PYTHON` 环�
 
 ## 来源与许可
 
-两个项目的课程文字与学习设计采用 CC BY-SA 4.0，Python 起始与参考代码采用 Apache-2.0。所有内容均为原创，未使用第三方图片、字体、音频或代码包；逐项登记见 `content/sources.json`。
+两个项目的课程文字与学习设计采用 CC BY-SA 4.0，Python 起始与参考代码采用 Apache-2.0。四个生成 ZIP 分别登记在两个项目的代码来源条目中，沿用 Apache-2.0；所有内容均为原创，未使用第三方图片、字体、音频或代码包，逐项登记见 `content/sources.json`。

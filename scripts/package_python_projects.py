@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import os
 import re
+import sys
 import zipfile
 
 
@@ -10,6 +13,14 @@ PUBLIC_PROJECTS = ROOT / "public" / "projects"
 SAFE_PYTHON_FILE = re.compile(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*\.py")
 SAFE_SLUG = re.compile(r"[a-z0-9-]+")
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+MIN_PYTHON = (3, 9)
+
+
+def ensure_supported_python(version_info=None) -> None:
+    current = sys.version_info if version_info is None else version_info
+    if current < MIN_PYTHON:
+        required = ".".join(str(part) for part in MIN_PYTHON)
+        raise SystemExit(f"打包器需要 Python {required} 或更高版本；当前解释器版本过低。")
 
 
 def python_files(source: Path) -> list[Path]:
@@ -60,6 +71,7 @@ def package_variant(project: Path, variant: str) -> Path:
 
 
 def main() -> None:
+    ensure_supported_python()
     packaged = []
     for project in sorted(PUBLIC_PROJECTS.iterdir()):
         if not project.is_dir():

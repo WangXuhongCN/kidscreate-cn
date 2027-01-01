@@ -6,7 +6,7 @@
 
 ## 当前范围
 
-当前分支提供静态站点基础设施、一个完整浏览器项目和两个完整本地 Python 3 项目：
+当前分支提供静态站点基础设施、一个完整浏览器项目和两个完整本地 Python 3.9+ 项目：
 
 - Astro + TypeScript + Markdown/MDX 内容集合。
 - 完整入门项目“互动故事：森林来信”，以及保留的 PR0 短渲染示例。
@@ -23,7 +23,7 @@
 
 ## 本地开发
 
-已验证环境：Node.js `v24.22.2`，npm `11.19.1`。最低 Node.js 版本为 `22.23.4`，版本也记录在 `.nvmrc` 和 `package.json`。开发、打包和完整校验还需要 Python 3；脚本依次尝试 `python3`、`python` 和 Windows `py -3`，也可用 `PYTHON` 环境变量指定解释器路径。
+已验证环境：Node.js `v24.22.2`，npm `11.19.1`。最低 Node.js 版本为 `22.23.4`，版本也记录在 `.nvmrc` 和 `package.json`。开发、打包和完整校验还需要 Python 3.9+；打包器启动时会检查版本，低于 3.9 会直接退出。脚本依次尝试 `python3`、`python` 和 Windows `py -3`，也可用 `PYTHON` 环境变量指定解释器路径。
 
 ```bash
 nvm use
