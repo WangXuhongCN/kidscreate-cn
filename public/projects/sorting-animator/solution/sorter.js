@@ -38,7 +38,7 @@
         state.phase = "done";
         state.message = `排序完成！共比较 ${state.comparisons} 次，交换 ${state.swaps} 次。`;
       } else {
-        state.message = "这一趟结束，最大的数字已经到达右边";
+        state.message = "这一趟结束，一个数字已经到达右边的最终位置";
       }
       return state;
     }

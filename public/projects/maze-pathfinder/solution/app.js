@@ -11,6 +11,7 @@ const start = { row: 0, column: 0 };
 const goal = { row: 6, column: 6 };
 let state = MazeLab.createMazeState(mazeGrid, start, goal);
 let timer = null;
+let paused = false;
 
 const board = document.querySelector("#board");
 const status = document.querySelector("#status");
@@ -55,7 +56,9 @@ function render() {
       board.append(square);
     });
   });
-  status.textContent = state.message;
+  status.textContent = paused
+    ? "已暂停。队伍和标记都保留着，可以继续搜索。"
+    : timer !== null ? `自动运行中。${state.message}` : state.message;
   counters.textContent = `已检查 ${state.steps} 格 · 等待检查 ${state.queue.length} 格 · 已标记 ${state.visited.size} 格`;
   stepButton.disabled = state.status !== "searching" || timer !== null;
   autoButton.disabled = state.status !== "searching" || timer !== null;
@@ -63,6 +66,7 @@ function render() {
 }
 
 function moveOneStep() {
+  paused = false;
   state = MazeLab.stepMaze(state);
   if (state.status !== "searching") stopAuto();
   render();
@@ -83,16 +87,18 @@ function runNext() {
 stepButton.addEventListener("click", moveOneStep);
 autoButton.addEventListener("click", () => {
   if (timer !== null || state.status !== "searching") return;
+  paused = false;
   timer = setTimeout(runNext, Number(speed.value));
   render();
 });
 pauseButton.addEventListener("click", () => {
   stopAuto();
-  status.textContent = "已暂停。队伍和标记都保留着，可以继续搜索。";
+  paused = true;
   render();
 });
 resetButton.addEventListener("click", () => {
   stopAuto();
+  paused = false;
   state = MazeLab.createMazeState(mazeGrid, start, goal);
   render();
 });

@@ -121,6 +121,45 @@ for (const [variantIndex, variant] of variants.entries()) {
     }
   });
 
+  test(`排序 ${variant}：趟末提示与当前规则一致`, async () => {
+    const { createSortingState, stepSorting } = await loadApi(`public/projects/sorting-animator/${variant}/sorter.js`, "SortingLab");
+    const state = createSortingState([5, 2, 8, 3, 8, 1]);
+    const initialEnd = state.end;
+    let guard = 0;
+    while (state.end === initialEnd && guard < 100) {
+      stepSorting(state);
+      guard += 1;
+    }
+    assert.equal(state.end, initialEnd - 1);
+    assert.equal(state.values.at(-1), variantIndex === 0 ? 8 : 1);
+    assert.equal(state.message, "这一趟结束，一个数字已经到达右边的最终位置");
+    assert.doesNotMatch(state.message, /最大的数字/, "降序参考版不能把最小值说成最大值");
+  });
+
+  test(`排序 ${variant}：穷举长度 1–5、值域 -1/0/1 的 363 组输入`, async () => {
+    const { createSortingState, stepSorting } = await loadApi(`public/projects/sorting-animator/${variant}/sorter.js`, "SortingLab");
+    let checked = 0;
+    for (let length = 1; length <= 5; length += 1) {
+      for (let code = 0; code < 3 ** length; code += 1) {
+        const values = Array.from({ length }, (_, index) => [-1, 0, 1][Math.floor(code / 3 ** index) % 3]);
+        const state = createSortingState(values);
+        let guard = 0;
+        while (state.phase !== "done" && guard <= length ** 2 * 2) {
+          stepSorting(state);
+          guard += 1;
+        }
+        assert.equal(state.phase, "done", `输入未在有限步内结束：${values}`);
+        assert.deepEqual([...state.values].sort((left, right) => left - right), [...values].sort((left, right) => left - right));
+        for (let index = 1; index < length; index += 1) {
+          assert.ok(variantIndex === 0 ? state.values[index - 1] <= state.values[index] : state.values[index - 1] >= state.values[index], `顺序错误：${values}`);
+        }
+        assert.equal(state.comparisons, length * (length - 1) / 2);
+        checked += 1;
+      }
+    }
+    assert.equal(checked, 363);
+  });
+
   test(`迷宫 ${variant}：实际地图得到最短可行路线且状态有上限`, async () => {
     const { createMazeState, stepMaze } = await loadApi(`public/projects/maze-pathfinder/${variant}/maze.js`, "MazeLab");
     const { grid, start, goal } = await readMazeConfig(variant);
@@ -132,6 +171,9 @@ for (const [variantIndex, variant] of variants.entries()) {
       stepMaze(state);
       guard += 1;
       if (state.current) inspected.add(pointKey(state.current));
+      if (state.status === "searching") {
+        assert.ok(state.message.includes(`队伍里有 ${state.queue.length} 个格子`), "提示必须显示邻居入队后的实际队伍数量");
+      }
       assert.equal(inspected.size, state.steps, "同一个格子不能重复取出检查");
       assert.ok(state.visited.size <= openCells);
       assert.ok(state.queue.length <= openCells);
@@ -151,6 +193,57 @@ for (const [variantIndex, variant] of variants.entries()) {
     const snapshot = JSON.stringify({ status: state.status, path: state.path, steps: state.steps });
     stepMaze(state);
     assert.equal(JSON.stringify({ status: state.status, path: state.path, steps: state.steps }), snapshot);
+  });
+
+  test(`迷宫 ${variant}：穷举 11,520 组三乘三地图与起终点`, async () => {
+    const { createMazeState, stepMaze } = await loadApi(`public/projects/maze-pathfinder/${variant}/maze.js`, "MazeLab");
+    let checked = 0;
+    let found = 0;
+    let noPath = 0;
+    for (let mask = 0; mask < 512; mask += 1) {
+      const grid = Array.from({ length: 3 }, (_, row) => Array.from({ length: 3 }, (_, column) => mask & 2 ** (row * 3 + column) ? "#" : ".").join(""));
+      const openPoints = [];
+      for (let row = 0; row < 3; row += 1) {
+        for (let column = 0; column < 3; column += 1) {
+          if (grid[row][column] === ".") openPoints.push({ row, column });
+        }
+      }
+      for (const start of openPoints) {
+        for (const goal of openPoints) {
+          const state = createMazeState(grid, start, goal);
+          const expectedDistance = independentShortestDistance(grid, start, goal);
+          let guard = 0;
+          while (state.status === "searching" && guard <= openPoints.length + 1) {
+            stepMaze(state);
+            guard += 1;
+            if (state.status === "searching") {
+              assert.ok(state.message.includes(`队伍里有 ${state.queue.length} 个格子`), "穷举状态中的队伍数量必须与提示一致");
+            }
+          }
+          assert.notEqual(state.status, "searching", `搜索未结束：mask=${mask}, start=${pointKey(start)}, goal=${pointKey(goal)}`);
+          if (expectedDistance === null) {
+            assert.equal(state.status, "no-path");
+            assert.equal(state.path.length, 0);
+            noPath += 1;
+          } else {
+            assert.equal(state.status, "found");
+            assert.equal(state.path.length, expectedDistance);
+            assert.equal(pointKey(state.path[0]), pointKey(start));
+            assert.equal(pointKey(state.path.at(-1)), pointKey(goal));
+            for (let index = 1; index < state.path.length; index += 1) {
+              const previous = state.path[index - 1];
+              const current = state.path[index];
+              assert.equal(Math.abs(current.row - previous.row) + Math.abs(current.column - previous.column), 1);
+            }
+            found += 1;
+          }
+          checked += 1;
+        }
+      }
+    }
+    assert.equal(checked, 11520);
+    assert.equal(found, 9096);
+    assert.equal(noPath, 2424);
   });
 }
 

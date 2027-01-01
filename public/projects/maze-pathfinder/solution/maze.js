@@ -56,7 +56,6 @@
 
     state.current = state.queue.shift();
     state.steps += 1;
-    state.message = `第 ${state.steps} 步：检查第 ${state.current.row + 1} 行、第 ${state.current.column + 1} 列，队伍里有 ${state.queue.length} 个格子`;
 
     if (keyOf(state.current) === keyOf(state.goal)) {
       state.path = buildPath(state);
@@ -76,6 +75,7 @@
       state.cameFrom.set(keyOf(next), { ...state.current });
       state.queue.push(next);
     }
+    state.message = `第 ${state.steps} 步：检查第 ${state.current.row + 1} 行、第 ${state.current.column + 1} 列，队伍里有 ${state.queue.length} 个格子`;
     return state;
   }
 

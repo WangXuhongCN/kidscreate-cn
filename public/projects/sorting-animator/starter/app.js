@@ -1,6 +1,7 @@
 const initialNumbers = [5, 2, 8, 3, 8, 1];
 let state = SortingLab.createSortingState(initialNumbers);
 let timer = null;
+let paused = false;
 
 const bars = document.querySelector("#bars");
 const status = document.querySelector("#status");
@@ -30,7 +31,9 @@ function render() {
     bar.setAttribute("aria-label", `第 ${index + 1} 个数字是 ${value}`);
     bars.append(bar);
   });
-  status.textContent = state.message;
+  status.textContent = paused
+    ? "已暂停。可以单步观察，也可以继续自动排序。"
+    : timer !== null ? `自动运行中。${state.message}` : state.message;
   counters.textContent = `比较 ${state.comparisons} 次 · 交换 ${state.swaps} 次`;
   stepButton.disabled = state.phase === "done" || timer !== null;
   autoButton.disabled = state.phase === "done" || timer !== null;
@@ -38,6 +41,7 @@ function render() {
 }
 
 function moveOneStep() {
+  paused = false;
   state = SortingLab.stepSorting(state);
   if (state.phase === "done") stopAuto();
   render();
@@ -58,6 +62,7 @@ function runNext() {
 stepButton.addEventListener("click", moveOneStep);
 autoButton.addEventListener("click", () => {
   if (timer !== null || state.phase === "done") return;
+  paused = false;
   autoButton.disabled = true;
   pauseButton.disabled = false;
   timer = setTimeout(runNext, Number(speed.value));
@@ -65,11 +70,12 @@ autoButton.addEventListener("click", () => {
 });
 pauseButton.addEventListener("click", () => {
   stopAuto();
-  status.textContent = "已暂停。可以单步观察，也可以继续自动排序。";
+  paused = true;
   render();
 });
 resetButton.addEventListener("click", () => {
   stopAuto();
+  paused = false;
   state = SortingLab.createSortingState(initialNumbers);
   render();
 });

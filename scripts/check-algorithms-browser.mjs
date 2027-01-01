@@ -115,14 +115,26 @@ try {
     await waitFor(`document.readyState === "complete" && (${readyExpression})`);
   }
 
-  async function checkPauseAndReset(expectedStepsExpression) {
+  async function checkPauseResumeAndAuto(expectedStepsExpression) {
     await evaluate(`const speedControl = document.querySelector("#speed"); speedControl.value = speedControl.options[speedControl.options.length - 1].value; document.querySelector("#auto").click()`);
+    assert.equal(await evaluate("timer !== null"), true);
+    assert.match(await evaluate(`document.querySelector("#status").textContent`), /自动运行中/);
+    assert.equal(await evaluate(`document.querySelector("#auto").disabled`), true);
+    assert.equal(await evaluate(`document.querySelector("#pause").disabled`), false);
     await waitFor(expectedStepsExpression);
     await evaluate(`document.querySelector("#pause").click()`);
+    assert.equal(await evaluate("timer === null"), true);
+    assert.match(await evaluate(`document.querySelector("#status").textContent`), /已暂停/);
+    assert.equal(await evaluate(`document.querySelector("#pause").disabled`), true);
     const paused = await evaluate(`document.querySelector("#counters").textContent`);
     await delay(180);
     assert.equal(await evaluate(`document.querySelector("#counters").textContent`), paused, "暂停后状态不能继续推进");
+    assert.match(await evaluate(`document.querySelector("#status").textContent`), /已暂停/, "render 不能覆盖暂停提示");
     await evaluate(`document.querySelector("#auto").click()`);
+    assert.equal(await evaluate("timer !== null"), true);
+    assert.match(await evaluate(`document.querySelector("#status").textContent`), /自动运行中/, "继续后应恢复自动运行提示");
+    assert.doesNotMatch(await evaluate(`document.querySelector("#status").textContent`), /已暂停/);
+    await waitFor(`document.querySelector("#counters").textContent !== ${JSON.stringify(paused)}`);
   }
 
   for (const variant of ["starter", "solution"]) {
@@ -140,7 +152,17 @@ try {
     assert.notDeepEqual(await evaluate(`Array.from(document.querySelectorAll(".bar"), (bar) => Number(bar.textContent))`), original, "第二次点击必须交换");
     await evaluate(`document.querySelector("#reset").click()`);
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll(".bar"), (bar) => Number(bar.textContent))`), original);
-    await checkPauseAndReset("state.comparisons >= 2");
+    if (variant === "solution") {
+      for (let guard = 0; guard < 100 && await evaluate("state.end") === 5; guard += 1) {
+        await evaluate(`document.querySelector("#step").click()`);
+      }
+      assert.equal(await evaluate("state.end"), 4);
+      assert.equal(await evaluate("state.values.at(-1)"), 1);
+      assert.equal(await evaluate(`document.querySelector("#status").textContent`), "这一趟结束，一个数字已经到达右边的最终位置");
+      assert.doesNotMatch(await evaluate(`document.querySelector("#status").textContent`), /最大的数字/);
+      await evaluate(`document.querySelector("#reset").click()`);
+    }
+    await checkPauseResumeAndAuto("state.comparisons >= 2");
     await waitFor(`state.phase === "done"`);
     assert.match(await evaluate(`document.querySelector("#status").textContent`), /排序完成/);
     assert.equal(await evaluate(`document.querySelector("#step").disabled`), true);
@@ -159,10 +181,13 @@ try {
     await openVariant("maze-pathfinder", variant, "globalThis.MazeLab && document.querySelectorAll('.cell').length === 49");
     await evaluate(`document.querySelector("#step").click()`);
     assert.equal(await evaluate("state.steps"), 1);
-    assert.ok(await evaluate(`document.querySelectorAll(".cell.queued").length >= 1`));
+    const queuedCount = await evaluate("state.queue.length");
+    assert.equal(queuedCount, 2);
+    assert.equal(await evaluate(`document.querySelectorAll(".cell.queued").length`), queuedCount);
+    assert.ok((await evaluate(`document.querySelector("#status").textContent`)).includes(`队伍里有 ${queuedCount} 个格子`));
     await evaluate(`document.querySelector("#reset").click()`);
     assert.equal(await evaluate("state.steps"), 0);
-    await checkPauseAndReset("state.steps >= 2");
+    await checkPauseResumeAndAuto("state.steps >= 2");
     await waitFor(`state.status === "found"`);
     const pathLength = await evaluate("state.path.length");
     assert.ok(pathLength > 1);
