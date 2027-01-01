@@ -1,8 +1,8 @@
 const pads = [
-  { id: "coral", name: "红 · do", frequency: 261.63, duration: 0.18 },
-  { id: "yellow", name: "黄 · mi", frequency: 329.63, duration: 0.18 },
-  { id: "blue", name: "蓝 · sol", frequency: 392, duration: 0.18 },
-  { id: "purple", name: "紫 · 高 do", frequency: 523.25, duration: 0.18 },
+  { id: "coral", frequency: 261.63, duration: 0.18 },
+  { id: "yellow", frequency: 329.63, duration: 0.18 },
+  { id: "blue", frequency: 392, duration: 0.18 },
+  { id: "purple", frequency: 523.25, duration: 0.18 },
 ];
 
 const feedback = document.querySelector("#beat-feedback");
@@ -43,20 +43,26 @@ async function playSound(pad) {
 
 for (const pad of pads) {
   const button = document.querySelector(`#pad-${pad.id}`);
+  let highlightTimer = null;
 
   button.addEventListener("click", async () => {
     const thisBeat = ++latestBeat;
+    const buttonLabel = button.textContent.trim();
+    window.clearTimeout(highlightTimer);
     document.querySelectorAll(".pad").forEach((padButton) => {
       padButton.classList.remove("is-active");
     });
     button.classList.add("is-active");
-    feedback.textContent = `你按下了${pad.name}，保持这个顺序继续演奏。`;
-    window.setTimeout(() => button.classList.remove("is-active"), 260);
+    feedback.textContent = `你按下了${buttonLabel}，保持这个顺序继续演奏。`;
+    highlightTimer = window.setTimeout(() => {
+      button.classList.remove("is-active");
+      highlightTimer = null;
+    }, 260);
 
     const hasSound = await playSound(pad);
     if (thisBeat !== latestBeat) return;
     feedback.textContent = hasSound
-      ? `你按下了${pad.name}。再按一次，就是下一拍。`
-      : `${pad.name}亮起来了。现在没有播放声音，请看着亮光和这条提示继续打拍子。`;
+      ? `你按下了${buttonLabel}。再按一次，就是下一拍。`
+      : `${buttonLabel}亮起来了。现在没有播放声音，请看着亮光和这条提示继续打拍子。`;
   });
 }
