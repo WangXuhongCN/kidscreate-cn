@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>质数侦探社</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="detective.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">数学与逻辑 · 互动作品</p>
+        <h1>质数侦探社</h1>
+        <p id="opening">一台因数搜查机正在值班。输入 0 到 100 的整数，看看它能不能找到新的线索。</p>
+      </header>
+
+      <section class="panel case-panel" aria-labelledby="case-title">
+        <h2 id="case-title">调查一个数字</h2>
+        <form id="number-form">
+          <label for="number-input">案件编号</label>
+          <div class="input-row">
+            <input id="number-input" name="number" type="number" min="0" max="100" step="1" value="9" required />
+            <button type="submit">开始搜查</button>
+          </div>
+        </form>
+        <div class="case-report" aria-live="polite" aria-atomic="true">
+          <p id="detective-result" class="result" data-kind="waiting">等待一个新案件</p>
+          <p id="evidence">搜查机会把找到的因数线索写在这里。</p>
+        </div>
+      </section>
+
+      <section class="panel lab-panel" aria-labelledby="lab-title">
+        <h2 id="lab-title">侦探测试台</h2>
+        <p>好的侦探会用已知答案检查工具。按一下，看看全部测试是否通过。</p>
+        <button id="run-tests" type="button">运行侦探测试</button>
+        <p id="test-summary" class="test-summary" aria-live="polite">还没有运行测试。</p>
+        <ul id="test-list" class="test-list" aria-label="测试用例结果"></ul>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再打开因数搜查机。</noscript>
+    </main>
+  </body>
+</html>

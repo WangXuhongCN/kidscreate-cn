@@ -1,0 +1,68 @@
+[
+  {
+    "id": "original-pr5k-fraction-slicer-course",
+    "kind": "original",
+    "title": "数学与逻辑：分数切切乐（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/fraction-slicer.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5k-fraction-slicer-code",
+    "kind": "original",
+    "title": "数学与逻辑：分数切切乐（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/fraction-slicer/starter/index.html",
+      "public/projects/fraction-slicer/starter/style.css",
+      "public/projects/fraction-slicer/starter/fraction.js",
+      "public/projects/fraction-slicer/solution/index.html",
+      "public/projects/fraction-slicer/solution/style.css",
+      "public/projects/fraction-slicer/solution/fraction.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5k-prime-detective-course",
+    "kind": "original",
+    "title": "数学与逻辑：质数侦探社（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/prime-detective.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5k-prime-detective-code",
+    "kind": "original",
+    "title": "数学与逻辑：质数侦探社（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/prime-detective/starter/index.html",
+      "public/projects/prime-detective/starter/style.css",
+      "public/projects/prime-detective/starter/detective.js",
+      "public/projects/prime-detective/solution/index.html",
+      "public/projects/prime-detective/solution/style.css",
+      "public/projects/prime-detective/solution/detective.js"
+    ],
+    "registeredAt": "2027-01-01"
+  }
+]

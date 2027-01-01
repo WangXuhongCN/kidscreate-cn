@@ -1,0 +1,150 @@
+:root {
+  color: #183d46;
+  background: #eaf9f6;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(760px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+}
+
+header {
+  text-align: center;
+}
+
+.eyebrow {
+  color: #167a78;
+  font-weight: 700;
+}
+
+h1 {
+  margin-block: 0.25rem;
+  color: #145b64;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 2px solid #b9e3dc;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 8px 0 #d4f0e9;
+}
+
+.cut-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cut-controls button,
+.reset {
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border: 2px solid #167a78;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #145b64;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cut-controls button:hover,
+.reset:hover {
+  background: #dff7f0;
+}
+
+button:focus-visible {
+  outline: 4px solid #e76967;
+  outline-offset: 3px;
+}
+
+.hint {
+  color: #4b6d70;
+}
+
+.slices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  min-height: 120px;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: #17454c;
+}
+
+.slice {
+  min-height: 68px;
+  border: 3px solid #83c8bd;
+  border-radius: 0.8rem;
+  background: #fffaf0;
+  color: #145b64;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.slice.is-picked {
+  border-color: #f2998d;
+  background: #ffb5a7;
+  color: #6a2525;
+}
+
+.scoreboard {
+  text-align: center;
+}
+
+.scoreboard > p:first-child {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.fraction {
+  display: inline-grid;
+  min-width: 90px;
+  margin-block: 0.5rem;
+  color: #145b64;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.fraction-line {
+  height: 4px;
+  margin-block: 0.2rem;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+.feedback {
+  min-height: 2em;
+  color: #9a4942;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@media (min-width: 620px) {
+  .slices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
