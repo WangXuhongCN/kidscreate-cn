@@ -11,11 +11,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "check:build": "node scripts/check-build.mjs",
+    "check:eco-life": "node --test scripts/check-eco-life.test.mjs",
     "check:content": "node --test scripts/check-project-content.test.mjs",
     "package:starter": "node scripts/package-forest-letter.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "validate": "npm run check && npm run check:content && npm run build && npm run check:build"
+    "validate": "npm run check && npm run check:content && npm run build && npm run check:build && npm run check:eco-life"
   },
   "dependencies": {
     "@astrojs/mdx": "8.2.1",
