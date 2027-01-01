@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>像素角色设计师</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="pixel.js" defer></script>
+  </head>
+  <body>
+    <main class="studio">
+      <header class="intro">
+        <p class="eyebrow">网格与颜色实验室</p>
+        <h1>像素角色设计师</h1>
+        <p>每个小方格都是一个像素。选一种颜色，点击或拖动画布，把方格机器人变成你的角色。</p>
+      </header>
+
+      <section class="workspace" aria-label="像素角色编辑区">
+        <div class="canvas-panel">
+          <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="12 行 12 列像素画布"></div>
+          <p id="pixel-count" class="pixel-count" aria-live="polite"></p>
+        </div>
+
+        <aside class="tools" aria-label="绘画工具">
+          <fieldset>
+            <legend>1. 选择颜色</legend>
+            <div id="palette" class="palette"></div>
+          </fieldset>
+
+          <label class="mirror-option" for="mirror-mode">
+            <input id="mirror-mode" type="checkbox" checked />
+            左右对称一起画
+          </label>
+
+          <div class="actions">
+            <button id="clear-grid" type="button" class="secondary-button">清空画布</button>
+            <button id="download-image" type="button">导出 PNG 图片</button>
+          </div>
+          <p id="export-status" class="export-status" role="status">空白格导出后是透明的，不会带上画布格线。</p>
+        </aside>
+      </section>
+
+      <section class="keyboard-tip" aria-labelledby="keyboard-title">
+        <h2 id="keyboard-title">也可以只用键盘</h2>
+        <p>按 Tab 进入画布，用方向键移动，用空格键或回车键涂色。按 Tab 继续前进，可以选择其他颜色或导出图片。</p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再使用像素画布。</noscript>
+    </main>
+  </body>
+</html>

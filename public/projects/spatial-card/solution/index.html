@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星愿立体贺卡</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="card.js" defer></script>
+  </head>
+  <body>
+    <main class="workshop">
+      <header class="intro">
+        <p class="eyebrow">CSS 3D 小工坊</p>
+        <h1>星愿立体贺卡</h1>
+        <p>转过这张夜空贺卡，看看月亮、远山和文字怎样占住不同的空间层。</p>
+      </header>
+
+      <section class="preview" aria-label="可以翻转的星愿贺卡">
+        <div class="scene" id="scene">
+          <div class="card" id="greeting-card">
+            <section class="card-face card-front" id="card-front" aria-label="贺卡封面">
+              <span class="layer sun" aria-hidden="true"></span>
+              <span class="layer star star-one" aria-hidden="true"></span>
+              <span class="layer star star-two" aria-hidden="true"></span>
+              <span class="layer hill hill-back" aria-hidden="true"></span>
+              <span class="layer hill hill-front" aria-hidden="true"></span>
+              <div class="layer front-copy">
+                <p>把一颗勇敢的心送给你</p>
+                <h2 id="front-title">星愿成真</h2>
+              </div>
+            </section>
+            <section class="card-face card-back" id="card-back" aria-label="贺卡内页" aria-hidden="true">
+              <span class="back-decoration" aria-hidden="true">✦</span>
+              <p id="recipient">亲爱的小探险家：</p>
+              <p id="message">愿你敢提出新问题，也愿每一次尝试，都变成夜空中闪亮的小星星。</p>
+              <p class="signature">童创星球</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="flip-card" type="button" aria-pressed="false">打开贺卡</button>
+          <label for="tilt">左右看看</label>
+          <input id="tilt" type="range" min="-24" max="24" value="12" />
+          <label for="depth">空间层次</label>
+          <input id="depth" type="range" min="0" max="40" value="32" />
+          <output id="depth-value" for="depth">32 像素</output>
+        </div>
+        <p class="status" id="card-status" aria-live="polite">现在看到星愿封面。把“空间层次”调到 0，再调大，比较有什么变化。</p>
+      </section>
+
+      <aside class="hint">
+        <h2>试一试</h2>
+        <p>先打开贺卡读祝福，再合上封面。拖动“左右看看”，侧面角度会让前景和背景的距离更清楚。</p>
+      </aside>
+      <noscript>请在浏览器中启用 JavaScript，再打开这张贺卡。</noscript>
+    </main>
+  </body>
+</html>

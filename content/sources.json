@@ -44,5 +44,71 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5h-spatial-card-course",
+    "kind": "original",
+    "title": "网页立体贺卡（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/spatial-card.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5h-spatial-card-code",
+    "kind": "original",
+    "title": "网页立体贺卡（起始作品、参考答案代码与 CSS 图形）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、3D 引擎或代码库",
+    "assets": [
+      "public/projects/spatial-card/starter/index.html",
+      "public/projects/spatial-card/starter/style.css",
+      "public/projects/spatial-card/starter/card.js",
+      "public/projects/spatial-card/solution/index.html",
+      "public/projects/spatial-card/solution/style.css",
+      "public/projects/spatial-card/solution/card.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5h-pixel-character-course",
+    "kind": "original",
+    "title": "像素角色设计师（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/pixel-character.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5h-pixel-character-code",
+    "kind": "original",
+    "title": "像素角色设计师（起始作品、参考答案代码与原创像素图）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/pixel-character/starter/index.html",
+      "public/projects/pixel-character/starter/style.css",
+      "public/projects/pixel-character/starter/pixel.js",
+      "public/projects/pixel-character/solution/index.html",
+      "public/projects/pixel-character/solution/style.css",
+      "public/projects/pixel-character/solution/pixel.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
