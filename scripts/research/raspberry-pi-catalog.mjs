@@ -81,12 +81,19 @@ const sameTitleSlugGroups = [...titleGroups.values()]
   .sort((left, right) => left[0].localeCompare(right[0]));
 
 const snapshot = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   directoryUrl,
   apiUrl,
   retrievedAt,
   sourceDate: response.headers.get("date"),
   responseSha256: createHash("sha256").update(responseText).digest("hex"),
+  decision: {
+    status: "historical-baseline-only",
+    supersededAt: "2027-01-01",
+    supersededTargets: [578, 620],
+    currentAcceptanceTarget: 60,
+    currentPlan: "docs/roadmap/content-scale-plan.md",
+  },
   enumeration: {
     locale: "en",
     deduplication: "repositoryName（slug）与项目 ID 均必须唯一",
@@ -96,7 +103,6 @@ const snapshot = {
   },
   baseline: {
     uniqueProjectSlugs: projects.length,
-    minimumTarget: Math.ceil(projects.length * 2),
   },
   primaryTechnologyDistribution: countBy(
     projects.map((project) => project.primaryTechnology),
@@ -120,6 +126,7 @@ console.log(JSON.stringify({
   retrievedAt: snapshot.retrievedAt,
   sourceDate: snapshot.sourceDate,
   responseSha256: snapshot.responseSha256,
+  decision: snapshot.decision,
   baseline: snapshot.baseline,
   primaryTechnologyDistribution: snapshot.primaryTechnologyDistribution,
   sameTitleSlugGroups: snapshot.sameTitleSlugGroups,
