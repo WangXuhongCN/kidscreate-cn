@@ -44,5 +44,71 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5g-seed-growth-course",
+    "kind": "original",
+    "title": "种子生长实验室（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/seed-growth-lab.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5g-seed-growth-code",
+    "kind": "original",
+    "title": "种子生长实验室（起始作品与参考版代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/seed-growth-lab/starter/index.html",
+      "public/projects/seed-growth-lab/starter/style.css",
+      "public/projects/seed-growth-lab/starter/lab.js",
+      "public/projects/seed-growth-lab/solution/index.html",
+      "public/projects/seed-growth-lab/solution/style.css",
+      "public/projects/seed-growth-lab/solution/lab.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5g-moon-jump-course",
+    "kind": "original",
+    "title": "月球重力跳一跳（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/moon-gravity-jump.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5g-moon-jump-code",
+    "kind": "original",
+    "title": "月球重力跳一跳（起始作品与参考版代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/moon-gravity-jump/starter/index.html",
+      "public/projects/moon-gravity-jump/starter/style.css",
+      "public/projects/moon-gravity-jump/starter/jump.js",
+      "public/projects/moon-gravity-jump/solution/index.html",
+      "public/projects/moon-gravity-jump/solution/style.css",
+      "public/projects/moon-gravity-jump/solution/jump.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
