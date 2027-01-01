@@ -133,7 +133,7 @@ test("守门员起始版暴露缺失规则，参考版通过全部十四条规�
 });
 
 test("质检员参考版覆盖全部回答，并区分事实错误与两类不确定边界", async () => {
-  const exports = ["uncertaintyHints", "evidenceCards", "answers", "testCases", "inspectAnswer", "runQualityTests"];
+  const exports = ["uncertaintyHints", "evidenceCards", "answers", "testCases", "inspectAnswer", "runQualityTests", "summarizeQualityTests"];
   const starter = await loadLogic("ai-answer-inspector", "starter", "quality.js", exports);
   const solution = await loadLogic("ai-answer-inspector", "solution", "quality.js", exports);
 
@@ -143,6 +143,7 @@ test("质检员参考版覆盖全部回答，并区分事实错误与两类不�
   const results = solution.runQualityTests();
   assert.equal(results.length, 6);
   assert.ok(results.every((result) => result.passed), "参考版全部测试用例都应通过");
+  assert.equal(solution.summarizeQualityTests(results).complete, true);
   assert.deepEqual(
     Array.from(new Set(results.map((result) => result.answerId))).sort(),
     Array.from(solution.answers, (answer) => answer.id).sort(),
@@ -155,11 +156,41 @@ test("质检员参考版覆盖全部回答，并区分事实错误与两类不�
   assert.equal(solution.inspectAnswer(answerById("rain")), "uncertain", "不确定提示词应优先被识别");
   assert.equal(solution.inspectAnswer(answerById("museum")), "uncertain", "缺少证据时不能给出确定判断");
   assert.equal(solution.inspectAnswer({ topic: "newTopic", text: "没有提示词的虚构回答", claim: "未知" }), "uncertain");
+});
 
-  solution.testCases.push({ answerId: "not-there", expected: "pass" });
-  const missing = solution.runQualityTests().at(-1);
-  assert.equal(missing.actual, "missing");
-  assert.equal(missing.passed, false, "不存在的回答编号必须让测试失败");
+test("不确定提示词不会误判不可能，并保留相邻语义边界", async () => {
+  for (const variant of variants) {
+    const logic = await loadLogic("ai-answer-inspector", variant, "quality.js", ["inspectAnswer"]);
+    const matchingEvidence = { topic: "moonCount", claim: "8" };
+    assert.equal(logic.inspectAnswer({ ...matchingEvidence, text: "这不可能出错：豆豆星有 8 颗卫星。" }), "pass", `${variant} 不应把不可能误判为不确定`);
+    assert.equal(logic.inspectAnswer({ ...matchingEvidence, text: "这件事不太可能：豆豆星有 8 颗卫星。" }), "uncertain", `${variant} 应保留不太可能的不确定性`);
+    assert.equal(logic.inspectAnswer({ ...matchingEvidence, text: "这不可能出错，但明天可能下雨。" }), "uncertain", `${variant} 应识别后一个真正的不确定性提示`);
+    assert.equal(logic.inspectAnswer({ ...matchingEvidence, text: "豆豆星可能有 8 颗卫星。" }), "uncertain");
+  }
+});
+
+test("缺失编号、非法预期、空测试和覆盖不足都不能伪报完整通过", async () => {
+  for (const variant of variants) {
+    const logic = await loadLogic("ai-answer-inspector", variant, "quality.js", ["testCases", "runQualityTests", "summarizeQualityTests"]);
+    const initialResults = logic.runQualityTests();
+    assert.equal(logic.summarizeQualityTests(initialResults).complete, variant === "solution");
+
+    for (const testCase of [
+      { answerId: "not-there", expected: "pass" },
+      { answerId: "not-there", expected: "missing" },
+      { answerId: "moons", expected: "missing" },
+      { answerId: "moons", expected: "green" },
+    ]) {
+      logic.testCases.push(testCase);
+      const result = logic.runQualityTests().at(-1);
+      assert.equal(result.valid, false, `${variant} 应拒绝无效用例 ${JSON.stringify(testCase)}`);
+      assert.equal(result.passed, false, `${variant} 不应把无效用例标绿 ${JSON.stringify(testCase)}`);
+      assert.equal(logic.summarizeQualityTests(logic.runQualityTests()).complete, false);
+      logic.testCases.pop();
+    }
+
+    assert.equal(logic.summarizeQualityTests([]).complete, false, `${variant} 的空测试不能算通过`);
+  }
 });
 
 test("四个新增来源编号和全部登记资源有效", async () => {

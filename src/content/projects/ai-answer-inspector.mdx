@@ -77,15 +77,15 @@ sourceId: original-pr5l-ai-answer-inspector-course
 const uncertaintyHints = ["可能", "不确定", "无法确认", "没有足够信息"];
 ```
 
-再新增 `{ answerId: "rain", expected: "uncertain" }`。`inspectAnswer` 使用 `some` 逐项检查提示词是否出现在回答中，只要找到一项，就进入 `uncertain` 分支。修改提示词后运行，确认这条回答被识别为“不确定”。
+再新增 `{ answerId: "rain", expected: "uncertain" }`。`hasUncertaintyHint` 会先排除确定否定的“不可能”，再使用 `some` 逐项检查提示词，避免把“这不可能出错”误判为不确定；“不太可能”和回答中另外出现的“可能”仍会被识别。找到有效提示词后，`inspectAnswer` 就进入 `uncertain` 分支。修改提示词后运行，确认这条回答被识别为“不确定”。
 
 ### 步骤 5：为“没有证据”设计边界测试
 
-`museum` 的 `topic` 是 `museumHours`，但 `evidenceCards` 没有这个条目。新增 `{ answerId: "museum", expected: "uncertain" }`，运行后观察结果。`Object.hasOwn` 检查证据对象是否真的有这个主题；没有证据时，程序不应该把语气肯定的“一定开门”当作事实。
+`museum` 的 `topic` 是 `museumHours`，但 `evidenceCards` 没有这个条目。新增 `{ answerId: "museum", expected: "uncertain" }`，运行后观察结果。`Object.hasOwn` 检查证据对象是否真的有这个主题；没有证据时，程序不应该把语气肯定的“一定开门”当作事实。回答编号不存在或 `expected` 不是 `pass`、`fail`、`uncertain` 之一时，用例会显示红色的“无效用例”，不能靠把 `expected` 写成 `missing` 来制造通过。
 
 ### 步骤 6：验证测试能抓住错误
 
-六条回答都被覆盖、六个测试都符合预期后，临时把 `moons` 的 `expected` 从 `pass` 改成 `fail`。再次运行，应该只有这条测试显示“需要检查”。把 `pass` 改回来并恢复全部通过。这一步验证了测试确实会比较结果，而不是永远显示成功。
+六条回答都被覆盖、六个测试都符合预期后，临时把 `moons` 的 `expected` 从 `pass` 改成 `fail`。再次运行，应该只有这条测试显示“需要检查”。把 `pass` 改回来并恢复全部通过。只有测试全部有效、全部符合预期并覆盖所有回答时，总结才显示“测试与覆盖完整”；空测试或覆盖不足都不会被算作完整通过。这一步验证了测试确实会比较结果，而不是永远显示成功。
 
 ## 理解检查
 

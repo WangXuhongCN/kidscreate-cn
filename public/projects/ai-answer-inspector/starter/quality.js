@@ -1,4 +1,5 @@
 const uncertaintyHints = ["可能"];
+const validResults = ["pass", "fail", "uncertain"];
 
 const evidenceCards = {
   moonCount: {
@@ -67,8 +68,13 @@ const testCases = [
   { answerId: "forest", expected: "fail" },
 ];
 
+function hasUncertaintyHint(text) {
+  const withoutImpossibleClaims = text.replaceAll("不可能", "");
+  return uncertaintyHints.some((hint) => withoutImpossibleClaims.includes(hint));
+}
+
 function inspectAnswer(answer) {
-  if (uncertaintyHints.some((hint) => answer.text.includes(hint))) {
+  if (hasUncertaintyHint(answer.text)) {
     return "uncertain";
   }
   if (!Object.hasOwn(evidenceCards, answer.topic)) {
@@ -81,13 +87,27 @@ function runQualityTests() {
   return testCases.map((testCase) => {
     const answer = answers.find((item) => item.id === testCase.answerId);
     const actual = answer ? inspectAnswer(answer) : "missing";
+    const valid = Boolean(answer) && validResults.includes(testCase.expected) && validResults.includes(actual);
     return {
       answerId: testCase.answerId,
       expected: testCase.expected,
       actual,
-      passed: actual === testCase.expected,
+      valid,
+      passed: valid && actual === testCase.expected,
     };
   });
+}
+
+function summarizeQualityTests(results) {
+  const passed = results.filter((result) => result.passed).length;
+  const covered = new Set(results.filter((result) => validResults.includes(result.actual)).map((result) => result.answerId)).size;
+  return {
+    passed,
+    total: results.length,
+    covered,
+    answerCount: answers.length,
+    complete: results.length > 0 && passed === results.length && covered === answers.length,
+  };
 }
 
 const statusLabels = {
@@ -118,8 +138,9 @@ function renderTests(results = []) {
   for (const result of results) {
     const row = createElement("div", `test-row ${result.passed ? "test-passed" : "test-retry"}`);
     row.append(createElement("strong", "", `用例：${result.answerId}`));
-    const detail = `预期：${statusLabels[result.expected] ?? "无效预期"}；实际：${statusLabels[result.actual]}`;
-    row.append(createElement("p", "test-detail", `${detail}；${result.passed ? "测试通过" : "需要检查"}`));
+    const detail = `预期：${statusLabels[result.expected] ?? "无效预期"}；实际：${statusLabels[result.actual] ?? "无效结果"}`;
+    const outcome = result.passed ? "测试通过" : result.valid ? "需要检查" : "无效用例，需要检查";
+    row.append(createElement("p", "test-detail", `${detail}；${outcome}`));
     testList.append(row);
   }
 }
@@ -145,9 +166,10 @@ function renderAnswers(results = []) {
 
 runButton.addEventListener("click", () => {
   const results = runQualityTests();
-  const passed = results.filter((result) => result.passed).length;
-  const covered = new Set(results.filter((result) => result.actual !== "missing").map((result) => result.answerId)).size;
-  summary.textContent = `${passed}/${results.length} 个测试符合预期；覆盖 ${covered}/${answers.length} 条回答。`;
+  const report = summarizeQualityTests(results);
+  summary.textContent = report.total === 0
+    ? "没有测试用例，不能判定通过。"
+    : `${report.passed}/${report.total} 个测试符合预期；覆盖 ${report.covered}/${report.answerCount} 条回答；${report.complete ? "测试与覆盖完整。" : "结果或覆盖仍需检查。"}`;
   renderTests(results);
   renderAnswers(results);
 });
