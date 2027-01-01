@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .astro/
+public/projects/*/*-starter.zip
+public/projects/*/*-solution.zip
 .DS_Store
 *.log
 .env

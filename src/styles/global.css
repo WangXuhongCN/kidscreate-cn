@@ -190,6 +190,72 @@ main,
   font-size: 1.15rem;
 }
 
+.run-panel {
+  margin-block: 2rem;
+  padding: 1.25rem;
+  border: 1px solid #cbded8;
+  border-radius: 1rem;
+  background: #f1f8f5;
+}
+
+.run-panel h2,
+.run-panel h3 {
+  color: #174d48;
+}
+
+.run-panel h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.download-link {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: #176b62;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.download-grid article {
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.download-grid h3 {
+  margin-top: 0;
+}
+
+.run-panel pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #e5f3ef;
+  line-height: 1.5;
+}
+
+.file-trees pre {
+  margin: 0;
+}
+
 .learning-goals {
   margin-block: 2rem;
 }
@@ -229,5 +295,9 @@ main,
 
   .project-card {
     grid-column: auto;
+  }
+
+  .download-grid {
+    grid-template-columns: 1fr;
   }
 }

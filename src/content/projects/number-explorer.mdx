@@ -13,6 +13,14 @@ tools:
   - 一台安装 Python 3 的电脑
   - 能保存纯文本的编辑器
   - 能运行 Python 命令的终端
+resources:
+  runtime: python-local
+  starterPath: projects/number-explorer/starter/
+  solutionPath: projects/number-explorer/solution/
+  entryFile: main.py
+  supportFiles: []
+  starterDownload: projects/number-explorer/number-explorer-starter.zip
+  solutionDownload: projects/number-explorer/number-explorer-solution.zip
 tags:
   - Python
   - 文字互动
@@ -20,11 +28,9 @@ tags:
   - 循环
   - 随机
 order: 21
-status: draft
+status: published
 sourceId: original-pr5c-number-explorer-course
 ---
-
-> 这是一个完整的本地 Python 3 项目。当前内容模型只支持网页入口，因此本项目暂不发布到网页项目列表，也不提供在线运行器。
 
 ## 最后会做出什么
 
@@ -36,10 +42,11 @@ sourceId: original-pr5c-number-explorer-course
 
 - 不需要会编程，也不需要安装任何第三方包。`random` 是 Python 自带的模块。
 - 请大人确认电脑已经安装 Python 3。在终端输入 `python3 --version`，能看到版本号就可以继续；部分 Windows 电脑需要使用 `python --version`。
-- 在仓库根目录打开终端，运行：
+- 点击上方的“下载起始包（ZIP）”，把压缩包下载到电脑并解压。
+- 在解压出的 `number-explorer-starter` 文件夹中打开终端，运行：
 
 ```bash
-python3 public/projects/number-explorer/starter/main.py
+python3 main.py
 ```
 
 如果系统只认识 `python` 命令，就把命令开头的 `python3` 换成 `python`。每次只能输入一个整数并按回车；修改代码后要先保存，再重新运行。
@@ -48,8 +55,8 @@ python3 public/projects/number-explorer/starter/main.py
 
 | 文件 | 这次用它做什么 |
 | --- | --- |
-| `public/projects/number-explorer/starter/main.py` | 可以运行的起始游戏，先修改这里 |
-| `public/projects/number-explorer/solution/main.py` | 一种完成修改的参考答案，不是唯一答案 |
+| `number-explorer-starter/main.py` | 可以运行的起始游戏，先修改这里 |
+| `number-explorer-solution/main.py` | 一种完成修改的参考答案，不是唯一答案 |
 
 两个文件都能独立运行，不读取其他文件，也不访问网络。秘密数字每局都可能不同，所以两次运行的结果不必完全一样。
 
@@ -94,10 +101,10 @@ python3 public/projects/number-explorer/starter/main.py
 
 ## 参考答案
 
-先完成自己的版本，再查看 `public/projects/number-explorer/solution/main.py`。参考答案把游戏改成四次猜 1 到 8 的“星光数字”，并换了一套提示。运行方法相同：
+先完成自己的版本，再下载并解压参考包。参考答案把游戏改成四次猜 1 到 8 的“星光数字”，并换了一套提示。进入 `number-explorer-solution` 文件夹后运行：
 
 ```bash
-python3 public/projects/number-explorer/solution/main.py
+python3 main.py
 ```
 
 参考答案不是唯一正确作品。你也可以保留原来的中文提示，只修改范围和次数。
