@@ -245,6 +245,7 @@ test("质数两套作品覆盖定义边界、平方数、非整数和输入范�
 
     const html = await readVariant("prime-detective", variant, "index.html");
     const script = await readVariant("prime-detective", variant, "detective.js");
+    assert.match(html, /<form id="number-form" novalidate>/, `${variant} 必须统一使用自定义输入校验`);
     const { elements, mathApi } = runPrime(html, script);
     for (const [value, expected] of cases) {
       assert.equal(mathApi.isPrime(value), expected, `${variant} 的 isPrime(${value}) 判断错误`);
@@ -258,9 +259,16 @@ test("质数两套作品覆盖定义边界、平方数、非整数和输入范�
       assert.equal(elements.get("detective-result").dataset.kind, kind);
       assert.ok(elements.get("evidence").textContent.length > 0);
     }
-    for (const value of ["", 2.5, 101]) {
+    investigate(elements, 100);
+    const previousResult = elements.get("detective-result").textContent;
+    const previousEvidence = elements.get("evidence").textContent;
+    assert.equal(elements.get("detective-result").dataset.kind, "composite");
+
+    for (const value of [-4, 2.5, 101, ""]) {
       investigate(elements, value);
       assert.equal(elements.get("detective-result").dataset.kind, "invalid");
+      assert.notEqual(elements.get("detective-result").textContent, previousResult, "非法输入不能残留上一份结论");
+      assert.notEqual(elements.get("evidence").textContent, previousEvidence, "非法输入不能残留上一份因数证据");
     }
 
     click(elements.get("run-tests"));
