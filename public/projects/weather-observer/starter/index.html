@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>班级天气观察员</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="weather.js" defer></script>
+  </head>
+  <body>
+    <main class="observer">
+      <header class="hero">
+        <p class="eyebrow">虚构数据实验</p>
+        <h1>班级天气观察员</h1>
+        <p>选一选天气，看看表格、分类和柱状图怎样一起变化。</p>
+        <p class="data-note">这些记录全部为练习编造，不来自真实班级。</p>
+      </header>
+
+      <section class="panel" aria-labelledby="filter-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-number">第一步</p>
+            <h2 id="filter-title">选择要观察的天气</h2>
+          </div>
+          <p id="record-summary" class="summary" aria-live="polite"></p>
+        </div>
+        <div class="filters" aria-label="按天气筛选">
+          <button type="button" data-weather="全部" aria-pressed="true">全部</button>
+          <button type="button" data-weather="晴天" aria-pressed="false">晴天</button>
+          <button type="button" data-weather="多云" aria-pressed="false">多云</button>
+          <button type="button" data-weather="雨天" aria-pressed="false">雨天</button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel" aria-labelledby="table-title">
+          <p class="section-number">第二步</p>
+          <h2 id="table-title">读一读每条记录</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">观察日</th>
+                  <th scope="col">天气</th>
+                  <th scope="col">温度</th>
+                  <th scope="col">温度分类</th>
+                </tr>
+              </thead>
+              <tbody id="observation-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="chart-title">
+          <p class="section-number">第三步</p>
+          <h2 id="chart-title">数一数有几种天气</h2>
+          <p class="chart-help">柱子和数字只统计当前筛选出的记录。</p>
+          <div id="weather-chart" class="chart" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="rule-note">
+        <strong>规则小提示</strong>
+        <p id="rule-description"></p>
+      </aside>
+      <noscript>请在浏览器中启用 JavaScript，再开始天气观察。</noscript>
+    </main>
+  </body>
+</html>
