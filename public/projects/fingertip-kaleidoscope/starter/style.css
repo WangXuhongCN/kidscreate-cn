@@ -1,0 +1,75 @@
+:root {
+  color: #302a46;
+  background: #f6f2ff;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.studio {
+  width: min(680px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+
+.studio-label {
+  color: #7054a3;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  color: #493475;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+}
+
+canvas {
+  display: block;
+  width: min(360px, 100%);
+  height: auto;
+  margin: 1.5rem auto;
+  border: 3px solid #dfd4f5;
+  border-radius: 1.5rem;
+  background: #fffdf8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+button {
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #65459a;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e5dcf4;
+  color: #493475;
+}
+
+button:focus-visible {
+  outline: 4px solid #e76f91;
+  outline-offset: 4px;
+}
+
+.status {
+  min-height: 1.7em;
+  color: #5e5471;
+}

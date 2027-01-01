@@ -43,5 +43,71 @@
       "public/projects/forest-letter/solution/story.js"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5f-fingertip-kaleidoscope-course",
+    "kind": "original",
+    "title": "指尖万花筒（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/fingertip-kaleidoscope.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5f-fingertip-kaleidoscope-code",
+    "kind": "original",
+    "title": "指尖万花筒（起始作品、参考答案代码与代码生成图案）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；Canvas 图案由代码生成，未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/fingertip-kaleidoscope/starter/index.html",
+      "public/projects/fingertip-kaleidoscope/starter/style.css",
+      "public/projects/fingertip-kaleidoscope/starter/art.js",
+      "public/projects/fingertip-kaleidoscope/solution/index.html",
+      "public/projects/fingertip-kaleidoscope/solution/style.css",
+      "public/projects/fingertip-kaleidoscope/solution/art.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5f-color-rhythm-box-course",
+    "kind": "original",
+    "title": "颜色节奏盒（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/color-rhythm-box.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5f-color-rhythm-box-code",
+    "kind": "original",
+    "title": "颜色节奏盒（起始作品、参考答案代码与代码生成声音）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；声音由 Web Audio 现场合成，未使用外部音乐、录音、图片、字体或代码库",
+    "assets": [
+      "public/projects/color-rhythm-box/starter/index.html",
+      "public/projects/color-rhythm-box/starter/style.css",
+      "public/projects/color-rhythm-box/starter/rhythm.js",
+      "public/projects/color-rhythm-box/solution/index.html",
+      "public/projects/color-rhythm-box/solution/style.css",
+      "public/projects/color-rhythm-box/solution/rhythm.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

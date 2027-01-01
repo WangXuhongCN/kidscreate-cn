@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>颜色节奏盒</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="rhythm.js" defer></script>
+  </head>
+  <body>
+    <main class="rhythm-box">
+      <p class="box-label">Web Audio 数字音乐</p>
+      <h1>颜色节奏盒</h1>
+      <p>声音只在你点击后响起。先调低音量，再选一种颜色。</p>
+      <section class="pads" aria-label="四个声音按钮">
+        <button id="pad-coral" class="pad coral" type="button">红 · do</button>
+        <button id="pad-yellow" class="pad yellow" type="button">黄 · mi</button>
+        <button id="pad-blue" class="pad blue" type="button">蓝 · sol</button>
+        <button id="pad-purple" class="pad purple" type="button">紫 · 高 do</button>
+      </section>
+      <p id="beat-feedback" class="feedback" aria-live="polite">请点击一个颜色按钮，开始第一拍。</p>
+      <p class="silent-tip">没有声音也能玩：看按钮发亮和上方文字，用手动点击与停顿完成节奏。</p>
+      <section class="pattern-card" aria-labelledby="pattern-title">
+        <h2 id="pattern-title">试一试这条四拍节奏</h2>
+        <p id="pattern">红 → 黄 → 红 → 蓝</p>
+        <p>每点击一次数一拍。第二遍试一试在第二拍后多停一会儿。</p>
+      </section>
+      <noscript>请在浏览器中启用 JavaScript，再开始演奏。</noscript>
+    </main>
+  </body>
+</html>
