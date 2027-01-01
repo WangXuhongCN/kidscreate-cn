@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>自动避障小车</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="car.js" defer></script>
+  </head>
+  <body>
+    <main class="project">
+      <header class="intro">
+        <p class="eyebrow">模拟传感器 · 条件 · 循环</p>
+        <h1>自动避障小车</h1>
+        <p>小车反复读取前方距离，按规则前进或换道。这只是浏览器模拟，不会连接或控制真实小车。</p>
+      </header>
+      <section class="playground" aria-label="自动避障小车模拟器">
+        <div class="readouts">
+          <p>模拟传感器：<strong id="sensor-value">尚未读取</strong></p>
+          <p>安全距离规则：<strong id="rule-value"></strong></p>
+        </div>
+        <div id="road" class="road" role="img" aria-label="双车道模拟道路，小车从左向右行驶"></div>
+        <div class="legend">
+          <span><i class="legend-car"></i>小车</span>
+          <span><i class="legend-block"></i>路障</span>
+          <span><i class="legend-finish"></i>终点</span>
+        </div>
+        <div class="actions">
+          <button id="step-button" type="button">循环一次</button>
+          <button id="run-button" type="button">自动运行</button>
+          <button id="reset-button" class="secondary" type="button">重新开始</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <section class="log-panel" aria-labelledby="log-title">
+          <h2 id="log-title">判断记录</h2>
+          <ol id="history" class="history"></ol>
+        </section>
+      </section>
+      <noscript>请启用 JavaScript 后再运行这个浏览器模拟。</noscript>
+    </main>
+  </body>
+</html>
