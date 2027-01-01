@@ -73,6 +73,12 @@ try {
 
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 375,
+    height: 812,
+    deviceScaleFactor: 1,
+    mobile: true,
+  }, sessionId);
 
   async function evaluate(expression) {
     const response = await send("Runtime.evaluate", {
@@ -86,10 +92,16 @@ try {
     return response.result.value;
   }
 
-  async function openProject(relativePath) {
-    const url = pathToFileURL(path.resolve(relativePath)).href;
-    await send("Page.navigate", { url }, sessionId);
-    await waitFor(`location.href === ${JSON.stringify(url)} && document.readyState === "complete"`);
+  async function openProject(relativePath, query = "") {
+    const url = new URL(pathToFileURL(path.resolve(relativePath)));
+    url.search = query;
+    await send("Page.navigate", { url: url.href }, sessionId);
+    await waitFor(`location.href === ${JSON.stringify(url.href)} && document.readyState === "complete"`);
+    assert.equal(
+      await evaluate("document.documentElement.scrollWidth <= window.innerWidth"),
+      true,
+      `${relativePath} 在 375px 视口不应横向溢出`,
+    );
   }
 
   async function waitFor(expression, timeout = 5000) {
@@ -101,63 +113,144 @@ try {
     throw new Error(`等待条件超时：${expression}`);
   }
 
-  for (const variant of ["starter", "solution"]) {
-    await openProject(`public/projects/led-morse/${variant}/index.html`);
-    const expectedMessage = variant === "starter" ? "SOS" : "HI";
-    assert.equal(await evaluate('document.querySelector("#message").value'), expectedMessage);
+  async function pressKey(key, code, windowsVirtualKeyCode) {
+    const text = key === "Enter" ? "\r" : key;
+    await send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key,
+      code,
+      windowsVirtualKeyCode,
+      nativeVirtualKeyCode: windowsVirtualKeyCode,
+      text,
+      unmodifiedText: text,
+    }, sessionId);
+    await send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key,
+      code,
+      windowsVirtualKeyCode,
+      nativeVirtualKeyCode: windowsVirtualKeyCode,
+    }, sessionId);
+  }
 
-    if (variant === "starter") {
-      await evaluate('document.querySelector("#start-button").click()');
-      await pause(100);
-      assert.equal(await evaluate('document.querySelector("#signal-preview").textContent'), "... / --- / ...");
-      assert.equal(await evaluate('document.querySelector("#start-button").disabled'), true);
-      assert.equal(await evaluate('document.querySelector("#stop-button").disabled'), false);
-      assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), true);
-      await evaluate('document.querySelector("#stop-button").click()');
-      assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), false);
-      assert.match(await evaluate('document.querySelector("#status").textContent'), /已停止/);
+  async function readVotes() {
+    return evaluate(`({
+      a: document.querySelector("#choice-a-count").textContent,
+      b: document.querySelector("#choice-b-count").textContent,
+      total: document.querySelector("#total-count").textContent,
+    })`);
+  }
 
-      await evaluate('document.querySelector("#message").value = "I"');
-      await evaluate('document.querySelector("#start-button").click()');
-      await waitFor('document.querySelector("#status").textContent.includes("发送完成")');
-      assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), false);
-      assert.equal(await evaluate('document.querySelector("#start-button").disabled'), false);
+  async function assertVotes(expected) {
+    assert.deepEqual(await readVotes(), expected);
+  }
 
-      await evaluate('document.querySelector("#message").value = "你"');
-      await evaluate('document.querySelector("#start-button").click()');
-      assert.match(await evaluate('document.querySelector("#status").textContent'), /暂时没有/);
-    } else {
-      await evaluate('document.querySelector("#start-button").click()');
-      await waitFor('document.querySelector("#status").textContent.includes("HI 发送完成")', 6000);
-      assert.equal(await evaluate('document.querySelector("#signal-preview").textContent'), ".... / ..");
-      assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), false);
-    }
+  async function assertLedIdle() {
+    assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), false);
+    assert.equal(await evaluate('document.querySelector("#start-button").disabled'), false);
+    assert.equal(await evaluate('document.querySelector("#stop-button").disabled'), true);
+    assert.equal(await evaluate('document.querySelector("#message").disabled'), false);
   }
 
   for (const variant of ["starter", "solution"]) {
-    await openProject(`public/projects/button-vote/${variant}/index.html`);
+    await openProject(`public/projects/led-morse/${variant}/index.html`);
+    const expectedMessage = variant === "starter" ? "SOS" : "HI";
+    const expectedPreview = variant === "starter" ? "... / --- / ..." : ".... / ..";
+    const unitMilliseconds = variant === "starter" ? 240 : 180;
+    assert.equal(await evaluate('document.querySelector("#message").value'), expectedMessage);
+
+    for (const emptyValue of ["", "   "]) {
+      await evaluate(`document.querySelector("#message").value = ${JSON.stringify(emptyValue)}`);
+      await evaluate('document.querySelector("#start-button").click()');
+      assert.match(await evaluate('document.querySelector("#status").textContent'), /请先输入/);
+      await assertLedIdle();
+    }
+
+    for (const invalidValue of ["S OS", "你"]) {
+      await evaluate(`document.querySelector("#message").value = ${JSON.stringify(invalidValue)}`);
+      await evaluate('document.querySelector("#start-button").click()');
+      assert.match(await evaluate('document.querySelector("#status").textContent'), /暂时没有/);
+      await assertLedIdle();
+    }
+
+    await evaluate(`document.querySelector("#message").value = ${JSON.stringify(expectedMessage)}`);
+    await evaluate('document.querySelector("#start-button").click()');
+    assert.equal(await evaluate('document.querySelector("#signal-preview").textContent'), expectedPreview);
+    assert.equal(await evaluate('document.querySelector("#start-button").disabled'), true);
+    assert.equal(await evaluate('document.querySelector("#stop-button").disabled'), false);
+    assert.equal(await evaluate('document.querySelector("#message").disabled'), true);
+    await pause(unitMilliseconds * 0.5);
+    assert.equal(await evaluate('document.querySelector("#led").classList.contains("is-on")'), true);
+
+    await evaluate('document.querySelector("#stop-button").click()');
+    assert.match(await evaluate('document.querySelector("#status").textContent'), /已停止/);
+    await assertLedIdle();
+
+    await evaluate('document.querySelector("#message").value = "I"');
+    await evaluate('document.querySelector("#start-button").click()');
+    await pause(unitMilliseconds * 0.65);
+    assert.equal(
+      await evaluate('document.querySelector("#led").classList.contains("is-on")'),
+      true,
+      "停止后立即重发时，旧任务不应熄灭新任务的 LED",
+    );
+    assert.match(await evaluate('document.querySelector("#status").textContent'), /正在发送 I/);
+    await waitFor('document.querySelector("#status").textContent.includes("I 发送完成")');
+    await assertLedIdle();
+
+    await evaluate(`document.querySelector("#message").value = ${JSON.stringify(expectedMessage)}`);
+    await evaluate('document.querySelector("#start-button").click()');
+    await waitFor(`document.querySelector("#status").textContent.includes(${JSON.stringify(`${expectedMessage} 发送完成`)})`, 10000);
+    assert.equal(await evaluate('document.querySelector("#signal-preview").textContent'), expectedPreview);
+    await assertLedIdle();
+
+    await evaluate('document.querySelector("#message").value = "i2"');
+    await evaluate('document.querySelector("#start-button").click()');
+    assert.equal(await evaluate('document.querySelector("#signal-preview").textContent'), ".. / ..---");
+    assert.match(await evaluate('document.querySelector("#status").textContent'), /正在发送 I2/);
+    await evaluate('document.querySelector("#stop-button").click()');
+    await assertLedIdle();
+  }
+
+  for (const variant of ["starter", "solution"]) {
+    const projectPath = `public/projects/button-vote/${variant}/index.html`;
+    await openProject(projectPath);
     const expectedQuestion = variant === "starter" ? "周末想去哪里？" : "课间想先读故事，还是先做运动？";
     assert.equal(await evaluate('document.querySelector("#question").textContent'), expectedQuestion);
+    await assertVotes({ a: "0", b: "0", total: "0" });
+
+    await evaluate('document.querySelector("#choice-a-button").focus()');
+    await pressKey("Enter", "Enter", 13);
+    await assertVotes({ a: "1", b: "0", total: "1" });
+    await evaluate('document.querySelector("#choice-b-button").focus()');
+    await pressKey(" ", "Space", 32);
+    await assertVotes({ a: "1", b: "1", total: "2" });
+
+    for (let index = 0; index < 20; index += 1) {
+      await evaluate('document.querySelector("#choice-a-button").click()');
+    }
+    await assertVotes({ a: "21", b: "1", total: "22" });
+
+    await evaluate('document.querySelector("#reset-button").click()');
+    await assertVotes({ a: "0", b: "0", total: "0" });
+    assert.match(await evaluate('document.querySelector("#status").textContent'), /已清零/);
 
     await evaluate('document.querySelector("#choice-a-button").click()');
     await evaluate('document.querySelector("#choice-a-button").click()');
     await evaluate('document.querySelector("#choice-b-button").click()');
-    assert.deepEqual(await evaluate(`({
-      a: document.querySelector("#choice-a-count").textContent,
-      b: document.querySelector("#choice-b-count").textContent,
-      total: document.querySelector("#total-count").textContent,
-    })`), { a: "2", b: "1", total: "3" });
-
+    await assertVotes({ a: "2", b: "1", total: "3" });
     await evaluate('document.querySelector("#reset-button").click()');
-    assert.deepEqual(await evaluate(`({
-      a: document.querySelector("#choice-a-count").textContent,
-      b: document.querySelector("#choice-b-count").textContent,
-      total: document.querySelector("#total-count").textContent,
-    })`), { a: "0", b: "0", total: "0" });
-    assert.match(await evaluate('document.querySelector("#status").textContent'), /已清零/);
+    await assertVotes({ a: "0", b: "0", total: "0" });
+
+    await evaluate('document.querySelector("#choice-b-button").click()');
+    await evaluate('document.querySelector("#choice-b-button").click()');
+    await assertVotes({ a: "0", b: "2", total: "2" });
+    await openProject(projectPath, "refresh=1");
+    await assertVotes({ a: "0", b: "0", total: "0" });
+    assert.equal(await evaluate('document.querySelector("#question").textContent'), expectedQuestion);
   }
 
-  console.log("Chrome 功能检查通过：两个项目的起始版与参考版均可运行；LED 完成/停止/错误提示和投票/清零行为正确。");
+  console.log("Chrome 功能检查通过：两版 LED 的空/空白/内部空格/中文拒绝、小写与数字、完成、停止后立即重发、旧任务隔离均正确；两版投票的 Enter/Space、连续计数、清零、刷新归零及四页 375px 无横向溢出均正确。");
 } finally {
   if (socket) socket.close();
   if (chrome && chrome.exitCode === null && chrome.signalCode === null) chrome.kill("SIGTERM");

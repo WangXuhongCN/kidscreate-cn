@@ -127,5 +127,24 @@
       "scripts/check-hardware-browser.mjs"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "third-party-gpiozero-optional-runtime",
+    "kind": "third-party",
+    "title": "GPIOZero（可选树莓派实体示例运行时依赖）",
+    "creator": "Ben Nuttall、Dave Jones 和 GPIO Zero 贡献者",
+    "sourceUrl": "https://github.com/gpiozero/gpiozero",
+    "license": "BSD 3-Clause",
+    "licenseUrl": "https://github.com/gpiozero/gpiozero/blob/main/LICENSE.rst",
+    "changes": "未复制、修改或捆绑 GPIOZero 源代码；仅在可选 Python 示例中导入，浏览器作品不加载此依赖",
+    "assets": [],
+    "dependencyName": "GPIOZero",
+    "purpose": "LED 示例使用 LED 接口输出 GPIO17；投票示例使用 Button 接口读取 GPIO17、GPIO27、GPIO22",
+    "officialDocumentation": "https://gpiozero.readthedocs.io/",
+    "usedBy": [
+      "public/projects/led-morse/hardware/led_morse.py",
+      "public/projects/button-vote/hardware/button_vote.py"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

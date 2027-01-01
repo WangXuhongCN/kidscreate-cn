@@ -124,3 +124,23 @@ test("参考答案与起始版本不同，来源登记中的资源全部存在",
   assert.ok(ids.has("original-pr1-forest-letter-course"));
   assert.ok(ids.has("original-pr1-forest-letter-code"));
 });
+
+test("GPIOZero 可选依赖登记官方来源、许可、用途和实际使用文件", async () => {
+  const sources = JSON.parse(await readFile("content/sources.json", "utf8"));
+  const dependency = sources.find((source) => source.id === "third-party-gpiozero-optional-runtime");
+
+  assert.ok(dependency, "缺少 GPIOZero 第三方依赖登记");
+  assert.equal(dependency.kind, "third-party");
+  assert.equal(dependency.dependencyName, "GPIOZero");
+  assert.equal(dependency.sourceUrl, "https://github.com/gpiozero/gpiozero");
+  assert.equal(dependency.officialDocumentation, "https://gpiozero.readthedocs.io/");
+  assert.equal(dependency.license, "BSD 3-Clause");
+  assert.equal(dependency.licenseUrl, "https://github.com/gpiozero/gpiozero/blob/main/LICENSE.rst");
+  assert.ok(dependency.creator && dependency.purpose, "依赖必须登记作者和用途");
+  assert.ok(dependency.usedBy.length > 0, "依赖必须列出使用它的文件");
+
+  for (const file of dependency.usedBy) {
+    assert.ok(existsSync(file), `依赖使用文件不存在：${file}`);
+    assert.match(await readFile(file, "utf8"), /from gpiozero import/, `${file} 未实际导入 GPIOZero`);
+  }
+});
