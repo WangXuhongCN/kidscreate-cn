@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>月球重力跳一跳 · 参考版</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="jump.js" defer></script>
+  </head>
+  <body>
+    <main class="jump-lab">
+      <header>
+        <p class="eyebrow">科学模拟 · 简化模型</p>
+        <h1>月球重力跳一跳</h1>
+        <p>参考版把默认起跳速度改为 5 m/s。保持这个速度不变，再比较两种重力数值。</p>
+      </header>
+
+      <aside class="model-note" aria-label="模型提醒">
+        <strong>动画不是登月实验，也不是科学证明。</strong>
+        这里只使用一个忽略空气阻力、身体动作和宇航服影响的竖直跳跃公式。月球和地球按钮只是采用约 1.6 与 9.8 的重力数值。
+      </aside>
+
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">设置起跳条件</h2>
+        <div class="presets" aria-label="重力预设">
+          <button id="moon-preset" type="button" data-gravity="1.6" aria-pressed="true">用月球数值 1.6</button>
+          <button id="earth-preset" class="secondary" type="button" data-gravity="9.8" aria-pressed="false">用地球数值 9.8</button>
+        </div>
+
+        <label for="gravity">
+          重力数值
+          <output id="gravity-value" for="gravity">1.6 m/s²</output>
+        </label>
+        <input id="gravity" type="range" min="0.5" max="12" step="0.1" value="1.6" />
+        <div class="range-labels" aria-hidden="true"><span>0.5</span><span>12 m/s²</span></div>
+
+        <label for="speed">
+          起跳速度
+          <output id="speed-value" for="speed">5.0 m/s</output>
+        </label>
+        <input id="speed" type="range" min="0" max="8" step="0.5" value="5" />
+        <div class="range-labels" aria-hidden="true"><span>0</span><span>8 m/s</span></div>
+
+        <div class="actions">
+          <button id="run" type="button">跳一次</button>
+          <button id="record" type="button">记录这次结果</button>
+          <button id="clear" class="secondary" type="button">清空记录</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="result" aria-labelledby="result-title">
+        <div class="result-heading">
+          <div>
+            <h2 id="result-title">模型结果</h2>
+            <p id="scene-name">月球数值</p>
+          </div>
+          <div class="numbers">
+            <p><strong id="jump-height">0.00</strong> 米<br /><span>模型最高高度</span></p>
+            <p><strong id="air-time">0.00</strong> 秒<br /><span>模型空中时间</span></p>
+          </div>
+        </div>
+
+        <div id="jump-stage" class="jump-stage" role="img" aria-label="尚未运行的跳跃模型">
+          <div class="stars" aria-hidden="true">· ✦ · · ✧ ·</div>
+          <div id="jumper" class="jumper" aria-hidden="true">
+            <span class="helmet"></span>
+            <span class="body-shape"></span>
+            <span class="legs"></span>
+          </div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+        <div id="trajectory" class="trajectory" aria-label="模型跳跃轨迹点"></div>
+        <p class="chart-caption">轨迹点来自公式计算；跳动画面统一用约 1.2 秒播放，不代表真实计时。</p>
+        <details class="formula">
+          <summary>看看模型怎样计算</summary>
+          <p>最高高度 = 起跳速度² ÷（2 × 重力数值）；空中时间 = 2 × 起跳速度 ÷ 重力数值。</p>
+        </details>
+      </section>
+
+      <section class="records" aria-labelledby="records-title">
+        <h2 id="records-title">我的对比实验</h2>
+        <p>先记录月球数值，再保持起跳速度不变，改用地球数值运行并记录。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>次数</th><th>场景</th><th>起跳速度</th><th>重力数值</th><th>最高高度</th><th>空中时间</th></tr>
+            </thead>
+            <tbody id="record-list">
+              <tr id="empty-record"><td colspan="6">还没有记录。运行后按“记录这次结果”。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <noscript>请在浏览器中启用 JavaScript，再运行这个简化模型。</noscript>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>种子生长实验室 · 参考版</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lab.js" defer></script>
+  </head>
+  <body>
+    <main class="lab">
+      <header class="lab-header">
+        <p class="eyebrow">科学模拟 · 简化模型</p>
+        <h1>种子生长实验室</h1>
+        <p>参考版从水分 6、每天光照 9 小时开始，观察 12 天的模型结果。</p>
+      </header>
+
+      <aside class="model-note" aria-label="模型提醒">
+        <strong>这不是真实种子的生长证明。</strong>
+        模型只计算水分、光照和“生长格”，没有模拟品种、土壤、天气或病虫害。动画只是把计算结果画出来。
+      </aside>
+
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">选择这次的条件</h2>
+        <label for="water">
+          水分档位
+          <output id="water-value" for="water">6</output>
+        </label>
+        <input id="water" type="range" min="0" max="16" step="1" value="6" />
+        <div class="range-labels" aria-hidden="true"><span>0</span><span>16</span></div>
+
+        <label for="light">
+          每天光照
+          <output id="light-value" for="light">9 小时</output>
+        </label>
+        <input id="light" type="range" min="0" max="12" step="1" value="9" />
+        <div class="range-labels" aria-hidden="true"><span>0 小时</span><span>12 小时</span></div>
+
+        <div class="actions">
+          <button id="run" type="button">运行 12 天</button>
+          <button id="record" type="button">记录这次结果</button>
+          <button id="clear" class="secondary" type="button">清空记录</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="result" aria-labelledby="result-title">
+        <div class="result-heading">
+          <div>
+            <h2 id="result-title">模型画面</h2>
+            <p id="condition"></p>
+          </div>
+          <p class="height-result"><strong id="final-height">0</strong> 生长格</p>
+        </div>
+        <div class="garden" id="plant" role="img" aria-label="尚未运行的模型植物">
+          <div class="plant-shape" aria-hidden="true">
+            <div id="plant-leaves" class="leaves"><span></span><span></span></div>
+            <div id="plant-stem" class="stem"></div>
+            <div class="seed"></div>
+          </div>
+          <div class="soil" aria-hidden="true"></div>
+        </div>
+        <div id="growth-chart" class="growth-chart" aria-label="每天的模型高度柱状图"></div>
+        <p class="chart-caption">每根柱子表示一天结束时的模型高度，不是真实厘米数。</p>
+      </section>
+
+      <section class="records" aria-labelledby="records-title">
+        <h2 id="records-title">我的实验记录</h2>
+        <p>试着只改水分或只改光照，其他条件保持不变，再比较两次记录。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>次数</th><th>水分</th><th>光照</th><th>最终高度</th><th>模型判断</th></tr>
+            </thead>
+            <tbody id="record-list">
+              <tr id="empty-record"><td colspan="5">还没有记录。运行后按“记录这次结果”。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <noscript>请在浏览器中启用 JavaScript，再运行这个简化模型。</noscript>
+    </main>
+  </body>
+</html>
