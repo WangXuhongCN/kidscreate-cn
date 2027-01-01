@@ -1,0 +1,53 @@
+:root { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #23364d; background: #f2f5fa; line-height: 1.6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { min-height: 44px; font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+.hero { padding: 40px max(20px, calc((100% - 1100px) / 2)); color: #fff; background: #283f6d; border-bottom: 10px solid #f0bd56; }
+.hero h1 { margin: 4px 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }
+.hero > p { max-width: 800px; }
+.eyebrow { margin: 0; font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
+.fiction-note { padding: 12px 16px; background: #ffffff17; border-left: 4px solid #f0bd56; }
+main { width: min(1100px, calc(100% - 32px)); margin: 28px auto 48px; }
+.dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.dashboard div { padding: 16px; background: #fff; border: 1px solid #dbe2ee; border-radius: 14px; }
+.dashboard span { display: block; color: #627086; font-size: .88rem; }
+.dashboard strong { display: block; font-size: 1.25rem; }
+.city-panel, .control-panel, .journey-panel { margin-top: 16px; padding: clamp(18px, 3vw, 30px); background: #fff; border: 1px solid #dbe2ee; border-radius: 20px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.section-heading h2, .control-panel h2, .journey-panel h2 { margin: 3px 0 16px; }
+.city-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 12px 0 20px; }
+.station { position: relative; min-width: 0; padding: 18px; background: #f6f8fc; border: 3px solid #b8c5db; border-radius: 18px; }
+.station:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: calc(100% + 3px); width: 26px; border-top: 5px dashed #e0a43e; }
+.station.has-bus { background: #fff8e5; border-color: #d79a2f; }
+.station-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.station-icon { display: grid; width: 42px; height: 42px; place-items: center; color: #fff; background: #56719e; border-radius: 12px; font-weight: 900; }
+.station h3 { margin: 12px 0 4px; font-size: 1.08rem; }
+.bus-badge { padding: 3px 8px; color: #684407; background: #f8d67e; border-radius: 999px; font-size: .76rem; font-weight: 800; }
+.waiting-label { margin: 0 0 8px; color: #627086; font-size: .85rem; }
+.passenger-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+.passenger-chip { padding: 3px 8px; background: #e4eaf4; border-radius: 7px; font-size: .82rem; }
+.empty-state { color: #627086; font-size: .85rem; }
+.bus-state { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; color: #fff; background: #3b537e; border-radius: 14px; }
+.bus-state p { margin: 0; text-align: right; }
+fieldset { padding: 0; border: 0; }
+legend { margin-bottom: 8px; font-weight: 800; }
+.destination-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.destination-buttons button, .secondary-action { padding: 8px 14px; color: #283f6d; background: #fff; border: 2px solid #9eacc4; border-radius: 10px; font-weight: 700; }
+.destination-buttons button[aria-pressed="true"] { color: #fff; background: #3b537e; }
+.hint { min-height: 1.6em; color: #627086; }
+.rule-explainer { padding: 12px; background: #f2f5fa; border-radius: 8px; }
+.primary-action { padding: 10px 20px; color: #fff; background: #b05232; border: 2px solid #b05232; border-radius: 10px; font-weight: 800; }
+.round-result { min-height: 1.6em; font-weight: 700; }
+.final-summary { display: none; padding: 14px; background: #fff3cf; border-left: 4px solid #d79a2f; }
+.final-summary.visible { display: block; }
+.journey-log { display: grid; gap: 8px; padding-left: 24px; }
+footer { padding: 24px 16px; color: #627086; text-align: center; }
+button:focus-visible { outline: 4px solid #b05232; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .dashboard { grid-template-columns: repeat(2, 1fr); }
+  .city-map { grid-template-columns: 1fr; gap: 22px; }
+  .station:not(:last-child)::after { top: calc(100% + 3px); left: 50%; width: 0; height: 22px; border-top: 0; border-left: 5px dashed #e0a43e; }
+  .bus-state { align-items: start; flex-direction: column; }
+  .bus-state p { text-align: left; }
+}

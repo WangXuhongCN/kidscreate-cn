@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园科学博览会</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="science.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">虚构数据 · 综合作品</p>
+    <h1>校园科学博览会</h1>
+    <p>选一个展位，读一读实验记录，再用图表和文字向参观者解释你的发现。</p>
+    <p class="fiction-note">页面中的学校、实验和数据全部为虚构，用来练习整理与表达，不是真实研究结论。</p>
+  </header>
+
+  <main>
+    <nav class="exhibit-tabs" aria-label="选择展位">
+      <button type="button" data-exhibit="light" aria-pressed="true">豆苗与光照</button>
+      <button type="button" data-exhibit="sugar" aria-pressed="false">水温与溶解</button>
+      <button type="button" data-exhibit="bridge" aria-pressed="false">纸桥与承重</button>
+    </nav>
+
+    <article class="exhibit-card" aria-labelledby="exhibit-title">
+      <p class="eyebrow" id="exhibit-kicker"></p>
+      <h2 id="exhibit-title"></h2>
+      <p class="question" id="exhibit-question"></p>
+      <dl class="experiment-facts">
+        <div><dt>每次只改变</dt><dd id="experiment-variable"></dd></div>
+        <div><dt>测量单位</dt><dd id="experiment-unit"></dd></div>
+        <div><dt>每组记录</dt><dd>3 轮虚构数据</dd></div>
+      </dl>
+
+      <section class="data-section" aria-labelledby="chart-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">第一眼证据</p>
+            <h3 id="chart-heading">实验数据图</h3>
+          </div>
+          <div class="view-switch" aria-label="图表显示方式">
+            <button type="button" data-mode="average" aria-pressed="true">看平均值</button>
+            <button type="button" data-mode="trials" aria-pressed="false">看每一轮</button>
+          </div>
+        </div>
+        <div id="bar-chart" class="bar-chart" aria-label="实验数据柱状图"></div>
+        <p class="chart-caption" id="chart-caption"></p>
+      </section>
+
+      <details class="data-table-wrap">
+        <summary>展开数据表，核对图中的数值</summary>
+        <div class="table-scroll">
+          <table>
+            <caption id="table-caption"></caption>
+            <thead><tr id="table-head"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <section class="explanation" aria-labelledby="explanation-heading">
+        <p class="eyebrow">互动讲解台</p>
+        <h3 id="explanation-heading">你会怎样向参观者介绍？</h3>
+        <p id="observation-prompt"></p>
+        <label for="best-choice">我选择的组别</label>
+        <select id="best-choice"></select>
+        <label for="claim-choice">我的结论范围</label>
+        <select id="claim-choice">
+          <option value="">请选择一种说法</option>
+          <option value="careful">只描述这次虚构数据，并提出新的问题</option>
+          <option value="certain">断定所有真实情况下都一定如此</option>
+        </select>
+        <button class="primary-action" id="check-explanation" type="button">检查我的讲解</button>
+        <p id="explanation-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <p id="reading-note" class="reading-note"></p>
+      </section>
+    </article>
+  </main>
+
+  <footer>原创练习作品 · 无网络请求 · 不收集任何信息</footer>
+</body>
+</html>

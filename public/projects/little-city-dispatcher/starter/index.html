@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小小城市调度员｜起始版</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="city.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">虚构城市 · 起始作品</p>
+    <h1>小小城市调度员</h1>
+    <p>巴士已经能按“先到先上”运行。选择每一轮的下一站，再决定怎样改进上客规则。</p>
+    <p class="fiction-note">城市、居民和出行需求全部为虚构；不定位、不收集真实行程。</p>
+  </header>
+  <main>
+    <section class="dashboard" aria-label="本轮概况">
+      <div><span>进度</span><strong id="round-status">第 1 / 6 轮</strong></div>
+      <div><span>已经送达</span><strong id="served-count">0 人</strong></div>
+      <div><span>仍在等候</span><strong id="waiting-count">4 人</strong></div>
+      <div><span>巴士座位</span><strong id="seat-status">0 / 4</strong></div>
+    </section>
+    <section class="city-panel">
+      <div class="section-heading"><h2>彩虹巴士路线图</h2><button id="reset-city" class="secondary-action" type="button">重新开始</button></div>
+      <div id="city-map" class="city-map">
+        <article class="station" data-station-card="home">
+          <div class="station-top"><span class="station-icon">家</span><span class="bus-badge" hidden>巴士在此</span></div>
+          <h3>云朵小区</h3><p class="waiting-label">等候去：</p><div class="passenger-list" data-waiting="home"></div>
+        </article>
+        <article class="station" data-station-card="library">
+          <div class="station-top"><span class="station-icon">书</span><span class="bus-badge" hidden>巴士在此</span></div>
+          <h3>绘本图书馆</h3><p class="waiting-label">等候去：</p><div class="passenger-list" data-waiting="library"></div>
+        </article>
+        <article class="station" data-station-card="museum">
+          <div class="station-top"><span class="station-icon">星</span><span class="bus-badge" hidden>巴士在此</span></div>
+          <h3>星星科技馆</h3><p class="waiting-label">等候去：</p><div class="passenger-list" data-waiting="museum"></div>
+        </article>
+      </div>
+      <div class="bus-state"><strong id="bus-location"></strong><p id="bus-passengers"></p></div>
+    </section>
+    <section class="control-panel">
+      <p class="eyebrow">调度台</p>
+      <h2>这一轮，巴士去哪一站？</h2>
+      <fieldset id="destination-fieldset">
+        <legend>选择相邻的下一站</legend>
+        <div class="destination-buttons">
+          <button type="button" data-destination="home" aria-pressed="false">云朵小区</button>
+          <button type="button" data-destination="library" aria-pressed="false">绘本图书馆</button>
+          <button type="button" data-destination="museum" aria-pressed="false">星星科技馆</button>
+        </div>
+        <p id="route-hint" class="hint"></p>
+      </fieldset>
+      <p class="rule-explainer"><strong>当前上客规则：先到先上。</strong><br>每轮顺序：上客 → 开到下一站 → 到站乘客下车 → 新需求出现。座位满了，其余居民继续等候。</p>
+      <button id="run-round" class="primary-action" type="button">运行这一轮</button>
+      <p id="round-result" class="round-result" role="status" aria-live="polite"></p>
+    </section>
+    <section class="journey-panel">
+      <h2>调度记录</h2>
+      <p id="final-summary" class="final-summary"></p>
+      <ol id="journey-log" class="journey-log"></ol>
+    </section>
+  </main>
+  <footer>原创练习作品 · 所有数据均为虚构 · 无网络请求</footer>
+</body>
+</html>
