@@ -67,6 +67,19 @@ test("两个综合作品包含完整学习路径、关键决策和独立资源",
   }
 });
 
+test("城市课程用距离表脚手架替代未学搜索算法", async () => {
+  const content = await readFile("src/content/projects/little-city-dispatcher.mdx", "utf8");
+  assert.ok(content.includes("起始版的 `stationDistances` 已经提供三站距离表"));
+  assert.ok(content.includes("不需要学习队列、`visited` 集合或广度优先搜索"));
+  assert.ok(content.includes("本项目的必做部分不实现搜索算法"));
+  assert.ok(!content.includes("用站点 `links` 搜索距离"));
+  for (const variant of ["starter", "solution"]) {
+    const source = await readFile(`public/projects/little-city-dispatcher/${variant}/city.js`, "utf8");
+    assert.ok(source.includes("const stationDistances"));
+    assert.doesNotMatch(source, /queue\.shift|visited\.has/);
+  }
+});
+
 test("四个原创登记均存在且登记资源完整", async () => {
   const sources = JSON.parse(await readFile("content/sources.json", "utf8"));
   for (const project of projects) {
@@ -86,10 +99,12 @@ test("科学博览会的平均值、逐轮展开和空数据缩放正确", async
     const api = await loadApi(projects[0], variant);
     assert.equal(api.average([12, 14, 13]), 13);
     assert.equal(api.average([3, 4, 10]), 5.7);
-    assert.equal(api.average([]), 0);
-    assert.equal(api.average(null), 0);
+    assert.equal(api.average([]), null);
+    assert.equal(api.average(null), null);
+    assert.equal(api.average([0, 0, 0]), 0);
     assert.equal(api.scaleMaximum([]), 1);
     assert.equal(api.scaleMaximum([{ value: 0 }, { value: 0 }]), 1);
+    assert.equal(api.scaleMaximum([{ value: null }, { value: null }]), 1);
     assert.equal(api.scaleMaximum([{ value: 4 }, { value: 9 }]), 9);
     assert.equal(api.bestCategory(api.exhibits[0]).name, "窗边");
     assert.equal(api.bestCategory(api.exhibits[1]).name, "50 ℃");
@@ -102,6 +117,30 @@ test("科学博览会的平均值、逐轮展开和空数据缩放正确", async
   assert.equal(solution.chartRows(solution.exhibits[0], "trials")[3].label, "室内亮处 · 第1轮");
 });
 
+test("空记录不产生最佳组，部分空记录不会遮蔽有数据的组", async () => {
+  for (const variant of ["starter", "solution"]) {
+    const api = await loadApi(projects[0], variant);
+    const emptyExhibit = {
+      ...api.exhibits[0],
+      categories: api.exhibits[0].categories.map((category) => ({ ...category, trials: [] }))
+    };
+    assert.equal(api.bestCategory(emptyExhibit), null);
+    const partialExhibit = {
+      ...api.exhibits[0],
+      categories: api.exhibits[0].categories.map((category, index) => index === 0 ? { ...category, trials: [] } : category)
+    };
+    assert.equal(api.bestCategory(partialExhibit).name, "室内亮处");
+    const rows = variant === "solution" ? api.chartRows(emptyExhibit, "average") : api.chartRows(emptyExhibit);
+    assert.ok(rows.every((row) => row.value === null));
+    if (variant === "starter") {
+      const result = api.checkObservation(emptyExhibit, "窗边");
+      assert.equal(result.hasData, false);
+      assert.equal(result.correctCategory, false);
+      assert.match(result.message, /无法判断最佳组/);
+    }
+  }
+});
+
 test("科学讲解分别检查组别与结论边界", async () => {
   const api = await loadApi(projects[0], "solution");
   const exhibit = api.exhibits[0];
@@ -112,6 +151,16 @@ test("科学讲解分别检查组别与结论边界", async () => {
   assert.match(api.checkExplanation(exhibit, "窗边", "certain").message, /组别找对了/);
   assert.match(api.checkExplanation(exhibit, "遮光柜", "careful").message, /结论范围很谨慎/);
   assert.match(api.checkExplanation(exhibit, "遮光柜", "certain").message, /再检查两处/);
+  const blankClaim = api.checkExplanation(exhibit, "窗边", "");
+  assert.equal(blankClaim.correctCategory, false);
+  assert.match(blankClaim.message, /请先选择结论范围/);
+  assert.doesNotMatch(blankClaim.message, /一定如此/);
+  assert.match(api.checkExplanation(exhibit, "", "careful").message, /请先选择组别/);
+  const emptyExhibit = { ...exhibit, categories: exhibit.categories.map((category) => ({ ...category, trials: [] })) };
+  const emptyResult = api.checkExplanation(emptyExhibit, "窗边", "careful");
+  assert.equal(emptyResult.hasData, false);
+  assert.equal(emptyResult.correctCategory, false);
+  assert.match(emptyResult.message, /无法判断最佳组/);
 });
 
 test("城市状态按上客、移动、下车、新增需求推进且不修改原状态", async () => {
@@ -130,9 +179,27 @@ test("城市状态按上客、移动、下车、新增需求推进且不修改�
     assert.equal(next.lastEvent.boarded.length, 2);
     assert.equal(next.lastEvent.arrived.length, 1);
     assert.equal(next.lastEvent.arrivals.length, 2);
+    assert.match(next.log[0], /阿禾、小满在云朵小区上车/);
+    assert.match(next.log[0], /巴士从云朵小区开往绘本图书馆/);
+    assert.match(next.log[0], /阿禾在绘本图书馆下车/);
+    assert.match(next.log[0], /晶晶、阳阳在绘本图书馆开始等候/);
+    assert.doesNotMatch(next.log[0], /小满在绘本图书馆下车/);
     assert.throws(() => api.advanceState(initial, "home", "fifo"), /相邻/);
     assert.throws(() => api.advanceState(initial, "museum", "fifo"), /相邻/);
   }
+});
+
+test("调度记录保留上车、下车和新增需求的人物与地点", async () => {
+  const api = await loadApi(projects[1], "solution");
+  const event = api.formatRoundEvent(2, "library", "museum", ["p3", "p6"], ["p2", "p3"], ["p7", "p8"]);
+  assert.match(event, /乐乐、阳阳在绘本图书馆上车/);
+  assert.match(event, /小满、乐乐在星星科技馆下车/);
+  assert.match(event, /可可在星星科技馆开始等候/);
+  assert.match(event, /林林在云朵小区开始等候/);
+  const emptyEvent = api.formatRoundEvent(6, "museum", "library", [], [], []);
+  assert.match(emptyEvent, /无人在星星科技馆上车/);
+  assert.match(emptyEvent, /无人在绘本图书馆下车/);
+  assert.match(emptyEvent, /没有新增等候/);
 });
 
 test("城市调度尊重容量、距离优先、同分顺序和非法规则", async () => {

@@ -57,11 +57,12 @@ main { width: min(1040px, calc(100% - 32px)); margin: 28px auto 48px; }
 .bar-row { display: grid; grid-template-columns: minmax(92px, 150px) 1fr minmax(76px, auto); align-items: center; gap: 12px; }
 .bar-label { font-weight: 700; }
 .bar-track { overflow: hidden; height: 30px; background: #e4ebe0; border-radius: 6px; }
-.bar-fill { height: 100%; min-width: 3px; background: #e59b45; border-radius: 6px; transition: width .25s ease; }
+.bar-fill { height: 100%; background: #e59b45; border-radius: 6px; transition: width .25s ease; }
 .bar-row:nth-child(3n + 2) .bar-fill { background: #4f9182; }
 .bar-row:nth-child(3n) .bar-fill { background: #7a70a8; }
 .bar-value { font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; }
 .chart-caption { margin: 10px 0 0; color: #527066; font-size: .92rem; }
+.empty-chart { margin: 0; color: #527066; font-weight: 700; }
 
 .data-table-wrap { margin: 18px 0 28px; }
 .data-table-wrap summary { cursor: pointer; font-weight: 700; }

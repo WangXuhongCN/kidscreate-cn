@@ -30,6 +30,12 @@
     []
   ];
 
+  const stationDistances = {
+    home: { home: 0, library: 1, museum: 2 },
+    library: { home: 1, library: 0, museum: 1 },
+    museum: { home: 2, library: 1, museum: 0 }
+  };
+
   function personById(id) {
     return people.find((person) => person.id === id);
   }
@@ -56,19 +62,10 @@
   }
 
   function distance(from, to) {
-    if (from === to) return 0;
-    const queue = [{ id: from, steps: 0 }];
-    const visited = new Set();
-    while (queue.length > 0) {
-      const current = queue.shift();
-      if (visited.has(current.id)) continue;
-      visited.add(current.id);
-      for (const linked of nextStops(current.id)) {
-        if (linked === to) return current.steps + 1;
-        queue.push({ id: linked, steps: current.steps + 1 });
-      }
-    }
-    return Number.POSITIVE_INFINITY;
+    const distancesFromStation = stationDistances[from];
+    return distancesFromStation && Number.isFinite(distancesFromStation[to])
+      ? distancesFromStation[to]
+      : Number.POSITIVE_INFINITY;
   }
 
   function boardingOrder(waitingIds, stationId, rule) {
@@ -111,7 +108,7 @@
       next.waiting[person.from].push(id);
     });
     next.round += 1;
-    const event = `第${next.round}轮：${stationById(currentStop).name}上客${boarded.length}人，开往${stationById(nextStopId).name}，送达${arrived.length}人，新增等候${arrivals.length}人。`;
+    const event = formatRoundEvent(next.round, currentStop, nextStopId, boarded, arrived, arrivals);
     next.log.push(event);
     next.lastEvent = { boarded, arrived, arrivals: [...arrivals], from: currentStop, to: nextStopId };
     return next;
@@ -128,6 +125,21 @@
       if (!best || score > best.score) return { id: candidate, score };
       return best;
     }, null).id;
+  }
+
+  function formatRoundEvent(round, from, to, boarded, arrived, arrivals) {
+    const fromName = stationById(from).name;
+    const toName = stationById(to).name;
+    const boardedNames = boarded.map((id) => personById(id).name).join("、");
+    const arrivedNames = arrived.map((id) => personById(id).name).join("、");
+    const boardingText = boarded.length ? `${boardedNames}在${fromName}上车` : `无人在${fromName}上车`;
+    const arrivedText = arrived.length ? `${arrivedNames}在${toName}下车` : `无人在${toName}下车`;
+    const arrivalDetails = stations.map((station) => {
+      const names = arrivals.filter((id) => personById(id).from === station.id).map((id) => personById(id).name).join("、");
+      return names ? `${names}在${station.name}开始等候` : "";
+    }).filter(Boolean).join("；");
+    const arrivalText = arrivals.length ? `${arrivalDetails}（新增${arrivals.length}人）` : "没有新增等候";
+    return `第${round}轮：${boardingText}（${boarded.length}人）；巴士从${fromName}开往${toName}；${arrivedText}（${arrived.length}人）；${arrivalText}。`;
   }
 
   function startCity() {
@@ -230,7 +242,7 @@
     render();
   }
 
-  const api = { stations, people, arrivalPlan, createInitialState, nextStops, distance, boardingOrder, advanceState, waitingTotal, recommendNextStop };
+  const api = { stations, people, arrivalPlan, stationDistances, createInitialState, nextStops, distance, boardingOrder, advanceState, waitingTotal, recommendNextStop, formatRoundEvent };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.CityDispatcher = api;
   if (typeof document !== "undefined") startCity();

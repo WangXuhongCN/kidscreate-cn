@@ -123,8 +123,24 @@ try {
   assert.equal(result.title, "纸桥形状与承重表现");
   assert.equal(result.bars, 3);
   assert.match(result.feedback, /再核对平均值/);
+  result = await evaluate(`(() => {
+    ScienceFair.exhibits[0].categories.forEach((category) => { category.trials = []; });
+    document.querySelector('[data-exhibit="light"]').click();
+    document.getElementById('best-choice').value = '窗边';
+    document.getElementById('check-explanation').click();
+    return {
+      best: ScienceFair.bestCategory(ScienceFair.exhibits[0]),
+      values: [...document.querySelectorAll('.bar-value')].map((element) => element.textContent),
+      widths: [...document.querySelectorAll('.bar-fill')].map((element) => element.getBoundingClientRect().width),
+      feedback: document.getElementById('explanation-feedback').textContent
+    };
+  })()`);
+  assert.equal(result.best, null);
+  assert.deepEqual(result.values, ["暂无数据", "暂无数据", "暂无数据"]);
+  assert.deepEqual(result.widths, [0, 0, 0]);
+  assert.match(result.feedback, /无法判断最佳组/);
   await assertMobileLayout("school-science-fair");
-  console.log("✓ 科学博览会起始版：展位切换、图表和错误反馈，窄屏通过");
+  console.log("✓ 科学博览会起始版：展位切换、错误反馈、空数据无法判断和零宽图，窄屏通过");
 
   await openProject("school-science-fair", "solution");
   result = await evaluate(`(() => {
@@ -144,21 +160,59 @@ try {
   assert.equal(result.bars, 9);
   assert.equal(result.tableRows, 3);
   assert.match(result.feedback, /讲解完整/);
+  result = await evaluate(`(() => {
+    document.getElementById('claim-choice').value = '';
+    document.getElementById('check-explanation').click();
+    const blankFeedback = document.getElementById('explanation-feedback').textContent;
+    ScienceFair.exhibits[0].categories.forEach((category) => { category.trials = []; });
+    document.querySelector('[data-exhibit="light"]').click();
+    document.querySelector('[data-mode="average"]').click();
+    document.getElementById('best-choice').value = '窗边';
+    document.getElementById('claim-choice').value = 'careful';
+    document.getElementById('check-explanation').click();
+    const emptyFeedback = document.getElementById('explanation-feedback').textContent;
+    const emptyValues = [...document.querySelectorAll('.bar-value')].map((element) => element.textContent);
+    document.querySelector('[data-mode="trials"]').click();
+    const emptyTrials = document.querySelector('.empty-chart')?.textContent;
+    ScienceFair.exhibits[0].categories.forEach((category) => { category.trials = [0, 0, 0]; });
+    document.querySelector('[data-exhibit="sugar"]').click();
+    document.querySelector('[data-exhibit="light"]').click();
+    document.querySelector('[data-mode="average"]').click();
+    return {
+      blankFeedback,
+      emptyFeedback,
+      emptyValues,
+      emptyTrials,
+      zeroWidths: [...document.querySelectorAll('.bar-fill')].map((element) => element.getBoundingClientRect().width),
+      zeroValues: [...document.querySelectorAll('.bar-value')].map((element) => element.textContent)
+    };
+  })()`);
+  assert.match(result.blankFeedback, /请先选择结论范围/);
+  assert.doesNotMatch(result.blankFeedback, /一定如此/);
+  assert.match(result.emptyFeedback, /无法判断最佳组/);
+  assert.deepEqual(result.emptyValues, ["暂无数据", "暂无数据", "暂无数据"]);
+  assert.match(result.emptyTrials, /暂无逐轮记录/);
+  assert.deepEqual(result.zeroWidths, [0, 0, 0]);
+  assert.deepEqual(result.zeroValues, ["0 厘米", "0 厘米", "0 厘米"]);
   await assertMobileLayout("school-science-fair");
-  console.log("✓ 科学博览会参考版：逐轮图表、表格和完整讲解，窄屏通过");
+  console.log("✓ 科学博览会参考版：空白结论、空数据、逐轮空图和真实零值，窄屏通过");
 
   await openProject("little-city-dispatcher", "starter");
   result = await evaluate(`(() => {
     const disabledAtStart = [document.querySelector('[data-destination="home"]').disabled, document.querySelector('[data-destination="museum"]').disabled];
     for (let round = 0; round < 6; round += 1) document.getElementById('run-round').click();
+    const firstLog = document.querySelector('#journey-log li').textContent;
     const finished = document.getElementById('run-round').disabled;
     const summary = document.getElementById('final-summary').textContent;
     document.getElementById('reset-city').click();
-    return { disabledAtStart, finished, summary, round: document.getElementById('round-status').textContent };
+    return { disabledAtStart, finished, summary, firstLog, round: document.getElementById('round-status').textContent };
   })()`);
   assert.deepEqual(result.disabledAtStart, [true, true]);
   assert.equal(result.finished, true);
   assert.match(result.summary, /六轮结束/);
+  assert.match(result.firstLog, /阿禾、小满在云朵小区上车/);
+  assert.match(result.firstLog, /阿禾在绘本图书馆下车/);
+  assert.match(result.firstLog, /晶晶、阳阳在绘本图书馆开始等候/);
   assert.match(result.round, /第 1 \/ 6 轮/);
   await assertMobileLayout("little-city-dispatcher");
   console.log("✓ 城市调度起始版：路线边界、六轮结束和重置，窄屏通过");
@@ -178,7 +232,9 @@ try {
     document.getElementById('reset-city').click();
     return { firstLog, servedAfterFirst, summary, finished, round: document.getElementById('round-status').textContent };
   })()`);
-  assert.match(result.firstLog, /上客2人.*送达1人/);
+  assert.match(result.firstLog, /阿禾、小满在云朵小区上车（2人）/);
+  assert.match(result.firstLog, /阿禾在绘本图书馆下车（1人）/);
+  assert.match(result.firstLog, /晶晶、阳阳在绘本图书馆开始等候（新增2人）/);
   assert.equal(result.servedAfterFirst, "1 人");
   assert.match(result.summary, /六轮结束/);
   assert.equal(result.finished, true);

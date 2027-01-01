@@ -57,7 +57,7 @@
   }
 
   function average(values) {
-    if (!Array.isArray(values) || values.length === 0) return 0;
+    if (!Array.isArray(values) || values.length === 0) return null;
     const total = values.reduce((sum, value) => sum + value, 0);
     return Math.round((total / values.length) * 10) / 10;
   }
@@ -79,11 +79,14 @@
 
   function scaleMaximum(rows) {
     if (!Array.isArray(rows) || rows.length === 0) return 1;
-    return Math.max(1, ...rows.map((row) => row.value));
+    const values = rows.map((row) => row.value).filter((value) => Number.isFinite(value));
+    return values.length === 0 ? 1 : Math.max(1, ...values);
   }
 
   function bestCategory(exhibit) {
-    return exhibit.categories.reduce((best, category) => {
+    const candidates = exhibit.categories.filter((category) => Number.isFinite(average(category.trials)));
+    if (candidates.length === 0) return null;
+    return candidates.reduce((best, category) => {
       if (!best) return category;
       const candidateAverage = average(category.trials);
       const bestAverage = average(best.trials);
@@ -93,7 +96,17 @@
   }
 
   function checkExplanation(exhibit, categoryName, claimType) {
-    const correctCategory = bestCategory(exhibit).name === categoryName;
+    const best = bestCategory(exhibit);
+    if (!best) {
+      return { hasData: false, correctCategory: false, carefulClaim: claimType === "careful", message: "暂时没有可用记录，无法判断最佳组。请先补充实验数据。" };
+    }
+    if (!categoryName) {
+      return { hasData: true, correctCategory: false, carefulClaim: claimType === "careful", message: "请先选择组别。" };
+    }
+    if (!claimType) {
+      return { hasData: true, correctCategory: false, carefulClaim: false, message: "请先选择结论范围，再检查讲解。" };
+    }
+    const correctCategory = best.name === categoryName;
     const carefulClaim = claimType === "careful";
     let message = "";
     if (correctCategory && carefulClaim) {
@@ -105,7 +118,7 @@
     } else {
       message = "再检查两处：先看每组的平均值，再把结论限定在这次虚构实验中。";
     }
-    return { correctCategory, carefulClaim, message };
+    return { hasData: true, correctCategory, carefulClaim, message };
   }
 
   function appendCell(row, tagName, text) {
@@ -132,7 +145,7 @@
         const row = document.createElement("tr");
         appendCell(row, "th", category.name);
         category.trials.forEach((value) => appendCell(row, "td", value));
-        appendCell(row, "td", average(category.trials));
+        appendCell(row, "td", average(category.trials) ?? "暂无数据");
         body.appendChild(row);
       });
       document.getElementById("table-caption").textContent = `${activeExhibit.title}：全部数据均为虚构`;
@@ -152,14 +165,20 @@
         track.className = "bar-track";
         const fill = document.createElement("div");
         fill.className = "bar-fill";
-        fill.style.width = `${(row.value / maximum) * 100}%`;
+        fill.style.width = Number.isFinite(row.value) ? `${(row.value / maximum) * 100}%` : "0%";
         track.appendChild(fill);
         const value = document.createElement("span");
         value.className = "bar-value";
-        value.textContent = `${row.value} ${activeExhibit.unit}`;
+        value.textContent = Number.isFinite(row.value) ? `${row.value} ${activeExhibit.unit}` : "暂无数据";
         wrapper.append(label, track, value);
         chart.appendChild(wrapper);
       });
+      if (rows.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-chart";
+        empty.textContent = "暂无逐轮记录，无法绘制图表。";
+        chart.appendChild(empty);
+      }
       document.getElementById("chart-caption").textContent = mode === "average"
         ? `柱形表示每组3轮记录的平均值，单位：${activeExhibit.unit}。`
         : `每根柱形表示一轮记录，可以比较同组三轮是否接近。单位：${activeExhibit.unit}。`;

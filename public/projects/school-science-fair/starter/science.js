@@ -42,7 +42,7 @@
   }
 
   function average(values) {
-    if (!Array.isArray(values) || values.length === 0) return 0;
+    if (!Array.isArray(values) || values.length === 0) return null;
     return Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10;
   }
 
@@ -56,17 +56,34 @@
 
   function scaleMaximum(rows) {
     if (!Array.isArray(rows) || rows.length === 0) return 1;
-    return Math.max(1, ...rows.map((row) => row.value));
+    const values = rows.map((row) => row.value).filter((value) => Number.isFinite(value));
+    return values.length === 0 ? 1 : Math.max(1, ...values);
   }
 
   function bestCategory(exhibit) {
-    return exhibit.categories.reduce((best, category) => {
+    const candidates = exhibit.categories.filter((category) => Number.isFinite(average(category.trials)));
+    if (candidates.length === 0) return null;
+    return candidates.reduce((best, category) => {
       if (!best) return category;
       const candidateAverage = average(category.trials);
       const bestAverage = average(best.trials);
       if (exhibit.best === "lowest") return candidateAverage < bestAverage ? category : best;
       return candidateAverage > bestAverage ? category : best;
     }, null);
+  }
+
+  function checkObservation(exhibit, categoryName) {
+    const best = bestCategory(exhibit);
+    if (!best) return { hasData: false, correctCategory: false, message: "暂时没有可用记录，无法判断最佳组。请先补充实验数据。" };
+    if (!categoryName) return { hasData: true, correctCategory: false, message: "请先选择组别。" };
+    const correctCategory = best.name === categoryName;
+    return {
+      hasData: true,
+      correctCategory,
+      message: correctCategory
+        ? `找对了！${categoryName}的${exhibit.bestText}。`
+        : `再核对平均值，找出${exhibit.bestText}的组别。`
+    };
   }
 
   function appendCell(row, tagName, text) {
@@ -90,7 +107,7 @@
         const row = document.createElement("tr");
         appendCell(row, "th", category.name);
         category.trials.forEach((value) => appendCell(row, "td", value));
-        appendCell(row, "td", average(category.trials));
+        appendCell(row, "td", average(category.trials) ?? "暂无数据");
         body.appendChild(row);
       });
       document.getElementById("table-caption").textContent = `${activeExhibit.title}：全部数据均为虚构`;
@@ -110,11 +127,11 @@
         track.className = "bar-track";
         const fill = document.createElement("div");
         fill.className = "bar-fill";
-        fill.style.width = `${(row.value / maximum) * 100}%`;
+        fill.style.width = Number.isFinite(row.value) ? `${(row.value / maximum) * 100}%` : "0%";
         track.appendChild(fill);
         const value = document.createElement("span");
         value.className = "bar-value";
-        value.textContent = `${row.value} ${activeExhibit.unit}`;
+        value.textContent = Number.isFinite(row.value) ? `${row.value} ${activeExhibit.unit}` : "暂无数据";
         wrapper.append(label, track, value);
         chart.appendChild(wrapper);
       });
@@ -158,16 +175,16 @@
 
     document.getElementById("check-explanation").addEventListener("click", () => {
       const selected = document.getElementById("best-choice").value;
-      const correct = bestCategory(activeExhibit).name === selected;
+      const result = checkObservation(activeExhibit, selected);
       const feedback = document.getElementById("explanation-feedback");
-      feedback.textContent = correct ? `找对了！${selected}的${activeExhibit.bestText}。` : `再核对平均值，找出${activeExhibit.bestText}的组别。`;
-      feedback.className = `feedback ${correct ? "success" : "try-again"}`;
+      feedback.textContent = result.message;
+      feedback.className = `feedback ${result.correctCategory ? "success" : "try-again"}`;
     });
 
     renderExhibit();
   }
 
-  const api = { exhibits, average, chartRows, scaleMaximum, bestCategory };
+  const api = { exhibits, average, chartRows, scaleMaximum, bestCategory, checkObservation };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ScienceFair = api;
   if (typeof document !== "undefined") startExhibit();
