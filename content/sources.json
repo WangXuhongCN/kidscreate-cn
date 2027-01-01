@@ -44,5 +44,71 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5o-science-fair-course",
+    "kind": "original",
+    "title": "综合作品：校园科学博览会（课程文字、学习设计与虚构数据）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；实验情境与数据全部虚构",
+    "assets": [
+      "src/content/projects/school-science-fair.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5o-science-fair-code",
+    "kind": "original",
+    "title": "综合作品：校园科学博览会（起始作品与参考版代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频、图表库或代码库",
+    "assets": [
+      "public/projects/school-science-fair/starter/index.html",
+      "public/projects/school-science-fair/starter/style.css",
+      "public/projects/school-science-fair/starter/science.js",
+      "public/projects/school-science-fair/solution/index.html",
+      "public/projects/school-science-fair/solution/style.css",
+      "public/projects/school-science-fair/solution/science.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5o-city-dispatcher-course",
+    "kind": "original",
+    "title": "综合作品：小小城市调度员（课程文字、学习设计与虚构城市内容）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动；城市、人物与出行需求全部虚构",
+    "assets": [
+      "src/content/projects/little-city-dispatcher.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5o-city-dispatcher-code",
+    "kind": "original",
+    "title": "综合作品：小小城市调度员（起始作品与参考版代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部地图、图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/little-city-dispatcher/starter/index.html",
+      "public/projects/little-city-dispatcher/starter/style.css",
+      "public/projects/little-city-dispatcher/starter/city.js",
+      "public/projects/little-city-dispatcher/solution/index.html",
+      "public/projects/little-city-dispatcher/solution/style.css",
+      "public/projects/little-city-dispatcher/solution/city.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]
