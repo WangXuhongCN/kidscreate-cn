@@ -8,6 +8,12 @@ const pages = [
   "dist/projects/forest-letter/index.html",
   "dist/projects/forest-letter/starter/index.html",
   "dist/projects/forest-letter/solution/index.html",
+  "dist/projects/campus-event-home/index.html",
+  "dist/projects/campus-event-home/starter/index.html",
+  "dist/projects/campus-event-home/solution/index.html",
+  "dist/projects/accessible-color-lab/index.html",
+  "dist/projects/accessible-color-lab/starter/index.html",
+  "dist/projects/accessible-color-lab/solution/index.html",
 ];
 const missingTargets = [];
 const baseUrl = "https://kidscreate.local/kidscreate-cn/";

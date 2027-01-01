@@ -75,7 +75,8 @@
       "public/projects/campus-event-home/solution/index.html",
       "public/projects/campus-event-home/solution/style.css",
       "public/projects/campus-event-home/solution/script.js",
-      "public/projects/campus-event-home/downloads/campus-event-home-starter.zip"
+      "public/projects/campus-event-home/downloads/campus-event-home-starter.zip",
+      "scripts/check-web-design-projects.test.mjs"
     ],
     "registeredAt": "2027-01-01"
   },
@@ -109,7 +110,8 @@
       "public/projects/accessible-color-lab/solution/index.html",
       "public/projects/accessible-color-lab/solution/style.css",
       "public/projects/accessible-color-lab/solution/script.js",
-      "public/projects/accessible-color-lab/downloads/accessible-color-lab-starter.zip"
+      "public/projects/accessible-color-lab/downloads/accessible-color-lab-starter.zip",
+      "scripts/check-web-design-projects.test.mjs"
     ],
     "registeredAt": "2027-01-01"
   }

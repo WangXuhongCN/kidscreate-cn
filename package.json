@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check:build": "node scripts/check-build.mjs",
-    "check:content": "node --test scripts/check-project-content.test.mjs",
+    "check:content": "node --test scripts/check-project-content.test.mjs scripts/check-web-design-projects.test.mjs",
     "package:starter": "node scripts/package-forest-letter.mjs",
     "preview": "astro preview",
     "check": "astro check",
