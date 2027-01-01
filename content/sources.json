@@ -44,5 +44,72 @@
       "public/projects/forest-letter/downloads/forest-letter-starter.zip"
     ],
     "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5b-star-rescue-course",
+    "kind": "original",
+    "title": "Web 小游戏：星际救援（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/star-rescue.mdx",
+      "docs/WEB_GAMES.md"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5b-star-rescue-code",
+    "kind": "original",
+    "title": "Web 小游戏：星际救援（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/star-rescue/starter/index.html",
+      "public/projects/star-rescue/starter/style.css",
+      "public/projects/star-rescue/starter/rescue.js",
+      "public/projects/star-rescue/solution/index.html",
+      "public/projects/star-rescue/solution/style.css",
+      "public/projects/star-rescue/solution/rescue.js"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5b-rainbow-rain-course",
+    "kind": "original",
+    "title": "Web 小游戏：彩虹接雨（课程文字与学习设计）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "原创，无第三方改动",
+    "assets": [
+      "src/content/projects/rainbow-rain.mdx"
+    ],
+    "registeredAt": "2027-01-01"
+  },
+  {
+    "id": "original-pr5b-rainbow-rain-code",
+    "kind": "original",
+    "title": "Web 小游戏：彩虹接雨（起始作品与参考答案代码）",
+    "creator": "童创星球贡献者",
+    "sourceUrl": null,
+    "license": "Apache-2.0",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "changes": "原创，无第三方改动；未使用外部图片、字体、音频或代码库",
+    "assets": [
+      "public/projects/rainbow-rain/starter/index.html",
+      "public/projects/rainbow-rain/starter/style.css",
+      "public/projects/rainbow-rain/starter/rain.js",
+      "public/projects/rainbow-rain/solution/index.html",
+      "public/projects/rainbow-rain/solution/style.css",
+      "public/projects/rainbow-rain/solution/rain.js"
+    ],
+    "registeredAt": "2027-01-01"
   }
 ]

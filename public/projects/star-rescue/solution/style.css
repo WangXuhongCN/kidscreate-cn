@@ -1,0 +1,175 @@
+:root {
+  color: #f5f3ff;
+  background: #111538;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.game-shell {
+  width: min(680px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+  text-align: center;
+}
+
+.game-label {
+  margin-bottom: 0.25rem;
+  color: #a9d8ff;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  color: #ffe29a;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+}
+
+.scoreboard {
+  display: inline-block;
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid #6773a9;
+  border-radius: 999px;
+  background: #20285a;
+}
+
+.scoreboard strong {
+  color: #ffe29a;
+  font-size: 1.5rem;
+}
+
+.space {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border: 3px solid #53649e;
+  border-radius: 1.5rem;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), #334071 calc(20% - 1px), #334071 20%), linear-gradient(#192451, #101633);
+}
+
+.star {
+  position: absolute;
+  color: #ffe29a;
+  font-size: 1.5rem;
+}
+
+.star-one {
+  top: 16%;
+  left: 8%;
+}
+
+.star-two {
+  top: 40%;
+  left: 48%;
+}
+
+.star-three {
+  top: 12%;
+  right: 9%;
+}
+
+.friend,
+.ship {
+  position: absolute;
+  left: calc(10% + var(--lane) * 20%);
+  display: grid;
+  width: 92px;
+  place-items: center;
+  transform: translateX(-50%);
+  transition: left 160ms ease;
+  font-weight: 800;
+}
+
+.friend {
+  --lane: 4;
+  top: 30px;
+  height: 90px;
+  border: 3px solid #f8c8ff;
+  border-radius: 50%;
+  background: #8054a6;
+}
+
+.friend small {
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.ship {
+  --lane: 2;
+  bottom: 35px;
+  height: 80px;
+  border: 3px solid #a9d8ff;
+  border-radius: 50% 50% 30% 30%;
+  background: #277bb5;
+  box-shadow: 0 12px 0 -5px #ffb35c;
+}
+
+.message {
+  min-height: 3.2em;
+  margin-block: 1rem;
+  color: #dce7ff;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+button {
+  min-width: 130px;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #ffe29a;
+  color: #252449;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fff0c4;
+}
+
+button:focus-visible,
+button:active {
+  outline: 4px solid #a9d8ff;
+  outline-offset: 4px;
+}
+
+.key-tip {
+  color: #b9c5eb;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 460px) {
+  .space {
+    height: 310px;
+  }
+
+  .friend,
+  .ship {
+    width: 68px;
+    font-size: 0.85rem;
+  }
+
+  .friend small {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friend,
+  .ship {
+    transition: none;
+  }
+}

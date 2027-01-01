@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星际救援</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="rescue.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <p class="game-label">Web 小游戏 · 事件与计分</p>
+      <h1>星际救援</h1>
+      <p>移动救援船，接到每一条星路上的伙伴。</p>
+      <p class="scoreboard">已救援 <strong id="score">0</strong> / <span id="goal">3</span> 位</p>
+      <div class="space" aria-label="五条星路，救援船在下方，伙伴在上方">
+        <span class="star star-one">✦</span>
+        <span class="star star-two">✦</span>
+        <span class="star star-three">✦</span>
+        <div id="friend" class="friend"><span>星宝</span><small>等待救援</small></div>
+        <div id="ship" class="ship"><span>救援船</span></div>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">用按钮或左右方向键移动救援船。</p>
+      <div class="controls" aria-label="移动救援船">
+        <button id="move-left" type="button" aria-label="向左移动">← 向左</button>
+        <button id="move-right" type="button" aria-label="向右移动">向右 →</button>
+      </div>
+      <p class="key-tip">也可以按键盘上的 ← 和 →</p>
+      <noscript>请在浏览器中启用 JavaScript，再开始救援。</noscript>
+    </main>
+  </body>
+</html>
